@@ -4,13 +4,13 @@
 // nodes revolve around a central girih star (recreating the original
 // orbit motion) while each node's icon counter-rotates to stay upright.
 
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { H, GirihHalo, HeritageParticles, starPoints, popIn } from '@/components/services/hero-visuals/primitives';
 import { HERO_NODES, HeroIcon } from '@/components/heritage/hero-nodes';
 
-const CX = 200, CY = 200, ORBIT = 134, NODE_R = 30, SPIN = 38; // seconds per revolution
+const CX = 200, CY = 200, ORBIT = 134, NODE_R = 30;
 
 function nodePos(angle: number) {
   const a = (angle * Math.PI) / 180;
@@ -20,31 +20,35 @@ function nodePos(angle: number) {
 export default function HomeHeroOrbit() {
   const prefersReduced = useReducedMotion();
   const isMobile = useIsMobile();
-  // Infinite SVG rotations repaint every frame — a constant main-thread
-  // cost that makes mid-range phones feel like they're hanging. Render
-  // the scene statically on mobile (and for reduced-motion users).
-  const reduced = prefersReduced || isMobile;
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(true);
+  // The continuous motion is plain CSS (transform keyframes in globals.css, only under
+  // prefers-reduced-motion: no-preference) instead of per-frame JS, so it is cheap enough
+  // for phones. It pauses while the scene is off-screen. Only the 14 JS-driven particles
+  // stay desktop-only.
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: '80px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
-    <div className="relative w-[320px] sm:w-[380px] md:w-[460px] max-w-full mx-auto aspect-square">
+    <div ref={wrapRef} data-orbit-paused={visible ? undefined : 'true'} className="orbit-scene relative w-[320px] sm:w-[380px] md:w-[460px] max-w-full mx-auto aspect-square">
       <div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 rounded-full blur-3xl pointer-events-none"
         style={{ background: H.turquoise, opacity: 0.1 }}
       />
       <GirihHalo size={460} color={H.saffron} opacity={0.2} />
-      {!reduced && <HeritageParticles count={14} />}
+      {!prefersReduced && !isMobile && <HeritageParticles count={14} />}
 
       <svg viewBox="0 0 400 400" className="absolute inset-0 w-full h-full" aria-hidden="true">
         {/* static orbit ring */}
         <circle cx={CX} cy={CY} r={ORBIT} fill="none" stroke={H.lapis} strokeWidth="1" strokeDasharray="3 8" opacity="0.3" />
 
         {/* ── revolving system: connections + nodes rotate as one ── */}
-        <motion.g
-          style={{ transformOrigin: `${CX}px ${CY}px`, transformBox: 'fill-box' } as React.CSSProperties}
-          initial={{ rotate: 0 }}
-          animate={reduced ? undefined : { rotate: 360 }}
-          transition={{ duration: SPIN, repeat: Infinity, ease: 'linear' }}
-        >
+        <g className="orbit-system">
           {/* connection spokes core → node */}
           {HERO_NODES.map((n, i) => {
             const p = nodePos(n.angle);
@@ -72,48 +76,21 @@ export default function HomeHeroOrbit() {
                   fill="none" stroke={n.color} strokeWidth="1" opacity="0.3"
                 />
                 {/* icon counter-rotates so it stays upright as the system revolves */}
-                <motion.g
-                  style={{ transformOrigin: `${p.x}px ${p.y}px`, transformBox: 'fill-box' } as React.CSSProperties}
-                  animate={reduced ? undefined : { rotate: -360 }}
-                  transition={{ duration: SPIN, repeat: Infinity, ease: 'linear' }}
-                >
+                <g className="orbit-counter" style={{ transformOrigin: `${p.x}px ${p.y}px` }}>
                   <g transform={`translate(${p.x} ${p.y})`}><HeroIcon kind={n.icon} color={n.color} /></g>
-                </motion.g>
+                </g>
               </motion.g>
             );
           })}
-        </motion.g>
+        </g>
 
         {/* ── central PakSoft core (fixed position, spins on its own axis) ── */}
         <motion.g {...popIn(0.2)}>
-          {!reduced && (
-            <motion.circle
-              cx={CX} cy={CY} r="46" fill="none" stroke={H.turquoise} strokeWidth="1.5"
-              animate={{ r: [44, 66], opacity: [0.5, 0] }}
-              transition={{ duration: 2.8, repeat: Infinity, ease: 'easeOut' }}
-            />
-          )}
+          <circle className="orbit-pulse" cx={CX} cy={CY} r="46" fill="none" stroke={H.turquoise} strokeWidth="1.5" opacity="0" />
           <circle cx={CX} cy={CY} r="46" fill={H.white} stroke={H.lapis} strokeWidth="2" />
-          <motion.polygon
-            points={starPoints(CX, CY, 38, 21)}
-            fill="none" stroke={H.turquoise} strokeWidth="2"
-            style={{ transformOrigin: `${CX}px ${CY}px`, transformBox: 'fill-box' } as React.CSSProperties}
-            animate={reduced ? undefined : { rotate: 360 }}
-            transition={{ duration: 44, repeat: Infinity, ease: 'linear' }}
-          />
-          <motion.polygon
-            points={starPoints(CX, CY, 24, 13)}
-            fill={H.turquoise} opacity="0.12"
-            style={{ transformOrigin: `${CX}px ${CY}px`, transformBox: 'fill-box' } as React.CSSProperties}
-            animate={reduced ? undefined : { rotate: -360 }}
-            transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
-          />
-          <motion.polygon
-            points={starPoints(CX, CY, 13, 7)}
-            fill={H.saffron}
-            animate={reduced ? undefined : { opacity: [0.85, 1, 0.85] }}
-            transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-          />
+          <polygon className="orbit-star-a" points={starPoints(CX, CY, 38, 21)} fill="none" stroke={H.turquoise} strokeWidth="2" />
+          <polygon className="orbit-star-b" points={starPoints(CX, CY, 24, 13)} fill={H.turquoise} opacity="0.12" />
+          <polygon className="orbit-glow" points={starPoints(CX, CY, 13, 7)} fill={H.saffron} />
         </motion.g>
       </svg>
     </div>

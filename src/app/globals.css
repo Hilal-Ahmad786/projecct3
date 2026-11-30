@@ -2433,3 +2433,21 @@ textarea.form-input {
    CSS-zoomed up, so the viewport-based slot text of the labelled illustrations is pinned to a smaller size. */
 .hero-stage :is(.sev-slot, .iv-slot, .mv-slot, .sv-slot, .cv-slot) { font-size: 7.2px !important; }
 .hero-stage figure { margin: 0; }
+
+/* Home hero orbit: continuous motion as CSS transform keyframes (cheap on phones), only when the
+   user has not asked for reduced motion; paused while the scene is off-screen. SVG user units. */
+.orbit-scene svg :is(.orbit-system, .orbit-counter, .orbit-pulse, .orbit-star-a, .orbit-star-b, .orbit-glow) { transform-box: view-box; }
+.orbit-system, .orbit-pulse, .orbit-star-a, .orbit-star-b { transform-origin: 200px 200px; }
+@keyframes orbitSpin { to { transform: rotate(360deg); } }
+@keyframes orbitSpinRev { to { transform: rotate(-360deg); } }
+@keyframes orbitPulse { from { transform: scale(.96); opacity: .5; } to { transform: scale(1.43); opacity: 0; } }
+@keyframes orbitGlow { 0%, 100% { opacity: .85; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-system { animation: orbitSpin 38s linear infinite; will-change: transform; }
+  .orbit-counter { animation: orbitSpinRev 38s linear infinite; will-change: transform; }
+  .orbit-pulse { animation: orbitPulse 2.8s ease-out infinite; }
+  .orbit-star-a { animation: orbitSpin 44s linear infinite; }
+  .orbit-star-b { animation: orbitSpinRev 30s linear infinite; }
+  .orbit-glow { animation: orbitGlow 2.4s ease-in-out infinite; }
+  .orbit-scene[data-orbit-paused="true"] svg * { animation-play-state: paused !important; }
+}
