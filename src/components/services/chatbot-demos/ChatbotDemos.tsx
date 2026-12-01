@@ -48,19 +48,22 @@ function useIntroHighlight(seen: boolean, n: number, gap: number) {
     if (!seen || !motionOk()) return;
     const timers: number[] = [];
     for (let i = 0; i < n; i += 1) timers.push(window.setTimeout(() => setActive(i), i * gap));
-    timers.push(window.setTimeout(() => setActive(-1), n * gap + 600));
     return () => timers.forEach(window.clearTimeout);
   }, [seen, n, gap]);
   return active;
 }
 
-function Path({ steps, active = -1 }: { steps: readonly string[]; active?: number }) {
-  return <ol className="flex flex-col gap-2 sm:flex-row sm:items-stretch">
+function Path({ steps, active = -1, marker }: { steps: readonly string[]; active?: number; marker?: boolean }) {
+  return <div className="relative">
+    {marker && <div aria-hidden="true" className="pointer-events-none absolute inset-x-4 top-1/2 z-0 hidden h-0 sm:block"><span className="absolute inset-x-0 top-0 h-0.5 -translate-y-1/2 bg-heritage-turquoise/40" /></div>}
+    {marker && <div aria-hidden="true" className="pointer-events-none absolute inset-x-4 top-1/2 z-20 hidden h-0 sm:block"><span className="cb-travel absolute top-0 h-3 w-3 -translate-y-1/2 rounded-full bg-heritage-turquoise-deep ring-2 ring-white" /></div>}
+  <ol className="relative z-10 flex flex-col gap-2 sm:flex-row sm:items-stretch">
     {steps.map((s, i) => <li key={s} className="flex flex-1 flex-col items-stretch gap-2 sm:flex-row sm:items-center">
-      <span className={`flex min-h-11 flex-1 items-center justify-center rounded-lg border px-3 py-2 text-center text-sm transition-colors duration-200 ${active === i ? 'border-heritage-turquoise-deep bg-heritage-turquoise-light font-semibold text-heritage-turquoise-deep' : 'border-heritage-sand bg-white text-gray-800'}`}>{s}</span>
+      <span className={`flex min-h-11 flex-1 items-center justify-center rounded-lg border px-3 py-2 text-center text-sm transition-colors duration-200 ${active >= i ? 'border-heritage-turquoise-deep bg-heritage-turquoise-light font-semibold text-heritage-turquoise-deep' : 'border-heritage-sand bg-white text-gray-800'}`}>{s}</span>
       {i < steps.length - 1 && <span aria-hidden="true" className="self-center text-heritage-turquoise-deep"><span className="sm:hidden">↓</span><span className="hidden sm:inline">→</span></span>}
     </li>)}
-  </ol>;
+  </ol>
+  </div>;
 }
 
 /* ------------------------------------------------------------------ Genel Bakış */
@@ -150,8 +153,7 @@ export function DataPathsDemo() {
         const p = PATHS[k]; const on = k === id;
         return <div key={k} className={`rounded-xl bg-white p-4 transition-colors duration-200 ${on ? 'border-[3px] border-heritage-turquoise-deep' : 'border border-heritage-sand'}`}>
           <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-gray-900">{p.label} yolu{on && <span className="rounded-full bg-heritage-turquoise-deep px-2 py-0.5 text-xs font-semibold text-white">Seçili</span>}</p>
-          <Path steps={p.steps} active={on ? p.steps.length - 1 : -1} />
-          {on && <div key={id} aria-hidden="true" className="relative mt-3 hidden h-2 sm:block"><span className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-heritage-sand" /><span className="cb-travel absolute top-0 h-2 w-2 rounded-full bg-heritage-turquoise-deep" /></div>}
+          <Path key={on ? id : 'off'} steps={p.steps} marker={on} />
           <p className="mt-3 text-sm leading-6 text-gray-700">{p.text}</p>
         </div>;
       })}
@@ -262,15 +264,18 @@ const COSTS = [
 
 export function CostItemsDemo() {
   const [open, setOpen] = useState<Record<string, boolean>>({});
+  const [ref, seen] = useInViewOnce<HTMLDivElement>();
+  const [armed, setArmed] = useState(false);
+  useEffect(() => { if (motionOk()) setArmed(true); }, []);
   return <Frame title="Giderleri ayırma" badge="Bilgi kartları" note="Kartlar satış paketi değildir ve bir toplam fiyata bağlanmaz.">
-    <ul className="grid gap-3 md:grid-cols-3">
-      {COSTS.map((c, i) => <li key={c.t} style={{ animationDelay: `${i * 100}ms` }} className="cb-rise flex flex-col rounded-xl border border-heritage-sand bg-white p-4">
+    <div ref={ref}><ul className="grid gap-3 md:grid-cols-3">
+      {COSTS.map((c, i) => <li key={c.t} style={seen ? { animationDelay: `${i * 100}ms` } : undefined} className={`${seen ? 'cb-rise' : armed ? 'opacity-0' : ''} flex flex-col rounded-xl border border-heritage-sand bg-white p-4`}>
         <h4 className="font-semibold text-gray-900">{c.t}</h4>
         <p className="mt-1 text-sm leading-6 text-gray-700">{c.d}</p>
         <button type="button" aria-expanded={!!open[c.t]} aria-controls={`cb-cost-${i}`} onClick={() => setOpen((o) => ({ ...o, [c.t]: !o[c.t] }))} className={`mt-3 self-start ${btn(!!open[c.t])}`}>{open[c.t] ? 'Kapsamı gizle' : 'Kapsamı göster'}</button>
         <p id={`cb-cost-${i}`} hidden={!open[c.t]} className="cb-fade mt-3 text-sm leading-6 text-gray-700">{c.m}</p>
       </li>)}
-    </ul>
+    </ul></div>
   </Frame>;
 }
 
