@@ -3,6 +3,7 @@ import SeoArtwork from '@/components/seo/visuals/SeoArtwork';
 import type { SeoVisualName } from '@/components/seo/visuals/generated';
 import type { SectionVisual } from '@/components/e-commerce/ServiceMarkdownPage';
 import { HeroStage } from '@/components/services/hero-visuals/scenes-subpages';
+import * as CB from '@/components/services/chatbot-demos/ChatbotDemos';
 import { EcommerceMetaAdsScene } from '@/components/services/hero-visuals/scenes-3d';
 import type { SeoServiceConfig } from '../seo-pages/SeoServiceEngine';
 
@@ -34,7 +35,20 @@ const E = {
   plan: () => art('monthly-plan', 'Temsili bütçe planı: küçük testler, sonucu iyi olan ürün grubuna kademeli bütçe aktarımı ve dönem sonu değerlendirmesi', { 'slot-month': 'Bütçe planı', 'slot-week-1': 'Başlangıç', 'slot-week-2': 'Test', 'slot-week-3': 'Aktarım', 'slot-week-4': 'Dönem sonu', 'slot-task-1': 'Ölçüm kontrolü', 'slot-task-sub-1': 'Olaylar doğru mu?', 'slot-task-2': 'Ürün grubu testi', 'slot-task-sub-2': 'Tek değişken', 'slot-task-3': 'Bütçe aktarımı', 'slot-task-sub-3': 'Gerekçesiyle', 'slot-task-4': 'Değerlendirme', 'slot-task-sub-4': 'Sipariş kaydıyla' }),
 };
 
+const after = (node: ReactNode): SectionVisual => ({ place: 'after', node });
+const below = (node: ReactNode): SectionVisual => ({ place: 'below', node });
+
 const bespoke: Record<string, Bespoke> = {
+  'chatbot-development': {
+    visuals: {
+      overview: [ ['Chatbot işletmenizde hangi işleri', after(<CB.SourceChooserDemo />)], ['Yapay zekâ ile müşteri hizmetlerinde', after(<CB.MissingInfoDemo />)] ],
+      features: [ ['E-ticaret chatbot entegrasyonunda', after(<CB.AuthorityCardsDemo />)], ['Canlı desteğe aktarım', after(<CB.SupportStateDemo />)] ],
+      technologies: [ ['Web sitesi ile veri kaynakları', after(<CB.DataPathsDemo />)], ['Test ortamında hangi', after(<CB.TestReviewDemo />)] ],
+      process: [ ['Chatbot projesi beş aşamada', below(<CB.ProcessStagesDemo />)], ['Hangi durumlarda yayını bekletiriz', after(<CB.ReleaseDecisionDemo />)] ],
+      portfolio: [ ['Senaryo 1', after(<CB.ScenarioChatDemo scenario="urun" />)], ['Senaryo 2', after(<CB.ScenarioChatDemo scenario="siparis" />)], ['Senaryo 3', after(<CB.ScenarioChatDemo scenario="parca" />)] ],
+      pricing: [ ['Chatbot maliyeti hangi kalemlerden', after(<CB.CostItemsDemo />)], ['Aynı mağaza için neden', after(<CB.ScopeCompareDemo />)] ],
+    },
+  },
   'ecommerce-meta-ads': {
     overviewArt: <EcommerceMetaAdsScene />,
     heroArt: {

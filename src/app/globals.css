@@ -2451,3 +2451,16 @@ textarea.form-input {
   .orbit-glow { animation: orbitGlow 2.4s ease-in-out infinite; }
   .orbit-scene[data-orbit-paused="true"] svg * { animation-play-state: paused !important; }
 }
+
+/* Chatbot service demos: short, user-triggered transitions; off for prefers-reduced-motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .cb-fade { animation: cbFade 180ms ease-out both; }
+  .cb-rise { animation: cbFade 400ms ease-out both; }
+  .cb-pop { animation: cbPop 300ms ease-out both; }
+  .cb-line { animation: cbLine 1500ms ease-out both; }
+  .cb-travel { animation: cbTravel 900ms ease-in-out both; }
+}
+@keyframes cbFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cbPop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes cbLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes cbTravel { from { left: 0; } to { left: calc(100% - 0.5rem); } }

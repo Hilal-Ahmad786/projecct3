@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import FaqAccordion from './FaqAccordion';
 import { join } from 'node:path';
 import { Children, Fragment, cloneElement, isValidElement, type ReactElement, type ReactNode } from 'react';
 import Link from '@/components/IntentLink';
@@ -99,7 +100,7 @@ export const SECTION_TONES = ['gray', 'white', 'ivory'] as const;
 export type SectionTone = (typeof SECTION_TONES)[number];
 const toneClass = { gray: 'bg-background-gray', white: 'bg-white', ivory: 'bg-heritage-ivory' } as const;
 
-export type SectionVisual = { place: 'aside' | 'below'; node: ReactNode };
+export type SectionVisual = { place: 'aside' | 'below' | 'after'; node: ReactNode };
 
 export interface ServiceMdConfig<P extends string> {
   enquiry: string;
@@ -113,6 +114,8 @@ export interface ServiceMdConfig<P extends string> {
   insert?: (page: P) => { after: string | null; node: ReactNode; jump: { href: string; label: string } } | undefined;
   /** Closing blocks after the last section (related pages, CTA). */
   footer: (page: P, tone: SectionTone) => ReactNode;
+  /** Render FAQ answers as an accessible accordion (open in server HTML, collapsed after hydration). */
+  faqAccordion?: boolean;
   /** Optional service/page-specific IDs for stable CTA and jump targets. */
   sectionId?: (page: P, title: string) => string | undefined;
 }
@@ -120,6 +123,9 @@ export interface ServiceMdConfig<P extends string> {
 function SubGroup<P extends string>({ chunk, page, config }: { chunk: Chunk; page: P; config: ServiceMdConfig<P> }) {
   if (!chunk.subs.length) return null;
   const { enquiry } = config;
+  if (isFaqChunk(chunk) && config.faqAccordion) {
+    return <FaqAccordion idPrefix={`faq-${sectionId(chunk.title)}`} items={chunk.subs.map((s) => ({ title: s.title, body: <Blocks text={s.body} enquiry={enquiry} /> }))} />;
+  }
   if (isFaqChunk(chunk)) {
     return <div className="mt-6 max-w-4xl divide-y divide-heritage-sand border-y border-heritage-sand">{chunk.subs.map((s) => <div key={s.title} className="py-5"><h3 className="text-base font-semibold text-gray-900">{s.title}</h3><div className="mt-2 [&_p]:text-sm [&_p]:leading-6"><Blocks text={s.body} enquiry={enquiry} /></div></div>)}</div>;
   }
@@ -149,6 +155,7 @@ function ChunkSection<P extends string>({ chunk, page, index, config }: { chunk:
         {rest && <div className="mt-5"><Blocks text={rest} enquiry={config.enquiry} /></div>}
         {visual?.place === 'below' && visual.node}
         <SubGroup chunk={chunk} page={page} config={config} />
+        {visual?.place === 'after' && visual.node}
       </div>
     </section>
   );
