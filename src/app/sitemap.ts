@@ -20,6 +20,7 @@ import googleSearchAdsArticles from '../../content/blog/google-search-ads/manife
 import googleShoppingArticles from '../../content/blog/google-shopping/manifest.json';
 import performanceMaxArticles from '../../content/blog/performance-max/manifest.json';
 import ecommerceMetaAdsArticles from '../../content/blog/ecommerce-meta-ads/manifest.json';
+import chatbotDevelopmentArticles from '../../content/blog/chatbot-development/manifest.json';
 
 import { SITE_URL as baseUrl } from '@/config/site';
 const allLocales: Locale[] = ['en', 'tr', 'de', 'ar', 'ur'];
@@ -244,6 +245,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: PRIORITY.blogPost,
       changeFreq: 'monthly',
       date: new Date('2026-11-24T00:00:00Z'),
+      includeAlternates: false,
+    }));
+  });
+  chatbotDevelopmentArticles.forEach(({ slug, datePublished }) => {
+    entries.push(entry('tr', `/services/chatbot-development/blog/${slug}`, {
+      priority: PRIORITY.blogPost,
+      changeFreq: 'monthly',
+      date: new Date(`${datePublished}T00:00:00Z`),
       includeAlternates: false,
     }));
   });

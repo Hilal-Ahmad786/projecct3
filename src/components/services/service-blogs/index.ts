@@ -17,6 +17,7 @@ import { facebookAdsBlog } from './facebook-ads';
 import { instagramAdsBlog } from './instagram-ads';
 import { performanceMaxBlog } from './performance-max';
 import { ecommerceMetaAdsBlog } from './ecommerce-meta-ads';
+import { chatbotDevelopmentBlog } from './chatbot-development';
 
 // Presentation config per service blog. The list of enabled services/locales
 // lives in src/lib/service-blogs.ts (kept JSX-free for the sitemap).
@@ -37,6 +38,7 @@ const definitions: Record<string, ServiceBlogDefinition> = {
   'facebook-ads': facebookAdsBlog,
   'instagram-ads': instagramAdsBlog,
   'ecommerce-meta-ads': ecommerceMetaAdsBlog,
+  'chatbot-development': chatbotDevelopmentBlog,
 };
 
 export function getServiceBlog(serviceSlug: string, locale: string): ServiceBlogDefinition | null {

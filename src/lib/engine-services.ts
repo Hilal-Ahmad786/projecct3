@@ -25,7 +25,7 @@ export const ENGINE_SERVICES: EngineServiceEntry[] = [
   { slug: 'hrms-development', date: '2026-11-20' },
   { slug: 'custom-business-software', date: '2026-11-20' },
   { slug: 'flutter-development', date: '2026-11-20' },
-  { slug: 'chatbot-development', date: '2026-11-20' },
+  { slug: 'chatbot-development', date: '2026-11-20', blog: true },
   { slug: 'whatsapp-bots', date: '2026-11-20' },
   { slug: 'ai-agents', date: '2026-11-20' },
   { slug: 'llm-services', date: '2026-11-20' },

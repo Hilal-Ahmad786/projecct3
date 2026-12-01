@@ -24,6 +24,7 @@ const SERVICE_BLOGS: Record<string, readonly string[]> = {
   'facebook-ads': ['tr'],
   'instagram-ads': ['tr'],
   'ecommerce-meta-ads': ['tr'],
+  'chatbot-development': ['tr'],
 };
 
 export function hasServiceBlog(category: string | null | undefined, locale: string): boolean {
