@@ -252,7 +252,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entries.push(entry('tr', `/services/chatbot-development/blog/${slug}`, {
       priority: PRIORITY.blogPost,
       changeFreq: 'monthly',
-      date: new Date(`${datePublished}T00:00:00Z`),
+      date: datePublished ? new Date(`${datePublished}T00:00:00Z`) : new Date('2026-12-02T00:00:00Z'),
       includeAlternates: false,
     }));
   });

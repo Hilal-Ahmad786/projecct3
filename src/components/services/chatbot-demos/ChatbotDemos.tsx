@@ -46,9 +46,27 @@ function useIntroHighlight(seen: boolean, n: number, gap: number) {
   const [active, setActive] = useState(-1);
   useEffect(() => {
     if (!seen || !motionOk()) return;
-    const timers: number[] = [];
-    for (let i = 0; i < n; i += 1) timers.push(window.setTimeout(() => setActive(i), i * gap));
-    return () => timers.forEach(window.clearTimeout);
+    let timer: number | undefined;
+    let next = 0;
+    const advance = () => {
+      if (document.visibilityState !== 'visible' || next >= n) return;
+      setActive(next);
+      next += 1;
+      if (next < n) timer = window.setTimeout(advance, gap);
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible' && timer === undefined) advance();
+      if (document.visibilityState !== 'visible' && timer !== undefined) {
+        window.clearTimeout(timer);
+        timer = undefined;
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    if (document.visibilityState === 'visible') advance();
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      if (timer !== undefined) window.clearTimeout(timer);
+    };
   }, [seen, n, gap]);
   return active;
 }
@@ -85,6 +103,9 @@ export function SourceChooserDemo() {
       <Choices label="Örnek soru türü" options={SOURCES} value={id} onChange={(v) => { setTouched(true); setId(v); }} />
       <div key={id} className="cb-fade mt-4"><Path steps={cur.steps} active={touched ? -1 : intro} /></div>
       <p className="mt-3 text-sm leading-6 text-gray-700" aria-live="polite">{cur.text}</p>
+      <ul className="mt-4 grid gap-2 text-sm leading-6 text-gray-700 sm:grid-cols-3" aria-label="Tüm örnek soru yolları">
+        {SOURCES.map((source) => <li key={source.id} className="rounded-lg border border-heritage-sand bg-white p-3"><span className="font-semibold text-gray-900">{source.label}:</span> {source.text}</li>)}
+      </ul>
     </div>
   </Frame>;
 }
@@ -134,6 +155,9 @@ export function SupportStateDemo() {
     <Choices label="Destek durumu" options={SUPPORT} value={id} onChange={setId} />
     <div key={id} className="cb-fade mt-4"><Path steps={cur.steps} /></div>
     <p className="mt-3 text-sm leading-6 text-gray-700" aria-live="polite">{cur.text}</p>
+    <ul className="mt-4 grid gap-2 text-sm leading-6 text-gray-700 sm:grid-cols-3" aria-label="Tüm destek durumu örnekleri">
+      {SUPPORT.map((state) => <li key={state.id} className="rounded-lg border border-heritage-sand bg-white p-3"><span className="font-semibold text-gray-900">{state.label}:</span> {state.text}</li>)}
+    </ul>
   </Frame>;
 }
 

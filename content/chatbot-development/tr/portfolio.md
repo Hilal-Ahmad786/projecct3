@@ -40,6 +40,8 @@ ikas, Shopify veya WooCommerce kullanmanız başlangıç değerlendirmesinin bir
 
 Ürün danışmanı için açıklamaların yeterliliğini, sipariş sorgusu için erişimi, destek aktarımı için ekibinizin kullandığı kanalı inceleriz. Gerekli bağlantı henüz yoksa ilk kapsam bilgi sunma ve yönlendirmeyle sınırlanabilir. Ayrıntıları [chatbot entegrasyon kapsamı sayfasında](/tr/hizmetler/chatbot-development/ozellikler) inceleyebilirsiniz.
 
+Mağaza mesajlarını görevlere ayırmak ve yayın öncesi kontrolleri planlamak için [e-ticaret chatbot hazırlık rehberine](/tr/hizmetler/chatbot-development/blog/e-ticaret-chatbot-siparis-destek) göz atabilirsiniz.
+
 ## Bir demo incelerken hangi durumları denemelisiniz?
 
 Yalnızca önceden hazırlanmış sorularla yapılan gösterim, uygulamanın sınırlarını ortaya çıkarmayabilir. Kendi müşterilerinizin sorduğu bir soruyu, eksik yazılmış bir talebi ve kaynakta bulunmayan bir bilgiyi denemek daha açıklayıcı olur. Beklenen yanıtı değerlendirirken işletmenizde geçerli olan bilgiyle karşılaştırın.

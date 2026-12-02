@@ -40,6 +40,8 @@ Bu temsili örnekte yanıt için ürün açıklaması gerekir. “Siparişim gö
 
 Müşteri sorusunu düzeltebilir, kaynakta olmayan bir özellik isteyebilir veya temsilci talep edebilir. Örnek akışın bu noktalarda nasıl devam edeceği önceden düşünülmelidir. Görüşmeyi bitirmekle müşterinin sorununu çözmek aynı sonuç değildir.
 
+[[CHATBOT:flow]]
+
 [[PAKSOFT_CTA:middle]]
 
 ## İşletmeler için hangi kullanım alanları değerlendirilebilir?

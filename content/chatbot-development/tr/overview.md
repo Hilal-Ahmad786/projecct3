@@ -33,6 +33,8 @@ Mağazanızın altyapısı, chatbot'un hangi verilere nasıl bağlanabileceğini
 
 Başlangıçta tek bir kullanım alanı seçmek, eksik verileri ve zorlayıcı soruları daha erken görmemizi sağlar. Kapsamı, test sonuçları ve ekibinizin ihtiyaçlarına göre genişletiriz.
 
+Mağazanız için ürün, sipariş ve destek görevlerini planlama konusunda [e-ticaret chatbot rehberini okuyun](/tr/hizmetler/chatbot-development/blog/e-ticaret-chatbot-siparis-destek).
+
 ## Yapay zekâ ile müşteri hizmetlerinde kontrol nasıl sağlanır?
 
 Her müşterinin sorusu aynı biçimde gelmez. Yazım hataları, eksik sipariş bilgileri ve aynı mesajdaki birden fazla talep test kapsamına alınmalıdır. Yanıtların doğruluğunu yalnızca düzgün yazılmış örnek sorularla değerlendirmeyiz.
