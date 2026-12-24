@@ -22,6 +22,7 @@ import { getGoogleShoppingGuide, getGoogleShoppingGuides } from '@/components/se
 import { getPerformanceMaxGuide, getPerformanceMaxGuides } from '@/components/services/service-blogs/performance-max';
 import { getEcommerceMetaAdsGuide, getEcommerceMetaAdsGuides } from '@/components/services/service-blogs/ecommerce-meta-ads';
 import { getChatbotDevelopmentGuide, getChatbotDevelopmentGuides } from '@/components/services/service-blogs/chatbot-development';
+import { getWhatsappBotsGuide, getWhatsappBotsGuides } from '@/components/services/service-blogs/whatsapp-bots';
 
 // DB-backed service guides (see getServiceBlogArticle) pick up edits hourly;
 // admin saves also revalidate the 'blog' cache tag immediately.
@@ -48,7 +49,8 @@ export function generateStaticParams() {
   const facebookAds = getFacebookAdsGuides().map(({ slug: articleSlug }) => ({ locale: 'tr', slug: 'facebook-ads', articleSlug }));
   const instagramAds = getInstagramAdsGuides().map(({ slug: articleSlug }) => ({ locale: 'tr', slug: 'instagram-ads', articleSlug }));
   const chatbotDevelopment = getChatbotDevelopmentGuides().map(({ slug: articleSlug }) => ({ locale: 'tr', slug: 'chatbot-development', articleSlug }));
-  return [...chatbotDevelopment, ...ecommerceMetaAds, ...instagramAds, ...facebookAds, ...metaAds, ...corporate, ...shopify, ...customEcommerce, ...marketplace, ...seo, ...ecommerceSeo, ...technicalSeo, ...googleAds, ...googleSearchAds, ...googleShopping, ...performanceMax];
+  const whatsappBots = getWhatsappBotsGuides().map(({ slug: articleSlug }) => ({ locale: 'tr', slug: 'whatsapp-bots', articleSlug }));
+  return [...whatsappBots, ...chatbotDevelopment, ...ecommerceMetaAds, ...instagramAds, ...facebookAds, ...metaAds, ...corporate, ...shopify, ...customEcommerce, ...marketplace, ...seo, ...ecommerceSeo, ...technicalSeo, ...googleAds, ...googleSearchAds, ...googleShopping, ...performanceMax];
 }
 
 interface PageProps {
@@ -111,6 +113,11 @@ async function getServiceBlogArticle(serviceSlug: string, locale: string, articl
   }
   if (serviceSlug === 'performance-max' && locale === 'tr') {
     const post = getPerformanceMaxGuide(articleSlug);
+    if (!post) return null;
+    return { blog, post, canonical: `${SITE_URL}${serviceBlogPath(blog.config)}/${articleSlug}` };
+  }
+  if (serviceSlug === 'whatsapp-bots' && locale === 'tr') {
+    const post = getWhatsappBotsGuide(articleSlug);
     if (!post) return null;
     return { blog, post, canonical: `${SITE_URL}${serviceBlogPath(blog.config)}/${articleSlug}` };
   }
@@ -240,6 +247,7 @@ export default async function CorporateWebsiteGuideRoute({ params }: PageProps) 
       : slug === 'google-search-ads' ? getGoogleSearchAdsGuides().map((guide) => ({ slug: guide.slug, title: guide.title, excerpt: guide.excerpt, featuredImage: guide.featuredImage }))
       : slug === 'google-shopping' ? getGoogleShoppingGuides().map((guide) => ({ slug: guide.slug, title: guide.title, excerpt: guide.excerpt, featuredImage: guide.featuredImage }))
       : slug === 'performance-max' ? getPerformanceMaxGuides().map((guide) => ({ slug: guide.slug, title: guide.title, excerpt: guide.excerpt, featuredImage: guide.featuredImage }))
+      : slug === 'whatsapp-bots' ? getWhatsappBotsGuides().map((guide) => ({ slug: guide.slug, title: guide.title, excerpt: guide.excerpt, featuredImage: guide.featuredImage }))
       : slug === 'chatbot-development' ? getChatbotDevelopmentGuides().map((guide) => ({ slug: guide.slug, title: guide.title, excerpt: guide.excerpt, featuredImage: guide.featuredImage }))
       : slug === 'ecommerce-meta-ads' ? getEcommerceMetaAdsGuides().map((guide) => ({ slug: guide.slug, title: guide.title, excerpt: guide.excerpt, featuredImage: guide.featuredImage }))
       : await (async () => {

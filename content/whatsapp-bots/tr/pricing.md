@@ -1,52 +1,77 @@
-## Hangi gider kime ödenir?
+## Hangi gideri ne zaman ve kime ödersiniz?
 
-| Gider | Kime ödenir? | Neye bağlıdır? |
+| Gider | Ne zaman oluşur? | Kime ödenir? |
 | --- | --- | --- |
-| Mesaj ve API ücreti | İşletmenizin Meta ve sağlayıcı hesabından | Mesaj türüne, hacmine ve sağlayıcı koşullarına göre değişir |
-| Geliştirme | PakSoft’a | Akış sayısına ve entegrasyonlara göre belirlenir |
-| Barındırma ve sağlayıcı paneli | Sizin hesabınıza veya PakSoft’a | Seçilen sağlayıcıya ve trafiğe göre değişir |
-| Bakım ve şablon güncellemeleri | PakSoft’a | Akış değişikliği sıklığına göre belirlenir |
+| Konuşma tasarımı, geliştirme ve test | İlk kurulumda ve sonradan eklenen yeni işlerde | PakSoft’a |
+| Mesajlaşma ve varsa API sağlayıcı ücretleri | Kullanıma ve seçilen hizmetin tarifesine göre | İşletmenizin hesabı üzerinden Meta’ya veya ilgili sağlayıcıya |
+| Barındırma ve ekip paneli | Seçilen altyapı ve abonelik sürdükçe | Hesap düzenine göre sağlayıcıya veya PakSoft’a |
+| Yapay zekâ kullanımı | Projede ücretli bir model kullanılıyorsa ilgili plana göre | Teklifte belirtilen hizmet sağlayıcısına veya hizmeti faturalandıran tarafa |
+| Bakım ve akış güncellemeleri | Düzenli bakım seçildiğinde veya ek çalışma istendiğinde | Kararlaştırılan kapsam üzerinden PakSoft’a |
 
-## WhatsApp Bot fiyatını neler etkiler?
+Mevcut destek panelinizi kullanabiliyorsak önce aboneliğinizin hangi ihtiyaçları karşıladığını inceleriz. Örneğin ekibiniz zaten aynı ekranda mesajları yanıtlıyorsa yeni bir panel için bütçe ayırmadan önce botun görüşmeyi bu ekrana aktarabildiğini kontrol ederiz.
 
-WhatsApp Bot için herkese uyan tek bir fiyat yoktur; kapsam ve işin büyüklüğü belirleyicidir. Bu sayfada tutar vermeyiz. Fiyatı etkileyen başlıca etkenler şunlardır:
+Hesap kurulumu ve mesajlaşma bağlantısı da gerekiyorsa [WhatsApp Business API entegrasyonu](/tr/hizmetler/whatsapp-business-api) kapsamında hangi işlerin yapılacağını teklifin ilgili bölümünde belirtiriz.
 
-- **Akış sayısı.** Sipariş, randevu ve destek akışlarının her biri ayrı tasarım ve test gerektirir
-- **Entegrasyon.** Sipariş, takvim veya CRM sistemine bağlanmak ek geliştirme ister
-- **Şablon sayısı.** Her şablon platform onayından geçmelidir
-- **Mesaj hacmi.** Sağlayıcı ücretleri hacme göre değişir
-- **Devir düzeni.** Çok temsilcili devir panelleri kapsamı genişletir
+## WhatsApp bot fiyatını en çok hangi işler etkiler?
 
-## Üç farklı çalışma kapsamı
+Bir mağazanın “Kargo sorularını bot yanıtlasın” talebini ele alalım. Müşterinin beklediği yanıta göre üç farklı çalışma ortaya çıkabilir.
 
-| Kapsam | Kimin işi? | Ne zaman uygun? |
+| Müşterinin sorusu | Botun yapacağı iş | Teklife yansıyan çalışma |
 | --- | --- | --- |
-| Danışmanlık | Siz uygularsınız, biz yönlendiririz | Kendi ekibi işi yürütebilen işletmeler |
-| Uygulama | Biz planlar ve uygularız | Düzenli teslim bekleyenler |
-| Uygulama ve süreklilik | Biz uygular, izler ve geliştiririz | Sürekli iyileştirme isteyenler |
+| “Kaç günde kargoya veriyorsunuz?” | Mağazanın gönderim koşullarını açıklamak | İçeriği hazırlamak ve istisnaları belirlemek |
+| “Siparişim yola çıktı mı?” | Doğrulama sonrası ilgili siparişin durumunu göstermek | Mağaza bağlantısını kurmak, erişimi ve hata durumlarını test etmek |
+| “İki paketten biri gelmedi, kayıt açar mısınız?” | Eksik paketi belirleyip destek talebi oluşturmak | Ürün ve gönderi kayıtlarını eşleştirmek, talebin doğru ekibe ulaştığını kontrol etmek |
 
-## Teklifleri karşılaştırırken bunları sorun
+Üç soru da kargoyla ilgili. İlkinde mağazanızın güncel gönderim koşulları yeterli olabilir. Sonuncusunda ise botun mağaza ve destek sistemlerinde aynı gönderiyi takip edebilmesi gerekir. Bu yüzden teklif hazırlarken her sorunun ardından ekibinizin hangi ekranı açtığını da soruyoruz.
 
-1. Hangi işler teklife dahil, hangileri kapsam dışı?
-2. Teslimlerin biçimi, sayısı ve revizyon hakkı nedir?
-3. Üçüncü taraf ücretleri ayrı mı yazılmış?
-4. Raporda hangi kararlar açıklanacak ve ne sıklıkla paylaşılacak?
-5. Çalışma bittiğinde hesaplar, dosyalar ve veriler kimde kalacak?
+Farklı taleplerin nasıl ele alınabileceğini [WhatsApp bot örneklerinde](/tr/hizmetler/whatsapp-bots/portfoy) görebilirsiniz.
 
-## Sık sorulan fiyat soruları
+## Hangi çalışma biçimi işletmenize uygun?
 
-### WhatsApp Bot için sabit bir fiyat listesi var mı?
+### Danışmanlık
 
-Hayır. Kapsam, işin büyüklüğü ve ihtiyaç duyulan araçlar fiyatı değiştirir; teklifte kalemler ayrı yazılır.
+Uygulamayı kendi yazılım ekibiniz yapacaksa görüşme örneklerini birlikte inceleyebilir, hangi bağlantıların gerektiğini ve teslimden önce nelerin test edileceğini belirleyebiliriz. Teklifte görüşme sayısını, hazırlanacak belgeleri ve inceleme kapsamını belirtiriz.
 
-### Yalnızca danışmanlık alabilir miyim?
+### Uygulama
 
-Evet. Kendi ekibiniz işi yürütüyorsa planlama ve kontrol desteği ayrı bir kapsam olabilir.
+İlk sürümü PakSoft’un geliştirmesini istiyorsanız konuşma tasarımını, gerekli bağlantıları, testleri ve yayına geçiş adımlarını birlikte planlarız. Teslimden sonra içerikleri kimin güncelleyeceğini ve ekibinizin hangi hesaplara erişeceğini önceden netleştiririz.
 
-### Kesin sonuç veya getiri garantisi var mı?
+### Uygulama ve sürekli destek
 
-Hayır. Sonuçlar birçok etkene bağlıdır; bu nedenle belirli bir sonuç sözü vermeyiz. Ölçüm ve raporlama ile ilerlemeyi şeffaf gösteririz.
+Ürünleriniz, kampanya dönemleriniz veya destek kurallarınız sık değişiyorsa düzenli inceleme ve güncelleme isteyebilirsiniz. Bakım teklifinde kontrol sıklığını, kapsama giren değişiklikleri ve ayrıca fiyatlandırılacak işleri belirtiriz. Örneğin mevcut teslimat metnini düzeltmekle yeni bir kargo firmasını sisteme bağlamak farklı çalışmalar gerektirir.
 
-## Kapsamınıza uygun teklif alın
+## İki teklifi aynı bütçe üzerinden nasıl karşılaştırırsınız?
 
-Hedefinizi ve mevcut durumunuzu paylaşın; çalışma kapsamını ve maliyet kalemlerini ayrı ayrı yazalım.
+Önce her iki teklifte de aynı müşteri talebinin nerede tamamlandığını kontrol edin. Bir teklif müşteriyi takip sayfasına yönlendiriyor, diğeri ise doğrulama sonrası WhatsApp içinde paket durumunu gösteriyorsa geliştirme bedelleri farklı işleri kapsıyor demektir.
+
+Ardından iki teklif için aynı dönemi ve aynı kullanım tahminini seçin. Örneğin üç aylık bir karşılaştırmada şu hesabı kullanabilirsiniz.
+
+**Üç aylık tahmini toplam = tek seferlik kurulum + üç ayın sabit giderleri + üç ayın tahmini kullanım giderleri + seçilen ek işler**
+
+Bir abonelik kurulum bedeline dâhilse aynı dönemi iki kez saymayın. Tekliflerde para birimini, vergilerin dahil olup olmadığını ve tahminin hangi kullanım miktarına dayandığını da kontrol edin.
+
+Yoğun dönemlerde mesaj sayınız artıyorsa normal bir ayla yoğun bir ayı ayrı değerlendirelim. Geçmiş kullanım veriniz yoksa hangi giderleri şimdiden hesaplayabildiğimizi ve hangilerini ilk kullanım döneminde ölçmemiz gerektiğini belirtelim.
+
+## WhatsApp bot maliyeti hakkında sık sorulan sorular
+
+### Sabit bir WhatsApp bot fiyat listeniz var mı?
+
+Her proje için kapsamı inceleyerek teklif hazırlıyoruz. Başlangıçta tek bir göreve odaklanmak isterseniz o görevin bedelini ve daha sonra eklenebilecek işleri ayrı gösterebiliriz.
+
+### Botu kurduktan sonra her ay PakSoft’a ödeme yapacak mıyım?
+
+Düzenli bakım, barındırma veya başka bir hizmeti PakSoft üzerinden alıp almayacağınıza bağlı. Bakımı kendi ekibiniz üstlense bile kullandığınız dış hizmetlerin ücretleri devam edebilir. Teklifte her ödemenin hangi hesaptan yapılacağını görebilirsiniz.
+
+### Yapay zekâ kullanmadan başlayabilir miyiz?
+
+Evet. Müşterinin bir konu seçmesi ve önceden hazırlanmış bir yanıt alması yeterliyse basit bir akışla başlayabiliriz. Serbest yazılan ürün sorularını anlamak için model kullanmayı düşünüyorsanız önce örnek mesajlarla ihtiyacı değerlendirelim.
+
+### Teklif için aylık mesaj sayısını bilmem gerekiyor mu?
+
+Yaklaşık bir sayı ilk görüşmede yardımcı olur. Elinizde yalnızca görüşme sayısı varsa onu da paylaşabilirsiniz. Bir görüşme birden fazla mesaj içerebildiği için kullanım tahmininde hangi sayıyı esas aldığımızı açıkça belirtiriz.
+
+## Mağazanız için teklif alın
+
+Mağaza adresinizi, kullandığınız destek aracını ve botun ilk olarak çözmesini istediğiniz soruyu paylaşın. Kişisel bilgileri çıkardığınız bir örnek konuşma, ekibinizin bugün hangi adımları izlediğini anlamamıza yardımcı olur.
+
+[WhatsApp bot geliştirme sürecini](/tr/hizmetler/whatsapp-bots/surec) inceleyebilir veya ilk sürüm için doğrudan teklif isteyebilirsiniz.

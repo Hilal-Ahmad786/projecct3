@@ -21,6 +21,7 @@ import googleShoppingArticles from '../../content/blog/google-shopping/manifest.
 import performanceMaxArticles from '../../content/blog/performance-max/manifest.json';
 import ecommerceMetaAdsArticles from '../../content/blog/ecommerce-meta-ads/manifest.json';
 import chatbotDevelopmentArticles from '../../content/blog/chatbot-development/manifest.json';
+import whatsappBotsArticles from '../../content/blog/whatsapp-bots/manifest.json';
 
 import { SITE_URL as baseUrl } from '@/config/site';
 const allLocales: Locale[] = ['en', 'tr', 'de', 'ar', 'ur'];
@@ -245,6 +246,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: PRIORITY.blogPost,
       changeFreq: 'monthly',
       date: new Date('2026-11-24T00:00:00Z'),
+      includeAlternates: false,
+    }));
+  });
+  whatsappBotsArticles.forEach(({ slug, datePublished }) => {
+    entries.push(entry('tr', `/services/whatsapp-bots/blog/${slug}`, {
+      priority: PRIORITY.blogPost,
+      changeFreq: 'monthly',
+      date: new Date(`${datePublished}T00:00:00Z`),
       includeAlternates: false,
     }));
   });
