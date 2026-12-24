@@ -1,12 +1,12 @@
 import type { Reel } from '@/lib/reels';
 import ReelPlayer from './ReelPlayer';
 
-const T: Record<string, { eyebrow: string; heading: string; sub: string; play: string; ig: string; demo: string }> = {
-  tr: { eyebrow: 'Kısa videolar', heading: 'Instagram’da paylaştığımız kısa videolar', sub: 'Hizmetlerimizi birkaç saniyede gösteren kısa anlatımlar. Oynat tuşuna basana kadar video yüklenmez.', play: 'Videoyu oynat', ig: 'Instagram’da izle', demo: 'Temsili demo' },
-  en: { eyebrow: 'Short videos', heading: 'Short videos from our Instagram', sub: 'Quick walkthroughs of our services. The video loads only when you press play.', play: 'Play video', ig: 'Watch on Instagram', demo: 'Representative demo' },
-  de: { eyebrow: 'Kurzvideos', heading: 'Kurzvideos von unserem Instagram', sub: 'Kurze Einblicke in unsere Leistungen. Das Video wird erst beim Abspielen geladen.', play: 'Video abspielen', ig: 'Auf Instagram ansehen', demo: 'Beispiel-Demo' },
-  ar: { eyebrow: 'فيديوهات قصيرة', heading: 'فيديوهات قصيرة من حسابنا على إنستغرام', sub: 'شروحات سريعة لخدماتنا. لا يتم تحميل الفيديو إلا عند الضغط على التشغيل.', play: 'تشغيل الفيديو', ig: 'شاهد على إنستغرام', demo: 'عرض توضيحي' },
-  ur: { eyebrow: 'مختصر ویڈیوز', heading: 'ہمارے انسٹاگرام کی مختصر ویڈیوز', sub: 'ہماری خدمات کی فوری جھلکیاں۔ ویڈیو صرف پلے دبانے پر لوڈ ہوتی ہے۔', play: 'ویڈیو چلائیں', ig: 'انسٹاگرام پر دیکھیں', demo: 'نمونہ ڈیمو' },
+const T: Record<string, { eyebrow: string; heading: string; sub: string; play: string; ig: string; demo: string; sound: string; mute: string }> = {
+  tr: { eyebrow: 'Kısa videolar', heading: 'Instagram’da paylaştığımız kısa videolar', sub: 'Hizmetlerimizi birkaç saniyede gösteren kısa anlatımlar. Bu bölüme geldiğinizde sessiz oynar, bölümden çıkınca durur.', play: 'Videoyu oynat', ig: 'Instagram’da izle', demo: 'Temsili demo', sound: 'Sesi aç', mute: 'Sesi kapat' },
+  en: { eyebrow: 'Short videos', heading: 'Short videos from our Instagram', sub: 'Quick walkthroughs of our services. It plays muted when you reach this section and pauses when you leave it.', play: 'Play video', ig: 'Watch on Instagram', demo: 'Representative demo', sound: 'Sound on', mute: 'Sound off' },
+  de: { eyebrow: 'Kurzvideos', heading: 'Kurzvideos von unserem Instagram', sub: 'Kurze Einblicke in unsere Leistungen. Es läuft stumm, sobald Sie diesen Bereich erreichen, und pausiert beim Verlassen.', play: 'Video abspielen', ig: 'Auf Instagram ansehen', demo: 'Beispiel-Demo', sound: 'Ton an', mute: 'Ton aus' },
+  ar: { eyebrow: 'فيديوهات قصيرة', heading: 'فيديوهات قصيرة من حسابنا على إنستغرام', sub: 'شروحات سريعة لخدماتنا. يعمل بدون صوت عند وصولك إلى هذا القسم ويتوقف عند مغادرته.', play: 'تشغيل الفيديو', ig: 'شاهد على إنستغرام', demo: 'عرض توضيحي', sound: 'تشغيل الصوت', mute: 'كتم الصوت' },
+  ur: { eyebrow: 'مختصر ویڈیوز', heading: 'ہمارے انسٹاگرام کی مختصر ویڈیوز', sub: 'ہماری خدمات کی فوری جھلکیاں۔ اس حصے میں پہنچنے پر خاموشی سے چلتی ہے اور باہر نکلنے پر رک جاتی ہے۔', play: 'ویڈیو چلائیں', ig: 'انسٹاگرام پر دیکھیں', demo: 'نمونہ ڈیمو', sound: 'آواز آن', mute: 'آواز بند' },
 };
 const tx = (l: string) => T[l] ?? T.en;
 const IgLink = ({ reel, label }: { reel: Reel; label: string }) => reel.instagram ? <a href={reel.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-[#095D5C] underline-offset-4 hover:underline">{label}<span aria-hidden="true">↗</span></a> : null;
@@ -24,7 +24,7 @@ export function HomeReels({ reels, locale }: { reels: Reel[]; locale: string }) 
         <ul className="mt-8 flex snap-x gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:overflow-visible lg:grid-cols-4">
           {reels.map((r) => (
             <li key={r.id} className="w-56 shrink-0 snap-start sm:w-auto">
-              <ReelPlayer reel={r} playLabel={t.play} />
+              <ReelPlayer reel={r} playLabel={t.play} soundLabel={t.sound} mutedLabel={t.mute} />
               <p className="mt-3 text-sm font-semibold text-heritage-ink">{r.title}</p>
               <IgLink reel={r} label={t.ig} />
             </li>
@@ -41,7 +41,7 @@ export function ServiceReel({ reel, locale = 'tr' }: { reel?: Reel; locale?: str
   const t = tx(locale);
   return (
     <figure className="not-prose my-8 grid items-center gap-5 rounded-2xl border border-heritage-sand bg-heritage-ivory p-4 sm:grid-cols-[220px_1fr] sm:p-5">
-      <ReelPlayer reel={reel} playLabel={t.play} className="mx-auto max-w-[220px]" />
+      <ReelPlayer reel={reel} playLabel={t.play} soundLabel={t.sound} mutedLabel={t.mute} className="mx-auto max-w-[220px]" />
       <figcaption>
         <span className="rounded-full border border-[#0E7C7B]/40 bg-white px-3 py-1 text-xs font-semibold text-[#095D5C]">{t.demo}</span>
         <p className="mt-3 text-lg font-bold text-heritage-ink">{reel.title}</p>
