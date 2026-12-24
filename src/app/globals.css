@@ -2483,3 +2483,11 @@ textarea.form-input {
 @keyframes waLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes waLineV { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes waDot { 0%, 100% { opacity: 0.3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-2px); } }
+
+/* WhatsApp Bot: scroll-in scenes. Steps are only hidden once JS has marked the scene, so no-JS and reduced-motion read fully. */
+@media (prefers-reduced-motion: no-preference) {
+  .wa-scene[data-js="1"] .wa-s { opacity: 0; transform: translateY(8px); transition: opacity 420ms ease-out, transform 420ms ease-out; transition-delay: calc(var(--i, 0) * 380ms); }
+  .wa-scene[data-js="1"][data-in="1"] .wa-s { opacity: 1; transform: none; }
+  .wa-scene[data-js="1"] .wa-bar { transform: scaleX(0); transform-origin: left center; transition: transform 600ms ease-out; transition-delay: calc(var(--i, 0) * 380ms); }
+  .wa-scene[data-js="1"][data-in="1"] .wa-bar { transform: scaleX(1); }
+}
