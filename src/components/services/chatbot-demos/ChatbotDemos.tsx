@@ -8,7 +8,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 const focus = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heritage-turquoise focus-visible:ring-offset-2';
 const btn = (on: boolean) => `min-h-11 rounded-lg border px-4 py-2 text-left text-sm font-semibold transition-colors ${focus} ${on ? 'border-heritage-turquoise-deep bg-heritage-turquoise-deep text-white' : 'border-heritage-sand bg-white text-gray-800 hover:border-heritage-turquoise'}`;
 
-function Frame({ title, note, children, badge = 'Temsili akış' }: { title: string; note?: string; children: ReactNode; badge?: string }) {
+export function Frame({ title, note, children, badge = 'Temsili akış' }: { title: string; note?: string; children: ReactNode; badge?: string }) {
   return <figure className="my-8 rounded-2xl border border-heritage-sand bg-heritage-ivory p-4 sm:p-6">
     <figcaption className="mb-4 flex flex-wrap items-center gap-2">
       <span className="rounded-full border border-heritage-turquoise/30 bg-white px-3 py-1 text-xs font-semibold text-heritage-turquoise-deep">{badge}</span>
@@ -19,14 +19,14 @@ function Frame({ title, note, children, badge = 'Temsili akış' }: { title: str
   </figure>;
 }
 
-function Choices<T extends string>({ label, options, value, onChange }: { label: string; options: readonly { id: T; label: string }[]; value: T; onChange: (id: T) => void }) {
+export function Choices<T extends string>({ label, options, value, onChange }: { label: string; options: readonly { id: T; label: string }[]; value: T; onChange: (id: T) => void }) {
   return <div role="group" aria-label={label} className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
     {options.map((o) => <button key={o.id} type="button" aria-pressed={value === o.id} onClick={() => onChange(o.id)} className={btn(value === o.id)}>{o.label}</button>)}
   </div>;
 }
 
 /** True once the element has been in view; stays true afterwards. */
-function useInViewOnce<T extends HTMLElement>(): [React.RefObject<T | null>, boolean] {
+export function useInViewOnce<T extends HTMLElement>(): [React.RefObject<T | null>, boolean] {
   const ref = useRef<T | null>(null);
   const [seen, setSeen] = useState(false);
   useEffect(() => {

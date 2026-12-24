@@ -69,6 +69,8 @@ WhatsApp Business Platform’da müşterinin gönderdiği her yeni mesaj 24 saat
 
 Örneğin müşteri pazartesi 14.00’te yazdıktan sonra 17.00’de ürünün rengini de belirtirse hesaplama son mesajdan başlar. Arada başka müşteri mesajı gelmezse salı 16.00’da süre hâlâ açıktır. Salı 18.00’de ise dolmuştur. Müşteri salı 18.05’te yeniden yazarsa yeni bir süre başlar.
 
+[[WHATSAPP:window]]
+
 İşletmenin sonradan kampanya göndermesi ayrı bir konudur. Müşterinin stok sormasını kampanya izni olarak değerlendirmeyin. İzin, iletişimden çıkma ve otomatik yanıttan bir kişiye ulaşma koşulları için [WhatsApp’ın resmî işletme mesajlaşma politikasını](https://whatsappbusiness.com/policy/) inceleyebilirsiniz.
 
 ## İlk botunuzu nasıl test edebilirsiniz?

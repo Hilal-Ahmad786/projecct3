@@ -20,9 +20,7 @@ Kullanmak istediğiniz WhatsApp numarasını, mevcut hesapları ve destek ekibin
 
 Sipariş takibinde özellikle iki kaydı karşılaştırırız. Mağaza panelinde kargo etiketi oluşmuş olabilir. Taşıyıcının paketi teslim aldığını gösteren ilk hareket ise henüz görünmeyebilir. Böyle bir durumda müşteriye hangi bilginin aktarılacağını mağazanızın kullandığı durum kodlarına göre belirleriz.
 
-**Örnek yanıt** “Kargo etiketiniz hazır. Paketin taşıyıcıya teslim edildiğine dair henüz bir kayıt görünmüyor.”
-
-Bu yanıtı ancak ilgili kayıtları kontrol edebildiğimizde kullanırız. Taşıyıcı sistemine erişilemiyorsa sorgunun tamamlanamadığını açıkça belirtiriz.
+Aşağıdaki örnekte kargo kaydı değiştikçe botun yanıtının nasıl değiştiğini seçerek görebilirsiniz. Her yanıtı ancak ilgili kayıtları kontrol edebildiğimizde kullanırız. Taşıyıcı sistemine erişilemiyorsa sorgunun tamamlanamadığını açıkça belirtiriz.
 
 ## 4. Konuşmayı ekibinizle birlikte test ediyoruz
 

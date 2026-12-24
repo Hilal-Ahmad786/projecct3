@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { CtaCopy } from '@/components/services/ServiceArticle';
 import type { ServiceBlogDefinition } from './types';
+import { WhatsAppMovementsExample, WhatsAppWindowExample } from '@/components/services/whatsapp-demos/WhatsAppArticleInteractions';
 import manifest from '../../../../content/blog/whatsapp-bots/manifest.json';
 
 const servicePath = '/tr/hizmetler/whatsapp-bots';
@@ -21,11 +22,16 @@ const articleCtas: Record<string, Partial<Record<'early' | 'middle' | 'closing',
     closing: articleCta('Mağazanız için sipariş takibini planlayalım', 'Mağaza adresinizi ve sipariş takibinde kullandığınız ekranları paylaşın.', 'WhatsApp bot hizmetini inceleyin', servicePath),
   },
 };
+const renderMarker = (marker: string) => {
+  if (marker === '[[WHATSAPP:window]]') return <WhatsAppWindowExample />;
+  if (marker === '[[WHATSAPP:movements]]') return <WhatsAppMovementsExample />;
+  return null;
+};
 const contentFor = (slug: string) => readFileSync(join(process.cwd(), 'content/blog/whatsapp-bots', `${slug}.md`), 'utf8');
 const readingMinutes = (text: string) => Math.max(1, Math.ceil(text.split(/\s+/).filter(Boolean).length / 220));
 
 export const whatsappBotsBlog: ServiceBlogDefinition = {
-  config: { serviceName: 'WhatsApp Bot Geliştirme', servicePath, blogLabel: 'WhatsApp Bot Rehberleri', brandLine: 'PakSoft · WhatsApp Bot Geliştirme', allGuidesLabel: 'Tüm WhatsApp bot rehberleri', overviewLabel: 'WhatsApp Bot Hizmetini İnceleyin', jsonLdSection: 'WhatsApp Bot Rehberleri', ctas: { early: cta, middle: cta, closing: { ...cta, heading: 'İlk WhatsApp akışınızı birlikte seçelim' } } },
+  config: { serviceName: 'WhatsApp Bot Geliştirme', servicePath, blogLabel: 'WhatsApp Bot Rehberleri', brandLine: 'PakSoft · WhatsApp Bot Geliştirme', allGuidesLabel: 'Tüm WhatsApp bot rehberleri', overviewLabel: 'WhatsApp Bot Hizmetini İnceleyin', jsonLdSection: 'WhatsApp Bot Rehberleri', renderMarker, ctas: { early: cta, middle: cta, closing: { ...cta, heading: 'İlk WhatsApp akışınızı birlikte seçelim' } } },
   defaultCategoryLabel: 'WhatsApp Bot Rehberi',
   articles: manifest.map((entry) => ({ ...entry, readingMinutes: readingMinutes(contentFor(entry.slug)), ctas: articleCtas[entry.slug] })),
 };

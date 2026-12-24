@@ -2464,3 +2464,22 @@ textarea.form-input {
 @keyframes cbPop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes cbLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes cbTravel { from { left: 0; } to { left: calc(100% - 0.5rem); } }
+
+/* WhatsApp bot service demos: short, user-triggered transitions; off for prefers-reduced-motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .wa-pop { animation: waPop 180ms ease-out both; }
+  .wa-line { transform-origin: left center; animation: waLine 160ms ease-out both; }
+  .wa-line-v { transform-origin: center top; animation: waLineV 160ms ease-out both; }
+  .wa-slide { transition: transform 180ms ease-out, left 180ms ease-out, opacity 180ms ease-out; }
+  .wa-typing span { animation: waDot 1s ease-in-out 3; }
+  .wa-typing span:nth-child(2) { animation-delay: 150ms; }
+  .wa-typing span:nth-child(3) { animation-delay: 300ms; }
+  .wa-hero-in { animation: waPop 500ms ease-out both; }
+  .wa-hero-dots span { animation: waDot 1.2s ease-in-out infinite; }
+  .wa-hero-dots span:nth-child(2) { animation-delay: 160ms; }
+  .wa-hero-dots span:nth-child(3) { animation-delay: 320ms; }
+}
+@keyframes waPop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes waLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes waLineV { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes waDot { 0%, 100% { opacity: 0.3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-2px); } }

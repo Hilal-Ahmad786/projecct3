@@ -64,6 +64,8 @@ Kargo firmasından aynı paket için iki kez “Dağıtıma çıktı” bilgisi 
 
 Bu ayrımı yapabilmek için paket numarasıyla birlikte hareketin kimliğini veya gerçekleşme zamanını kontrol edin. Sisteme geç ulaşan eski bir kayıt, daha yeni bir teslim bilgisinin üzerine yazılmamalı. İlk denemelerde olayların gerçekleşme sırasını değiştirerek botun hangi mesajı hazırladığını gözlemleyin.
 
+[[WHATSAPP:movements]]
+
 ## Yayına almadan önce altı deneme yapın
 
 1. Başka bir test hesabının sipariş numarasını girin. Doğrulama olmadan ürün, adres veya takip bilgisi görünmemeli.

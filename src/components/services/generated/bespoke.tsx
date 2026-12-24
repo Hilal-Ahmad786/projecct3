@@ -4,7 +4,9 @@ import type { SeoVisualName } from '@/components/seo/visuals/generated';
 import type { SectionVisual } from '@/components/e-commerce/ServiceMarkdownPage';
 import { HeroStage } from '@/components/services/hero-visuals/scenes-subpages';
 import * as CB from '@/components/services/chatbot-demos/ChatbotDemos';
-import { EcommerceMetaAdsScene } from '@/components/services/hero-visuals/scenes-3d';
+import * as WA from '@/components/services/whatsapp-demos/WhatsAppDemos';
+import { waHero } from '@/components/services/whatsapp-demos/WaHeroArt';
+import { EcommerceMetaAdsScene, WhatsAppBotScene } from '@/components/services/hero-visuals/scenes-3d';
 import type { SeoServiceConfig } from '../seo-pages/SeoServiceEngine';
 
 // Per-service overrides for generated services: an individual overview hero, sub-page hero illustrations and
@@ -47,6 +49,25 @@ const bespoke: Record<string, Bespoke> = {
       process: [ ['Chatbot projesi beş aşamada', below(<CB.ProcessStagesDemo />)], ['Hangi durumlarda yayını bekletiriz', after(<CB.ReleaseDecisionDemo />)] ],
       portfolio: [ ['Senaryo 1', after(<CB.ScenarioChatDemo scenario="urun" />)], ['Senaryo 2', after(<CB.ScenarioChatDemo scenario="siparis" />)], ['Senaryo 3', after(<CB.ScenarioChatDemo scenario="parca" />)] ],
       pricing: [ ['Chatbot maliyeti hangi kalemlerden', after(<CB.CostItemsDemo />)], ['Aynı mağaza için neden', after(<CB.ScopeCompareDemo />)] ],
+    },
+  },
+  'whatsapp-bots': {
+    overviewArt: <WhatsAppBotScene />,
+    heroArt: {
+      features: () => stage('WhatsApp bot özellikleri: ürün sorusundan göreve', waHero.features(), ['Soru', 'Kaynak', 'Görev', 'Aktarım'], 'Temsili'),
+      technologies: () => stage('WhatsApp bot teknolojileri: doğrulama ve yetkili sorgu', waHero.technologies(), ['Mesaj', 'Doğrulama', 'Sorgu', 'Yanıt'], 'Temsili'),
+      process: () => stage('WhatsApp bot süreci: kargo kaydına göre yanıt', waHero.process(), ['Plan', 'Hesap', 'Test', 'Yayın']),
+      portfolio: () => stage('WhatsApp bot örnekleri: iki paketli sipariş', waHero.portfolio(), ['Durum', 'Kontrol', 'Yanıt', 'Sonuç'], 'Temsili senaryo'),
+      pricing: () => stage('WhatsApp bot fiyatları: kapsam kalemleri', waHero.pricing(), ['Kapsam', 'Gider', 'Teklif', 'Onay'], 'Kalemler ayrı'),
+      faq: () => stage('WhatsApp bot hakkında sık sorulan sorular', waHero.faq(), ['Soru', 'Yanıt', 'Kapsam', 'Teklif']),
+    },
+    visuals: {
+      overview: [ ['WhatsApp chatbot hangi talepleri', after(<WA.FirstStepDemo />)], ['Sabit yanıt, konuşma akışı', after(<WA.AnswerSourceDemo />)] ],
+      features: [ ['Ürün sorularını onaylı', after(<WA.TaskPickerDemo />)], ['Temsilciye aktarımda konuşmanın', after(<WA.HandoffStateDemo />)] ],
+      technologies: [ ['Mağaza bağlantılarında okuma', after(<WA.ConnectionPathDemo />)], ['Hesap sahipliği, erişimler', after(<WA.AuthorityScopeDemo />)] ],
+      process: [ ['Hesabı ve mağaza bağlantılarını', after(<WA.ShipmentStateDemo />)], ['Konuşmayı ekibinizle birlikte test', after(<WA.HandoffTestDemo />)] ],
+      portfolio: [ ['İki paketli siparişte', after(<WA.SeparatePackagesDemo />)], ['Seçilen randevu saati', after(<WA.AppointmentDemo />)] ],
+      pricing: [ ['WhatsApp bot fiyatını en çok', after(<WA.ScopeCompareDemo />)], ['İki teklifi aynı bütçe', after(<WA.ExpensePlanDemo />)] ],
     },
   },
   'ecommerce-meta-ads': {

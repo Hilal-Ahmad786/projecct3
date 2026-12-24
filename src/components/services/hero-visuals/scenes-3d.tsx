@@ -1124,3 +1124,81 @@ export function EcommerceMetaAdsScene() {
     </svg>
   </>}</Frame>;
 }
+
+// WhatsApp Bot overview hero: a customer message, the bot asking for verification (lock), a delivered answer
+// (double tick) and a hand-off to the support team. Representative only: no brand logo, numbers or live data.
+export function WhatsAppBotScene() {
+  const steps = [['Mesaj', 14, 44], ['Doğrulama', 62, 54], ['Yanıt', 120, 44], ['Aktarım', 168, 56]] as const;
+  const toTeam = 'M134 112 C146 112 150 96 162 92';
+  return <Frame label="Temsili WhatsApp bot akışı: müşteri mesajı geliyor, bot önce doğrulama istiyor, yanıt iletiliyor ve gerektiğinde konuşma destek ekibine aktarılıyor.">{active => <>
+    <GirihHalo active={active} color={H.turquoise} opacity={0.14} />
+    <svg viewBox="0 0 240 240" className="absolute inset-0 h-full w-full" aria-hidden="true">
+      <defs>
+        <linearGradient id="wabA" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor={H.turquoise} /><stop offset="100%" stopColor={H.turquoiseDeep} /></linearGradient>
+        <filter id="wabS" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="4" floodColor={H.lapisDeep} floodOpacity="0.12" /></filter>
+      </defs>
+
+      {/* chat window */}
+      <motion.g {...loop(active, { y: [0, -2.5, 0] }, 8)}>
+        <rect x="12" y="16" width="122" height="176" rx="14" fill={H.white} filter="url(#wabS)" />
+        <motion.rect x="12" y="16" width="122" height="176" rx="14" fill="none" stroke={H.sand} strokeWidth="2" {...drawIn(0.1, 1)} />
+        <path d="M12 30a14 14 0 0 1 14-14h94a14 14 0 0 1 14 14v12H12z" fill="url(#wabA)" />
+        <circle cx="28" cy="31" r="7" fill={H.turquoiseLight} /><circle cx="28" cy="29" r="2.4" fill={H.turquoiseDeep} /><path d="M23.4 36c.6-3.2 3-4.4 4.6-4.4s4 1.2 4.6 4.4" fill="none" stroke={H.turquoiseDeep} strokeWidth="1.3" strokeLinecap="round" />
+        <text x="40" y="29.5" fontSize="6.4" fontWeight="700" fill={H.white}>Mağaza asistanı</text>
+        <text x="40" y="37" fontSize="4.8" fill={H.white} opacity="0.75">Temsili görüşme</text>
+        <rect x="12" y="42" width="122" height="150" fill={H.turquoiseLight} opacity="0.55" />
+
+        {/* customer bubble */}
+        <motion.g {...pop(0.8)}>
+          <rect x="52" y="50" width="74" height="24" rx="7" fill="#c9e8e2" />
+          <text x="58" y="61.5" fontSize="6.2" fill={H.lapisDeep}>Siparişim nerede?</text>
+          <path d="M110 68.4 l1.8 1.8 l3.2 -3.6 M114 68.4 l1.8 1.8 l3.2 -3.6" fill="none" stroke={H.turquoise} strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
+        </motion.g>
+        {/* bot asks for verification */}
+        <motion.g {...pop(1.6)}>
+          <rect x="20" y="82" width="86" height="28" rx="7" fill={H.white} stroke={H.sand} />
+          <rect x="26" y="88" width="9" height="7" rx="1.6" fill="none" stroke={H.turquoise} strokeWidth="1.3" /><path d="M28 88v-2a2.6 2.6 0 0 1 5 0v2" fill="none" stroke={H.turquoise} strokeWidth="1.3" />
+          <text x="40" y="92.5" fontSize="5.8" fill={H.lapisDeep}>Önce siparişinizi</text>
+          <text x="40" y="100.5" fontSize="5.8" fill={H.lapisDeep}>doğrulayalım.</text>
+        </motion.g>
+        {/* verified answer */}
+        <motion.g {...pop(2.6)}>
+          <rect x="20" y="118" width="100" height="32" rx="7" fill={H.white} stroke={H.sand} />
+          <text x="26" y="130" fontSize="5.8" fill={H.lapisDeep}>Kayıt kontrol edildi.</text>
+          <text x="26" y="138.5" fontSize="5.4" fill={H.lapisDeep} opacity="0.7">Durum burada görünür.</text>
+          <motion.circle cx="108" cy="143" r="3.4" fill={H.turquoise} {...loop(active, { scale: [1, 1.15, 1] }, 6, 4)} style={center} />
+          <Check cx={108} cy={143} r={4} />
+        </motion.g>
+        {/* typing dots */}
+        <motion.g {...pop(3.2)}>
+          <rect x="20" y="158" width="30" height="16" rx="7" fill={H.white} stroke={H.sand} />
+          {[0, 1, 2].map((i) => <motion.circle key={i} cx={29 + i * 6} cy="166" r="1.7" fill={H.turquoise} {...loop(active, { opacity: [0.25, 1, 0.25], y: [0, -1.6, 0] }, 1.2, i * 0.18)} />)}
+        </motion.g>
+      </motion.g>
+
+      {/* hand-off to the team */}
+      <motion.path d={toTeam} fill="none" stroke={H.turquoise} strokeWidth="1.4" strokeDasharray="3 3" {...drawIn(2.2, 0.7)} />
+      <Travel active={active} d={toTeam} delay={3.4} duration={1.4} period={6} color={H.turquoise} />
+      <motion.g {...pop(2.6)}>
+        <motion.g {...loop(active, { y: [0, -2, 0] }, 9, 1)}>
+          <rect x="150" y="40" width="76" height="96" rx="12" fill={H.white} stroke={H.turquoise} strokeOpacity="0.3" filter="url(#wabS)" />
+          <text x="158" y="54" fontSize="6.6" fontWeight="700" fill={H.lapisDeep}>Destek ekibi</text>
+          <circle cx="188" cy="76" r="12" fill={H.turquoiseLight} />
+          <circle cx="188" cy="72.6" r="4.2" fill={H.turquoise} /><path d="M180 84c1.6-5 5-6.6 8-6.6s6.4 1.6 8 6.6" fill="none" stroke={H.turquoise} strokeWidth="2.2" strokeLinecap="round" />
+          <rect x="158" y="96" width="60" height="12" rx="6" fill={H.turquoiseLight} />
+          <text x="188" y="104.4" textAnchor="middle" fontSize="5.6" fontWeight="700" fill={H.turquoiseDeep}>Görüşmeyi devralır</text>
+          <text x="188" y="122" textAnchor="middle" fontSize="5" fill={H.lapisDeep} opacity="0.65">Otomatik yanıtlar durur</text>
+        </motion.g>
+      </motion.g>
+
+      {/* honest status */}
+      <motion.g {...pop(3.0)}>
+        <rect x="150" y="146" width="76" height="32" rx="10" fill={H.ivory} stroke={H.saffron} filter="url(#wabS)" />
+        <text x="158" y="158" fontSize="5.8" fontWeight="700" fill={H.lapisDeep}>Sonuç doğrulanınca</text>
+        <text x="158" y="167" fontSize="5.8" fontWeight="700" fill={H.lapisDeep}>tamamlandı denir</text>
+      </motion.g>
+
+      <Rail active={active} steps={steps} />
+    </svg>
+  </>}</Frame>;
+}
