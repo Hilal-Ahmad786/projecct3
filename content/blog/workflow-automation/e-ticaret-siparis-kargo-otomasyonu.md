@@ -32,6 +32,8 @@ Depoya iletilecek kayıtta sipariş numarası, ürün kodu, adet ve sevk noktas�
 
 Örneğimizde P1 teslim edildiği sırada Ankara deposu henüz P2 kaydını açmamış olabilir. Sistem yalnızca mevcut paketlere bakarsa tek paketin teslim edildiğini görür ve siparişi yanlışlıkla kapatabilir.
 
+![Bir hediye kutusu henüz pakete atanmadığı için sipariş açık kalıyor.](/images/blog/workflow-automation/bolunmus-siparis-depo.webp)
+
 Bu yüzden her sipariş kalemi için şu hesabı yapın.
 
 **Pakete atanmamış adet = Sipariş edilen adet − Onaylanmış iptal adedi − Geçerli paketlere atanmış adet**
@@ -41,6 +43,8 @@ Hediye kutusu için hesap 1 − 0 − 0 = 1 çıkar. Henüz bir paket kaydı olm
 ### 3. Etiket oluşturulduktan sonra hangi olay beklenecek?
 
 Kargo firmasıyla kullandığınız bağlantıda hangi durumun fiziksel teslim almayı doğruladığını belirleyin. Müşteriye “Paketiniz yola çıktı” mesajını bu bilgi geldiğinde gönderin.
+
+![Müşteri bildirimi, taşıyıcının teslim alma kaydından sonra gönderiliyor.](/images/blog/workflow-automation/kargo-takip-bildirim.webp)
 
 Taşıyıcının veri akışında teslim alma bilgisi yoksa depo çıkış kaydını veya teslim tutanağını kontrol edecek bir sorumlu belirleyin. Takip ekranında hareket görünmediğinde paketin nerede olduğunu kesinmiş gibi bildirmeyin.
 

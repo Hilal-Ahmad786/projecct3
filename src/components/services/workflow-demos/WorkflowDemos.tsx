@@ -66,9 +66,22 @@ function Controls({ p }: { p: Player }) {
   </div>;
 }
 
-function Frame({ id, title, summary, children, controls, innerRef }: { id: string; title: string; summary: string; children: ReactNode; controls?: ReactNode; innerRef?: React.Ref<HTMLElement> }) {
+function Tracker({ labels, step }: { labels: string[]; step: number }) {
+  return <ol aria-hidden="true" className="mb-3 flex items-center">
+    {labels.map((l, i) => <li key={l} className="flex min-w-0 flex-1 items-center last:flex-none">
+      <span className="flex flex-col items-center gap-1">
+        <span className={`flex h-5 w-5 items-center justify-center rounded-full border text-[10px] font-semibold transition-colors duration-300 motion-reduce:transition-none ${i <= step ? 'border-[#0F7C7B] bg-[#0F7C7B] text-white' : 'border-gray-300 bg-white text-gray-500'}`}>{i + 1}</span>
+        <span className={`max-w-[4.5rem] truncate text-[10px] ${i <= step ? 'font-semibold text-[#095D5C]' : 'text-gray-500'}`}>{l}</span>
+      </span>
+      {i < labels.length - 1 && <span className={`mx-1 mb-4 h-0.5 flex-1 rounded transition-colors duration-300 motion-reduce:transition-none ${i < step ? 'bg-[#0F7C7B]' : 'bg-gray-200'}`} />}
+    </li>)}
+  </ol>;
+}
+
+function Frame({ id, title, summary, children, controls, innerRef, tracker }: { id: string; title: string; summary: string; children: ReactNode; controls?: ReactNode; innerRef?: React.Ref<HTMLElement>; tracker?: ReactNode }) {
   return <figure ref={innerRef} data-wf-demo={id} className="not-prose mx-auto my-8 w-full max-w-[560px] rounded-2xl border border-heritage-sand bg-[#F9FAFB] p-4 text-[#101828] sm:p-5">
     <figcaption className="mb-3 flex flex-wrap items-center gap-2"><span className="rounded-full border border-[#0F7C7B]/40 bg-white px-3 py-1 text-xs font-semibold text-[#095D5C]">Temsili örnek</span><span className="text-sm font-semibold">{title}</span></figcaption>
+    {tracker}
     <div className="min-h-[220px] sm:min-h-[260px]">{children}</div>
     {controls}
     <p className="mt-3 border-t border-heritage-sand pt-3 text-xs leading-5 text-gray-700"><span className="font-semibold">Özet: </span>{summary}</p>
@@ -98,7 +111,7 @@ const show = (step: number, at: number) => step >= at;
 export function WfOrderReceipt() {
   const p = usePlayer([2000, 2000, 2000, 3000]);
   const s = p.step;
-  return <Frame id="01" innerRef={p.ref} title="Siparişten takip bağlantısına" summary="Ödeme ve adres kontrolünden sonra takip numarası mağazaya kaydedildi ve bağlantı müşteriye iletildi." controls={<Controls p={p} />}>
+  return <Frame id="01" innerRef={p.ref} tracker={<Tracker labels={['Ödeme','Adres','Takip no','Bildirim']} step={s} />} title="Siparişten takip bağlantısına" summary="Ödeme ve adres kontrolünden sonra takip numarası mağazaya kaydedildi ve bağlantı müşteriye iletildi." controls={<Controls p={p} />}>
     <div className="rounded-xl border border-heritage-sand bg-white p-3">
       <p className="border-b border-heritage-sand pb-2 text-sm font-semibold">Sipariş #10482</p>
       <div className="mt-3 space-y-2 border-l-2 border-[#0F7C7B]/40 pl-3">
@@ -118,7 +131,7 @@ export function WfRecordMatch() {
   const p = usePlayer([2000, 2000, 3000]);
   const s = p.step;
   const ul = (on: boolean) => on ? 'underline decoration-[#0F7C7B] decoration-2 underline-offset-4' : '';
-  return <Frame id="02" innerRef={p.ref} title="İki kayıt eşleşmediğinde" summary="Telefon ve e-posta farklı kayıtlarla eşleşti. Kayıtlar birleştirilmeden satış ekibine yönlendirildi." controls={<Controls p={p} />}>
+  return <Frame id="02" innerRef={p.ref} tracker={<Tracker labels={['Talep','Eşleşme','Yönlendirme']} step={s} />} title="İki kayıt eşleşmediğinde" summary="Telefon ve e-posta farklı kayıtlarla eşleşti. Kayıtlar birleştirilmeden satış ekibine yönlendirildi." controls={<Controls p={p} />}>
     <p className="mb-2 text-sm font-semibold">Yeni teklif talebi</p>
     <div className="grid gap-2 sm:grid-cols-2">
       <div className="rounded-xl border border-heritage-sand bg-white p-3 text-sm"><span className="text-xs text-gray-600">Telefon eşleşmesi</span><br /><span className={`font-semibold ${ul(show(s, 1))}`}>M-17</span>{show(s, 2) && <p className="wf-in mt-2 text-xs text-gray-700">Ayrı kart olarak korunuyor.</p>}</div>
@@ -136,7 +149,7 @@ export function WfRecordMatch() {
 export function WfPartialReturn() {
   const p = usePlayer([2000, 2000, 2000, 3000]);
   const s = p.step;
-  return <Frame id="03" innerRef={p.ref} title="n8n ile kısmi iade" summary="Üç üründen yalnızca defterin stok kaydı değişti. İade tutarı muhasebe onayını bekliyor." controls={<Controls p={p} />}>
+  return <Frame id="03" innerRef={p.ref} tracker={<Tracker labels={['İade','Webhook','API','Kayıt']} step={s} />} title="n8n ile kısmi iade" summary="Üç üründen yalnızca defterin stok kaydı değişti. İade tutarı muhasebe onayını bekliyor." controls={<Controls p={p} />}>
     <div className="grid gap-3 sm:grid-cols-2">
       <div className="rounded-xl border border-heritage-sand bg-white p-3 text-sm">
         <p className="mb-2 font-semibold">Sipariş #10483</p>
@@ -163,7 +176,7 @@ export function WfVersionApproval() {
   const p = usePlayer([2000, 3000, 2000, 3000]);
   const s = p.step;
   const v1Closed = show(s, 1);
-  return <Frame id="04" innerRef={p.ref} title="Teklif değişince eski onay geçersiz kalır" summary="500 adetlik sürüm kapatıldı. Yönetici 750 adetlik yeni sürümü onayladı." controls={<Controls p={p} />}>
+  return <Frame id="04" innerRef={p.ref} tracker={<Tracker labels={['Sürüm 1','Sürüm 2','Onay bekler','Onaylandı']} step={s} />} title="Teklif değişince eski onay geçersiz kalır" summary="500 adetlik sürüm kapatıldı. Yönetici 750 adetlik yeni sürümü onayladı." controls={<Controls p={p} />}>
     <div className="space-y-2">
       <div className={`rounded-xl border bg-white p-3 text-sm ${v1Closed ? 'border-dashed border-heritage-sand opacity-80' : 'border-[#0F7C7B]/50'}`}>
         <p className="font-semibold">T-2048 · Sürüm 1 · 500 adet</p>
@@ -184,7 +197,7 @@ export function WfVersionApproval() {
 export function WfCarrierCheck() {
   const p = usePlayer([3000, 3000, 2000, 3000]);
   const s = p.step;
-  return <Frame id="05" innerRef={p.ref} title="Etiketi var, taşıyıcı kaydı yok" summary="Müşteriye yalnızca taşıyıcının teslim alma kaydı geldikten sonra haber verildi." controls={<Controls p={p} />}>
+  return <Frame id="05" innerRef={p.ref} tracker={<Tracker labels={['Etiket','Kontrol','Taşıyıcı','Bildirim']} step={s} />} title="Etiketi var, taşıyıcı kaydı yok" summary="Müşteriye yalnızca taşıyıcının teslim alma kaydı geldikten sonra haber verildi." controls={<Controls p={p} />}>
     <div className="grid gap-2 sm:grid-cols-2">
       <div className="rounded-xl border border-heritage-sand bg-white p-3 text-sm">
         <p className="mb-2 text-xs font-semibold text-gray-600">14.10 · Depo</p>

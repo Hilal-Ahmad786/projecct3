@@ -2496,3 +2496,22 @@ textarea.form-input {
 .wf-in { animation: wf-in 300ms ease-out both; }
 @keyframes wf-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .wf-in { animation: none; } }
+
+/* Workflow Automation scenes: connector with a travelling pulse (vertical on phones, horizontal from md) */
+.wf-pipe { width: 2px; height: 24px; background: rgba(15, 124, 123, 0.45); border-radius: 2px; flex: none; }
+.wf-pipe::before { content: ''; position: absolute; left: 50%; bottom: -3px; width: 7px; height: 7px; border-right: 2px solid rgba(15, 124, 123, 0.7); border-bottom: 2px solid rgba(15, 124, 123, 0.7); transform: translateX(-50%) rotate(45deg); }
+.wf-pipe::after { content: ''; position: absolute; left: 50%; top: 0; width: 8px; height: 8px; margin-left: -4px; border-radius: 9999px; background: #0F7C7B; opacity: 0; }
+@keyframes wf-pulse-v { 0% { top: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: calc(100% - 8px); opacity: 0; } }
+@keyframes wf-pulse-h { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 8px); opacity: 0; } }
+@media (min-width: 768px) {
+  .wf-pipe { width: 32px; height: 2px; align-self: center; }
+  .wf-pipe::before { left: auto; right: -3px; bottom: 50%; transform: translateY(50%) rotate(-45deg); }
+  .wf-pipe::after { left: 0; top: 50%; margin: -4px 0 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wa-scene[data-in="1"] .wf-pipe::after { animation: wf-pulse-v 1.9s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+  .wa-scene[data-in="1"] .wf-pipe::after { animation: wf-pulse-h 1.9s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) { .wf-pipe::after { display: none; } }

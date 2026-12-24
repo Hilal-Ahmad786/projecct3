@@ -21,6 +21,8 @@ Hazır bir n8n Cloud hesabınız varsa doğrudan iş akışı bölümüne geçeb
 
 Docker’ın kurulu ve çalışır durumda olduğu bir bilgisayarda terminali açın. Önce deneme verileriniz için ayrı bir depolama alanı oluşturun.
 
+![Yerel n8n adresi, Docker veri alanı ve saat dilimi](/images/blog/workflow-automation/n8n-docker-yerel-kurulum.webp)
+
 ```sh
 docker volume create paksoft_n8n_demo
 ```
@@ -72,6 +74,8 @@ Akışı çalıştırın. TEST-10482 numaralı siparişi **true** çıkışında
 ## Dört siparişle sonucu sınayın
 
 Her satır için Edit Fields değerlerini değiştirip akışı yeniden çalıştırın. Tablodaki “boş” ifadesi alanı boş bırakmanız gerektiğini gösterir.
+
+![Üç test kaydından yalnızca TEST-10482 incelemeye ayrılıyor.](/images/blog/workflow-automation/n8n-takip-numarasi-filtresi.webp)
 
 | Sipariş | Durum | Takip numarası | Beklenen çıkış |
 | --- | --- | --- | --- |

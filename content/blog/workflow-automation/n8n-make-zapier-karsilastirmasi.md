@@ -19,6 +19,8 @@ Bu örnekte n8n Cloud’da 500 çalıştırma, Make’te 1.500 kredi, Zapier’d
 
 Örnek mağazada her sipariş tek paketten oluşuyor. Kargo firması takip numarasını hazır olduğunda otomatik olarak iletiyor. Gelen bildirimde mağazanın sipariş numarası da var. Böylece siparişi bulmak için ayrıca arama yapmaya gerek kalmıyor.
 
+![Kargo bildirimi mağazadaki takip numarası güncellemesini ve depo mesajını başlatıyor.](/images/blog/workflow-automation/otomasyon-is-akisi.webp)
+
 Her bildirim iki işlem başlatıyor.
 
 1. Takip numarasını mağazadaki siparişe yaz.
@@ -37,6 +39,8 @@ Bu örnekte Make için her modülün tek kayıt işlediğini, Zapier için iki i
 ### Siparişlerin bir kısmı iki pakete bölünürse
 
 500 siparişin 100’ü iki ayrı paketle, 400’ü tek paketle gönderilsin. Kargo firması her paket için ayrı bildirim gönderiyorsa ayda 600 bildirim alırsınız.
+
+![Örnek hesapta paket sayısı 500’den 600’e çıkınca kullanım her araçta yüzde 20 artıyor.](/images/blog/workflow-automation/otomasyon-kullanim-hesabi.webp)
 
 Aynı kurallarla n8n Cloud’da 600 çalıştırma, Make’te 1.800 kredi ve Zapier’da 1.200 görev gerekir. Sipariş sayınız aynı kaldığı hâlde üç araçta da kullanım yüzde 20 artar.
 

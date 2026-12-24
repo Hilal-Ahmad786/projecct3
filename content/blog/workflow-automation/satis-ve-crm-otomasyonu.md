@@ -36,6 +36,8 @@ Formun teknik bir nedenle ikinci kez iletilmesiyle müşterinin yeni bir talep g
 
 WhatsApp ile CRM arasındaki bağlantı mesajları ekibinize aktarabiliyorsa önce talep numarasını ve gönderenin ilgili kişiyle eşleşip eşleşmediğini kontrol edin. Bağlantı yoksa temsilci mesajı doğruladıktan sonra ilgili teklif kartına kısa bir görüşme notu ekleyebilir.
 
+![Ortak hattan gelen mesaj için iki tekliften biri seçilmeden talep numarası isteniyor.](/images/blog/workflow-automation/whatsapp-crm-eslestirme.webp)
+
 Açılıştaki müşteri talep numarası vermedi. Telefon numarası bir şirketin ortak hattıysa veya aynı firmaya ait birden fazla açık teklif varsa otomatik güncellemeyi durdurun. Temsilci şu kısa soruyla doğru kaydı bulabilir.
 
 > Formu gönderdikten sonra ekranda gördüğünüz talep numarasını paylaşabilir misiniz?
@@ -53,6 +55,8 @@ Görev açıklamasını müşterinin beklediği sonuca göre yazın. “Müşter
 ### 4. Miktar değiştiğinde teklif sürümünü kontrol edin
 
 Satış temsilcisi 500 kutuluk teklifi hazırlamışsa miktar değişikliği birim fiyatı, nakliye giderini veya teslim tarihini etkileyebilir. Önceki belgeyi geçmişte saklayın ve yeni hesap tamamlanana kadar gönderimi durdurun.
+
+![Miktar değiştiğinde eski teklif kapanıyor ve yalnızca yeniden onaylanan sürüm gönderilebiliyor.](/images/blog/workflow-automation/teklif-onay-sureci.webp)
 
 Örneğin şirketinizde belirli bir indirimin üzerindeki teklifler yönetici onayı gerektiriyorsa yeni sürüm için bu kuralı tekrar çalıştırın. Eski onay bağlantısını açan kişi hangi sürümün güncel olduğunu görebilmeli.
 

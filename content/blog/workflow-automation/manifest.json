@@ -5,8 +5,8 @@
     "heading": "n8n kurulumu nasıl yapılır? İlk sipariş otomasyonunuzu kurun",
     "metaDescription": "n8n’i Docker ile bilgisayarınızda çalıştırın. Örnek siparişlerde eksik kargo takip numaralarını bulmak için üç adımlı bir otomasyon kurun.",
     "excerpt": "Docker ile n8n’i bilgisayarınızda çalıştırın ve eksik takip numaralarını bulan ilk sipariş otomasyonunuzu kurun.",
-    "featuredImage": "/images/blog/workflow-automation/n8n-kurulumu-siparis-otomasyonu.svg",
-    "imageAlt": "Örnek sipariş listesinde “Kargoya verildi” durumundaki bir siparişin takip numarası alanı boş.",
+    "featuredImage": "/images/blog/workflow-automation/n8n-siparis-otomasyonu.webp",
+    "imageAlt": "Üç adımda örnek sipariş kontrolü",
     "categoryLabel": "n8n Kurulumu Rehberi",
     "tags": [
       "n8n kurulumu",
@@ -21,8 +21,8 @@
     "heading": "E-ticarette sipariş ve kargo otomasyonu nasıl kurulur?",
     "metaDescription": "Bir sipariş iki paketle gönderildiğinde takibi nasıl yaparsınız? Depo kayıtlarını eşleştirmeyi ve müşteriye doğru teslimat bilgisini vermeyi örnekle öğrenin.",
     "excerpt": "Bir sipariş iki paketle gittiğinde depo kayıtlarını eşleştirmeyi ve müşteriye doğru teslimat bilgisini vermeyi örnekle öğrenin.",
-    "featuredImage": "/images/blog/workflow-automation/e-ticaret-siparis-kargo-otomasyonu.svg",
-    "imageAlt": "Aynı siparişe ait iki paketten biri teslim edilmiş, diğeri depoda hazırlanıyor.",
+    "featuredImage": "/images/blog/workflow-automation/siparis-ve-kargo-otomasyonu.webp",
+    "imageAlt": "İstanbul paketi teslim edilmiş, Ankara paketi taşıyıcıyı bekliyor.",
     "categoryLabel": "Sipariş ve Kargo Otomasyonu Rehberi",
     "tags": [
       "sipariş otomasyonu",
@@ -37,8 +37,8 @@
     "heading": "n8n, Make ve Zapier karşılaştırması için aynı işi üç araçta nasıl hesaplarsınız?",
     "metaDescription": "n8n, Make ve Zapier aynı iş akışını nasıl ücretlendirir? Ayda 500 sipariş alan örnek bir mağaza üzerinden kullanım hesabını ve seçim ölçütlerini inceleyin.",
     "excerpt": "Aynı sipariş akışının n8n, Make ve Zapier’da hangi birimlerle ölçüldüğünü ayda 500 siparişlik örnekle hesaplayın.",
-    "featuredImage": "/images/blog/workflow-automation/n8n-make-zapier-karsilastirmasi.svg",
-    "imageAlt": "Tek siparişten çıkan iki işlem: mağaza kaydında takip numarası ve depo ekibine bildirim.",
+    "featuredImage": "/images/blog/workflow-automation/n8n-make-zapier.webp",
+    "imageAlt": "500 sipariş için örnek kullanım hesabı: n8n Cloud 500 çalıştırma, Make 1.500 kredi, Zapier 1.000 görev.",
     "categoryLabel": "Otomasyon Araçları Karşılaştırması",
     "tags": [
       "n8n make zapier",
@@ -53,8 +53,8 @@
     "heading": "Satış ve CRM otomasyonu ile teklif talepleri nasıl takip edilir?",
     "metaDescription": "Web formundan gelen ve WhatsApp’ta devam eden bir teklif talebini CRM’de takip edin. Çift kayıtları, görev atamayı ve yanıt sürelerini örnekle inceleyin.",
     "excerpt": "Web formundan gelen ve WhatsApp’ta devam eden teklif talebini CRM’de çift kayıt oluşturmadan takip etmenin yolunu görün.",
-    "featuredImage": "/images/blog/workflow-automation/satis-ve-crm-otomasyonu.svg",
-    "imageAlt": "Aynı teklif kaydında ilk talep ve güncellenen sipariş miktarı.",
+    "featuredImage": "/images/blog/workflow-automation/satis-crm-otomasyonu.webp",
+    "imageAlt": "Web formu ve WhatsApp mesajı doğrulandıktan sonra T-2048 teklifinde miktar 750 oluyor.",
     "categoryLabel": "Satış ve CRM Otomasyonu Rehberi",
     "tags": [
       "satış otomasyonu",

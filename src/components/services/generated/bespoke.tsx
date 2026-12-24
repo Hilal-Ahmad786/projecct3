@@ -8,6 +8,8 @@ import * as WA from '@/components/services/whatsapp-demos/WhatsAppDemos';
 import { ServiceReel } from '@/components/reels/ReelsSections';
 import { getReelsForService } from '@/lib/reels';
 import * as WF from '@/components/services/workflow-demos/WorkflowDemos';
+import * as WSc from '@/components/services/workflow-demos/WfScenes';
+import { wfHero } from '@/components/services/workflow-demos/WfHeroArt';
 import * as WS from '@/components/services/whatsapp-demos/WaScenes';
 import { waHero } from '@/components/services/whatsapp-demos/WaHeroArt';
 import { EcommerceMetaAdsScene, WhatsAppBotScene } from '@/components/services/hero-visuals/scenes-3d';
@@ -58,12 +60,50 @@ const bespoke: Record<string, Bespoke> = {
   'workflow-automation': {
     overviewArt: <WF.WfOrderReceipt />,
     demos: { 'wf-retry': <WF.WfRetryDemo /> },
+    heroArt: {
+      features: () => stage('İş akışı otomasyonu özellikleri: kurallar ve istisnalar', wfHero.features(), ['Kural', 'Onay', 'İstisna', 'Ekip'], 'Temsili'),
+      technologies: () => stage('İş akışı araçları: webhook ve API ile kayıt güncelleme', wfHero.technologies(), ['Olay', 'Webhook', 'API', 'Kayıt'], 'Temsili'),
+      process: () => stage('İş akışı otomasyonu süreci: beş adım', wfHero.process(), ['Analiz', 'Sınır', 'Deneme', 'Devir']),
+      portfolio: () => stage('İş akışı örneği: etiketi var, taşıyıcı kaydı yok', wfHero.portfolio(), ['Durum', 'Kontrol', 'Kayıt', 'Bildirim'], 'Temsili senaryo'),
+      pricing: () => stage('İş akışı otomasyonu giderleri: kime ödenir', wfHero.pricing(), ['Kapsam', 'Gider', 'Teklif', 'Onay'], 'Kalemler ayrı'),
+      faq: () => stage('İş akışı otomasyonu hakkında sık sorulan sorular', wfHero.faq(), ['Soru', 'Yanıt', 'Kapsam', 'Teklif']),
+    },
     visuals: {
-      features: [['Hangi durumda ekip', { place: 'before', node: <WF.WfRecordMatch /> }]],
-      technologies: [['n8n ile bir iade', after(<WF.WfPartialReturn />)]],
-      process: [['Örnek kabul testi', { place: 'before', node: <WF.WfVersionApproval /> }]],
-      portfolio: [['Üç örnek iş akışı', after(<WF.WfCarrierCheck />)]],
-      pricing: [['Aynı mağazada kurulum', after(<WF.WfScopeChoice />)]],
+      overview: [
+        ['Ödeme alındıktan sonra', after(<WSc.OrderFlowScene />)],
+        ['Ekibiniz hangi adımlarda', after(<WSc.TeamStepsScene />)],
+        ['n8n hangi durumlarda', after(<WSc.TransformScene />)],
+        ['İlk iş akışını nasıl', after(<WSc.TestPairScene />)],
+        ['Otomasyon maliyetini', after(<WSc.CostLayersScene />)],
+      ],
+      features: [
+        ['Hangi işlemleri otomat', after(<WSc.CapabilityScene />)],
+        ['Hangi durumda ekip', { place: 'before', node: <WF.WfRecordMatch /> }],
+        ['Bir işlem yarıda', after(<WSc.RetryScene />)],
+      ],
+      technologies: [
+        ['n8n ile bir iade', after(<WF.WfPartialReturn />)],
+        ['Hangi araç işletmenize', after(<WSc.ToolMatchScene />)],
+        ['API ve webhook', after(<WSc.WebhookApiScene />)],
+        ['Otomasyonun doğru çalıştığını', after(<WSc.ReconcileScene />)],
+      ],
+      process: [
+        ['İlk görüşmeden teslimata', after(<WSc.ProcessRailScene />)],
+        ['Örnek kabul testi', { place: 'before', node: <WF.WfVersionApproval /> }],
+        ['Teslimde ekibinizin', after(<WSc.DeliverablesScene />)],
+      ],
+      portfolio: [
+        ['Üç örnek iş akışı', after(<><WSc.CancelScene /><WF.WfCarrierCheck /><WSc.FirstReplyScene /></>)],
+      ],
+      pricing: [
+        ['Hangi gideri kime', after(<WSc.CostPayersScene />)],
+        ['Aynı mağazada kurulum', after(<WF.WfScopeChoice />)],
+        ['Hangi çalışma modeli', after(<WSc.WorkModelsScene />)],
+      ],
+      faq: [
+        ['Mağaza, CRM ve kargo', after(<WSc.HubScene />)],
+        ['Erişim ve hata', after(<WSc.DuplicateScene />)],
+      ],
     },
   },
   'whatsapp-bots': {
