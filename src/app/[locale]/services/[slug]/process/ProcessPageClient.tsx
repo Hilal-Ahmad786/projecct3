@@ -11,7 +11,7 @@ import { ProcessScene } from '@/components/services/hero-visuals/scenes-internal
 import { useTranslations } from '@/hooks/useTranslations';
 
 interface ProcessStep {
-  step: number;
+  step?: number;
   title: string;
   description: string;
 }
@@ -123,7 +123,7 @@ export default function ProcessPageClient({
                     style={{ borderColor: config.primaryColor }}
                   >
                     <span className="text-lg font-medium" style={{ color: config.primaryColor }}>
-                      {String(step.step).padStart(2, '0')}
+                      {String(step.step ?? index + 1).padStart(2, '0')}
                     </span>
                   </motion.div>
 
@@ -134,14 +134,14 @@ export default function ProcessPageClient({
                   >
                     <div className="flex items-center gap-4 mb-6">
                       <span className="md:hidden text-xs font-bold" style={{ color: config.primaryColor }}>
-                        {String(step.step).padStart(2, '0')}
+                        {String(step.step ?? index + 1).padStart(2, '0')}
                       </span>
                       <motion.div
                         className="w-12 h-12 rounded-xl flex items-center justify-center bg-gray-50 group-hover:bg-gray-100 transition-colors"
                         whileHover={{ scale: 1.05 }}
                       >
                         <span style={{ color: config.primaryColor }}>
-                          {stepIcons[(step.step - 1) % stepIcons.length]}
+                          {stepIcons[((step.step ?? index + 1) - 1) % stepIcons.length]}
                         </span>
                       </motion.div>
                       <motion.div

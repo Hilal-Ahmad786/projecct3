@@ -71,7 +71,7 @@ export default async function ServicesPage({ params }: PageProps) {
       <ServicesListTranslations locale={validLocale}>
         <ServicesSection />
       </ServicesListTranslations>
-      <ServicesWhyUs />
+      <ServicesWhyUs locale={validLocale} />
       <PricingSection />
       <WhyUsSection />
       <TestimonialsSection />

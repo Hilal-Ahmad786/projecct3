@@ -3360,8 +3360,8 @@
       "annualDiscount": "%10 İndirim",
       "subscriptionPackages": "Abonelik Paketleri",
       "projectServices": "Proje Bazlı Hizmetler",
-      "guarantee": "Tüm abonelik paketleri 14 günlük para iade garantisi ile gelir.",
-      "projectGuarantee": "Tüm tek seferlik proje hizmetleri %100 memnuniyet garantisi ile gelir.",
+      "guarantee": "Kapsam, süre ve iptal koşulları abonelik başlamadan önce yazılı olarak netleştirilir.",
+      "projectGuarantee": "Kapsam, teslimatlar ve kabul ölçütleri her proje başlamadan önce yazılı olarak netleştirilir.",
       "customSolution": "Özel Çözüm mü Gerekiyor?",
       "customDescription": "Her işletme benzersizdir. Özel gereksinimlerinizi tartışalım ve mükemmel uyum sağlayan özel bir çözüm oluşturalım.",
       "getCustomQuote": "Özel Teklif Alın",
@@ -3387,7 +3387,7 @@
             "Güvenlik güncellemeleri ve yedekleme",
             "Sistem izleme ve hızlı hata düzeltme",
             "Haftalık içerik ve görsel güncellemeler",
-            "7/24 SLA destek hattı"
+            "Destek kapsamı ve yanıt süreleri yazılı olarak belirlenir"
           ]
         },
         "automationBot": {
@@ -3423,7 +3423,7 @@
             "ML/NLP model hosting",
             "Aylık yeniden eğitim ve versiyonlama",
             "API endpoint yönetimi",
-            "7/24 uptime SLA"
+            "Çalışma süresi ve izleme koşulları yazılı olarak belirlenir"
           ]
         },
         "promptEngineering": {
@@ -3605,12 +3605,12 @@
       "fastDelivery": {
         "title": "Hızlı Teslimat",
         "description": "Çevik geliştirme süreci, kaliteden ödün vermeden zamanında teslimat sağlar.",
-        "metric": "Sektör ortalamasından %90 daha hızlı"
+        "metric": "Kısa sprintler, düzenli teslimler"
       },
       "provenExpertise": {
         "title": "Kanıtlanmış Uzmanlık",
         "description": "Son teknoloji teknolojiler ve başarılı proje teslimatı ile yıllarca deneyim.",
-        "metric": "%98 müşteri memnuniyet oranı"
+        "metric": "Web, mobil, yapay zeka ve pazarlama tek ekipte"
       },
       "costEffective": {
         "title": "Uygun Maliyetli",
@@ -3618,9 +3618,9 @@
         "metric": "Ortalama %30 maliyet tasarrufu"
       },
       "support247": {
-        "title": "7/24 Destek",
-        "description": "Gece gündüz teknik destek ve bakım hizmetleri.",
-        "metric": "<24 saat yanıt süresi"
+        "title": "Yayın Sonrası Destek",
+        "description": "Bakım ve teknik destek; kapsamı ayrıca ve yazılı olarak belirlenir.",
+        "metric": "Yanıt süreleri plana göre belirlenir"
       }
     }
   },
@@ -4656,7 +4656,7 @@
   "ctaBanner": {
     "eyebrow": "Başlamaya Hazır mısınız?",
     "title": "Birlikte Harika",
-    "titleAccent": "Bir Şeyler Yaratalalım",
+    "titleAccent": "Bir Şeyler Yaratalım",
     "description": "Fikirlerinizi güçlü dijital çözümlere dönüştürün. Web geliştirme, mobil uygulamalar veya AI entegrasyonu ihtiyacınız olsun, vizyonunuzu son teknoloji teknoloji ve uzman işçiliği ile hayata geçirmek için buradayız.",
     "startYourProject": "Projenizi Başlatın",
     "viewServices": "Hizmetleri Görüntüle",
@@ -7396,8 +7396,8 @@
           "description": "Uretim ortamlarinda uygulamali deneyime sahip AWS, Azure ve GCP sertifikali muhendisler."
         },
         {
-          "title": "7/24 Guvenilirlik",
-          "description": "Proaktif izleme ve olay mudahalesiyle %99,99 calisma suresi SLA'lari."
+          "title": "Güvenilirlik",
+          "description": "Proaktif izleme ve olay müdahalesi; çalışma süresi hedefleri yazılı olarak belirlenir."
         },
         {
           "title": "Maliyet Optimizasyonu",

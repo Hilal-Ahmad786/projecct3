@@ -3360,8 +3360,8 @@
       "annualDiscount": "10% Discount",
       "subscriptionPackages": "Subscription Packages",
       "projectServices": "Project Based Services",
-      "guarantee": "All subscription packages come with a 14-day money-back guarantee.",
-      "projectGuarantee": "All one-time project services come with 100% satisfaction guarantee.",
+      "guarantee": "Scope, term and cancellation terms are agreed in writing before a subscription starts.",
+      "projectGuarantee": "Scope, deliverables and acceptance criteria are agreed in writing before each project starts.",
       "customSolution": "Need a Custom Solution?",
       "customDescription": "Every business is unique. Let's discuss your specific requirements and create a custom solution that fits perfectly.",
       "getCustomQuote": "Get Custom Quote",
@@ -3387,7 +3387,7 @@
             "Security updates & backup",
             "System monitoring & quick bug fixes",
             "Weekly content & visual updates",
-            "24/7 SLA support line"
+            "Support scope and response times agreed in writing"
           ]
         },
         "automationBot": {
@@ -3423,7 +3423,7 @@
             "ML/NLP model hosting",
             "Monthly retraining & versioning",
             "API endpoint management",
-            "24/7 uptime SLA"
+            "Uptime and monitoring terms agreed in writing"
           ]
         },
         "promptEngineering": {
@@ -3605,12 +3605,12 @@
       "fastDelivery": {
         "title": "Fast Delivery",
         "description": "Agile development process ensures timely delivery without compromising quality.",
-        "metric": "90% faster than industry average"
+        "metric": "Short sprints, regular deliveries"
       },
       "provenExpertise": {
         "title": "Proven Expertise",
         "description": "Years of experience with cutting-edge technologies and successful project delivery.",
-        "metric": "98% client satisfaction rate"
+        "metric": "Web, mobile, AI and marketing in one team"
       },
       "costEffective": {
         "title": "Cost Effective",
@@ -3618,9 +3618,9 @@
         "metric": "30% cost savings on average"
       },
       "support247": {
-        "title": "24/7 Support",
-        "description": "Round-the-clock technical support and maintenance services.",
-        "metric": "<24 hour response time"
+        "title": "Support After Launch",
+        "description": "Maintenance and technical support, scoped separately and in writing.",
+        "metric": "Response times agreed per plan"
       }
     }
   },
@@ -6359,8 +6359,8 @@
           "description": "AWS, Azure, and GCP certified engineers with hands-on production experience."
         },
         {
-          "title": "24/7 Reliability",
-          "description": "99.99% uptime SLAs with proactive monitoring and incident response."
+          "title": "Reliability",
+          "description": "Proactive monitoring and incident response, with uptime targets agreed in writing."
         },
         {
           "title": "Cost Optimization",

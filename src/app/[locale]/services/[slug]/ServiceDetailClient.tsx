@@ -1187,12 +1187,12 @@ function ProcessSection({ steps, processLayout }: { steps: ProcessStep[]; proces
                   className="absolute -start-5 top-0 -translate-x-px rtl:translate-x-px w-10 h-10 rounded-full bg-white
                     border-2 border-heritage-turquoise/30 text-heritage-turquoise flex items-center justify-center shadow-sm"
                 >
-                  <ProcessIcon step={step.step} />
+                  <ProcessIcon step={step.step ?? i + 1} />
                 </span>
                 <div className="pt-1">
                   <div className="flex items-baseline gap-2.5 mb-1.5">
                     <span className="text-[11px] font-bold tracking-[0.15em] text-heritage-turquoise">
-                      {String(step.step).padStart(2, '0')}
+                      {String(step.step ?? i + 1).padStart(2, '0')}
                     </span>
                     <h3 className="text-base sm:text-lg font-semibold text-gray-900 leading-snug">{step.title}</h3>
                   </div>
