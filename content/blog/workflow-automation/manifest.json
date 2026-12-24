@@ -1,0 +1,66 @@
+[
+  {
+    "slug": "n8n-kurulumu-siparis-otomasyonu",
+    "title": "n8n Kurulumu ve İlk Sipariş Otomasyonu | PakSoft",
+    "heading": "n8n kurulumu nasıl yapılır? İlk sipariş otomasyonunuzu kurun",
+    "metaDescription": "n8n’i Docker ile bilgisayarınızda çalıştırın. Örnek siparişlerde eksik kargo takip numaralarını bulmak için üç adımlı bir otomasyon kurun.",
+    "excerpt": "Docker ile n8n’i bilgisayarınızda çalıştırın ve eksik takip numaralarını bulan ilk sipariş otomasyonunuzu kurun.",
+    "featuredImage": "/images/blog/workflow-automation/n8n-kurulumu-siparis-otomasyonu.svg",
+    "imageAlt": "Örnek sipariş listesinde “Kargoya verildi” durumundaki bir siparişin takip numarası alanı boş.",
+    "categoryLabel": "n8n Kurulumu Rehberi",
+    "tags": [
+      "n8n kurulumu",
+      "n8n otomasyon",
+      "sipariş otomasyonu"
+    ],
+    "datePublished": "2026-12-24"
+  },
+  {
+    "slug": "e-ticaret-siparis-kargo-otomasyonu",
+    "title": "E-Ticarette Sipariş ve Kargo Otomasyonu | PakSoft",
+    "heading": "E-ticarette sipariş ve kargo otomasyonu nasıl kurulur?",
+    "metaDescription": "Bir sipariş iki paketle gönderildiğinde takibi nasıl yaparsınız? Depo kayıtlarını eşleştirmeyi ve müşteriye doğru teslimat bilgisini vermeyi örnekle öğrenin.",
+    "excerpt": "Bir sipariş iki paketle gittiğinde depo kayıtlarını eşleştirmeyi ve müşteriye doğru teslimat bilgisini vermeyi örnekle öğrenin.",
+    "featuredImage": "/images/blog/workflow-automation/e-ticaret-siparis-kargo-otomasyonu.svg",
+    "imageAlt": "Aynı siparişe ait iki paketten biri teslim edilmiş, diğeri depoda hazırlanıyor.",
+    "categoryLabel": "Sipariş ve Kargo Otomasyonu Rehberi",
+    "tags": [
+      "sipariş otomasyonu",
+      "kargo otomasyonu",
+      "e-ticaret sipariş yönetimi"
+    ],
+    "datePublished": "2026-12-24"
+  },
+  {
+    "slug": "n8n-make-zapier-karsilastirmasi",
+    "title": "n8n, Make ve Zapier Karşılaştırması | PakSoft",
+    "heading": "n8n, Make ve Zapier karşılaştırması için aynı işi üç araçta nasıl hesaplarsınız?",
+    "metaDescription": "n8n, Make ve Zapier aynı iş akışını nasıl ücretlendirir? Ayda 500 sipariş alan örnek bir mağaza üzerinden kullanım hesabını ve seçim ölçütlerini inceleyin.",
+    "excerpt": "Aynı sipariş akışının n8n, Make ve Zapier’da hangi birimlerle ölçüldüğünü ayda 500 siparişlik örnekle hesaplayın.",
+    "featuredImage": "/images/blog/workflow-automation/n8n-make-zapier-karsilastirmasi.svg",
+    "imageAlt": "Tek siparişten çıkan iki işlem: mağaza kaydında takip numarası ve depo ekibine bildirim.",
+    "categoryLabel": "Otomasyon Araçları Karşılaştırması",
+    "tags": [
+      "n8n make zapier",
+      "n8n otomasyon",
+      "otomasyon araçları"
+    ],
+    "datePublished": "2026-12-24"
+  },
+  {
+    "slug": "satis-ve-crm-otomasyonu",
+    "title": "Satış ve CRM Otomasyonu ile Teklif Takibi | PakSoft",
+    "heading": "Satış ve CRM otomasyonu ile teklif talepleri nasıl takip edilir?",
+    "metaDescription": "Web formundan gelen ve WhatsApp’ta devam eden bir teklif talebini CRM’de takip edin. Çift kayıtları, görev atamayı ve yanıt sürelerini örnekle inceleyin.",
+    "excerpt": "Web formundan gelen ve WhatsApp’ta devam eden teklif talebini CRM’de çift kayıt oluşturmadan takip etmenin yolunu görün.",
+    "featuredImage": "/images/blog/workflow-automation/satis-ve-crm-otomasyonu.svg",
+    "imageAlt": "Aynı teklif kaydında ilk talep ve güncellenen sipariş miktarı.",
+    "categoryLabel": "Satış ve CRM Otomasyonu Rehberi",
+    "tags": [
+      "satış otomasyonu",
+      "crm entegrasyonu",
+      "müşteri takip otomasyonu"
+    ],
+    "datePublished": "2026-12-24"
+  }
+]

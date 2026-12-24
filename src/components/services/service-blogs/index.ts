@@ -19,6 +19,7 @@ import { performanceMaxBlog } from './performance-max';
 import { ecommerceMetaAdsBlog } from './ecommerce-meta-ads';
 import { chatbotDevelopmentBlog } from './chatbot-development';
 import { whatsappBotsBlog } from './whatsapp-bots';
+import { workflowAutomationBlog } from './workflow-automation';
 
 // Presentation config per service blog. The list of enabled services/locales
 // lives in src/lib/service-blogs.ts (kept JSX-free for the sitemap).
@@ -41,6 +42,7 @@ const definitions: Record<string, ServiceBlogDefinition> = {
   'ecommerce-meta-ads': ecommerceMetaAdsBlog,
   'chatbot-development': chatbotDevelopmentBlog,
   'whatsapp-bots': whatsappBotsBlog,
+  'workflow-automation': workflowAutomationBlog,
 };
 
 export function getServiceBlog(serviceSlug: string, locale: string): ServiceBlogDefinition | null {

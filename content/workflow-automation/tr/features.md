@@ -1,39 +1,48 @@
-## İş akışı otomasyonunda hangi işleri yapıyoruz?
+## Hangi işlemleri otomatikleştirebilirsiniz?
 
-### Süreç haritası ve sadeleştirme
+### Satış otomasyonu ve müşteri takibi
 
-Bugünkü akışı adım adım çıkarır, otomatikleşecek ve insan kararı gerektirecek noktaları ayırırız.
+Web sitenizdeki teklif taleplerini CRM’e aktarabilir, ürün grubuna veya bölgeye göre bir satış temsilcisine atayabiliriz. Mevcut bir müşteri başka bir ürün için yazdığında aynı müşteri kartında ayrı bir satış fırsatı açılabilir. Böylece ilk görüşmenin geçmişi korunur.
 
-### Sistem bağlantıları
+Bu akışın adımlarını [satış ve CRM otomasyonu rehberinde](/tr/hizmetler/workflow-automation/blog/satis-ve-crm-otomasyonu) örnekle görebilirsiniz.
 
-Form, CRM, e-ticaret, muhasebe veya e-posta gibi sistemleri webhook ve API ile birbirine bağlarız.
+### Sipariş otomasyonu ve stok kontrolü
 
-### Onay ve bildirim akışları
+Sipariş geldiğinde ürün kodlarını depo kayıtlarıyla eşleştirebiliriz. Sepetteki bir ürün stokta yoksa ekibiniz hangi ürünün eksik olduğunu görür. Kısmi gönderime izin veriyorsanız hazır ürünler için ayrı bir hazırlık listesi oluşturulabilir.
 
-Onay adımlarını, hatırlatmaları ve ilgili kişilere bildirimleri kurallara bağlarız.
+### Kargo otomasyonu ve teslimat takibi
 
-### Hata yönetimi ve belge
+Bir sipariş iki paket hâlinde gönderildiğinde her paketin takip numarasını ayrı kaydedebiliriz. İlk paket teslim edildiğinde siparişin tamamı açık kalır. İkinci paketin hareketleri belirlediğiniz süre boyunca güncellenmezse operasyon ekibine kontrol görevi açılır.
 
-Başarısız adımları yeniden dener, uyarı gönderir ve akış şemasını erişim bilgileriyle birlikte belgeleriz.
+### Teklif ve satın alma onayları
 
-## Hata yönetimi ve izleme akışın yarısıdır
+Satışta indirim oranına, satın almada tutara veya masraf türüne göre onay verecek kişiyi belirleyebilirsiniz. Yönetici değişiklik istediğinde talep gerekçesiyle birlikte hazırlayan kişiye döner. Onaydan sonra tutar değişirse güncel sürüm yeniden onaya gönderilebilir.
 
-Bir bağlantı geçici olarak kopabilir, bir alan boş gelebilir ya da kaynak sistem biçim değiştirebilir. Her akışta başarısız çalıştırmaları kaydeder, uygun yerde yeniden dener ve çözülemeyenleri bir kişiye bildiririz. Böylece kayıp veya mükerrer işlem riski azaltılır.
+### Bekleyen işler ve günlük raporlar
 
-## Hizmete dahil olanlar teklifinizde açık olsun
+Gün sonunda yanıt bekleyen satış taleplerini, gönderilemeyen siparişleri ve geciken onayları tek bir raporda toplayabiliriz. Her satırda sorumlu kişi, bekleme süresi ve bir sonraki işlem yer alabilir.
 
-| Başlık | Nasıl netleşir? |
-| --- | --- |
-| Kapsam | Hangi çalışmaların yapılacağı ve hangilerinin kapsam dışı kaldığı yazılır |
-| Teslimler | Her çalışmanın çıktısı, biçimi ve teslim tarihi belirlenir |
-| Revizyon | Kaç tur düzeltme yapılacağı ve onay sürecinin kimde olduğu belirlenir |
-| Erişim ve sahiplik | Hesaplar, dosyalar ve kaynak materyallerin kimde kalacağı belirlenir |
-| Üçüncü taraf ücretleri | Lisans, sunucu, platform veya kullanım ücreti gibi giderler teklifte ayrı yazılır |
+[Örnek iş akışlarını inceleyin](/tr/hizmetler/workflow-automation/portfoy)
 
-## Hangi durumlarda farklı bir yaklaşım öneririz?
+## Hangi durumda ekip devreye girer?
 
-İş Akışı Otomasyonu her işletme için ilk adım olmayabilir. Hedef netleşmemişse, mevcut altyapı bu çalışmayı taşıyamıyorsa ya da başarıyı değerlendirecek bir kayıt yoksa önce bunları ele almak daha doğru olabilir. Böyle bir durumda kapsamı daraltır veya önce hazırlık işini öneririz; amacımız çalışmanın işletmenize gerçekten fayda sağlamasıdır.
+Aşağıdaki örneklerde karar kurallarını işleyişinize göre değiştirebilirsiniz.
 
-## Kapsamı birlikte belirleyelim
+| Durum | Sistem ne yapar? | Ekibin kararı |
+| --- | --- | --- |
+| Formdaki telefon ve e-posta farklı müşteri kayıtlarıyla eşleşiyor. | Talebi incelemeye ayırır ve kayıtları ayrı tutar. | Satış temsilcisi doğru müşteri kartını seçer. |
+| Siparişteki bir ürün depoda yok. | Eksik ürünü ve hazır kalemleri listeler. | Operasyon sorumlusu kısmi gönderime veya beklemeye karar verir. |
+| Kargo firması gönderi kaydını doğrulayamıyor. | İkinci bir gönderi açmadan işlemi bekletir. | Depo ekibi mevcut etiketi kontrol eder. |
+| Onaylanmış teklifin tutarı değişti. | Müşteriye gönderimi durdurur ve iki tutarı gösterir. | Yetkili kişi yeni sürümü onaylar veya düzeltme ister. |
 
-Hangi çalışmalara öncelik vermek istediğinizi paylaşın; çalışma kapsamını ve teslimleri birlikte netleştirelim.
+## Bir işlem yarıda kalırsa ne olur?
+
+Örneğin kargo etiketi oluştu ama takip numarası mağazaya yazılamadı. Gönderi kaydı doğrulanabiliyorsa yalnızca takip numarasının aktarımını yeniden deneriz. Sorun devam ederse sipariş numarası ve son başarılı adım, işlemi devralacak kişiye iletilir.
+
+Hangi kontrollerin yapılabileceği, kullandığınız uygulamaların sağladığı verilere ve erişim izinlerine bağlıdır. [Bağlantı seçeneklerini inceleyin](/tr/hizmetler/workflow-automation/teknoloji).
+
+## İlk kurulumun kapsamını birlikte belirleyelim
+
+En sık bekleyen işi, kullandığınız uygulamaları ve hangi kararı ekibinizde tutmak istediğinizi paylaşın. Örneğin “Teklif talepleri CRM’e otomatik düşsün, indirimli teklifler müşteriye gitmeden önce satış müdürüne gelsin” diye başlayabilirsiniz.
+
+[Kurulum sürecini inceleyin](/tr/hizmetler/workflow-automation/surec) · [Fiyatı etkileyen unsurları görün](/tr/hizmetler/workflow-automation/fiyatlandirma)

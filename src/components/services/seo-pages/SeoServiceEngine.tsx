@@ -44,6 +44,7 @@ export interface SeoServiceConfig {
   closingTitlePrefix?: Partial<Record<SeoContentPage, string>>;
   jumpLabels: [string, string][];
   faqAccordion?: boolean;
+  demo?: (name: string) => ReactNode;
   sectionIds: Record<string, string>;
   portfolioBadge?: string;
   portfolioBadgeFor?: (title: string) => string | undefined;
@@ -110,6 +111,7 @@ export function createSeoService(cfg: SeoServiceConfig) {
     visual: (page, title) => matchPrefix(cfg.visuals[page], title),
     card: (page, _index, title) => page === 'portfolio' ? ((cfg.portfolioBadgeFor?.(title) ?? cfg.portfolioBadge) ? { badge: cfg.portfolioBadgeFor?.(title) ?? cfg.portfolioBadge } : undefined) : undefined,
     faqAccordion: cfg.faqAccordion,
+    demo: cfg.demo,
     jumpLabel: (title) => matchPrefix(cfg.jumpLabels, title) ?? title.replace(/[?:].*$/, ''),
     jumpMark: <Icon className="h-3.5 w-3.5 text-heritage-turquoise-deep" />,
     sectionId: (page, title) => cfg.sectionIds[`${page}:${title}`],

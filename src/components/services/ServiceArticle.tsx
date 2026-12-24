@@ -230,6 +230,8 @@ export function ServiceArticlePage({ article, config, related, relatedPosts, mot
       ? <li className="flex items-start gap-3">{children}</li>
       : <li className="ps-1">{children}</li>,
     input: () => <span aria-hidden="true" className="mt-1.5 h-4 w-4 shrink-0 rounded-sm border-2 border-heritage-turquoise bg-white" />,
+    pre: ({ children }) => <pre tabIndex={0} aria-label="Kod örneği, yatay kaydırılabilir" className="my-5 max-w-full overflow-x-auto rounded-lg bg-gray-950 p-4 text-sm leading-6 text-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heritage-turquoise">{children}</pre>,
+    code: ({ className, children }) => className ? <code className={`${className} font-mono`}>{children}</code> : <code className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-[0.9em] text-gray-900 [pre_&]:bg-transparent [pre_&]:p-0 [pre_&]:text-inherit">{children}</code>,
     blockquote: ({ children }) => <blockquote className="mt-6 border-s-4 border-heritage-turquoise bg-heritage-turquoise-light/60 px-5 py-3 text-gray-800">{children}</blockquote>,
     hr: () => <hr className="border-heritage-sand" />,
   };

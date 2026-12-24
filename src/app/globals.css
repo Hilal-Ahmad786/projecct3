@@ -2491,3 +2491,8 @@ textarea.form-input {
   .wa-scene[data-js="1"] .wa-bar { transform: scaleX(0); transform-origin: left center; transition: transform 600ms ease-out; transition-delay: calc(var(--i, 0) * 380ms); }
   .wa-scene[data-js="1"][data-in="1"] .wa-bar { transform: scaleX(1); }
 }
+
+/* Workflow Automation demos: gentle state change; no motion when the visitor prefers less */
+.wf-in { animation: wf-in 300ms ease-out both; }
+@keyframes wf-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .wf-in { animation: none; } }

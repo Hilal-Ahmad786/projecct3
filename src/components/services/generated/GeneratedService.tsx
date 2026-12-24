@@ -26,6 +26,8 @@ export type GeneratedSpec = {
   sectionIds?: Record<string, string>;
   blogAside?: { title: string; text: string; category: string };
   secondaryHrefs?: Record<string, string>;
+  primaryLabels?: Record<string, string>;
+  secondaryLabels?: Record<string, string>;
   closing: Record<string, string>;
 };
 
@@ -61,14 +63,19 @@ function build(slug: string) {
     serviceName: spec.name, Icon: SparklesIcon, metadata, visuals: own?.visuals ?? {}, heroArt,
     links: { slug, name: spec.short, related: spec.related, blog: false },
     rotating: { features: { lead, words: word('Hizmet Kapsamı', 'Çalışma Alanları') }, technologies: { lead, words: word('Araçları', 'Ölçüm Planı') }, process: { lead, words: word('Çalışma Süreci', 'Adımları') }, portfolio: { lead, words: word('Senaryoları', 'Değerlendirme') }, pricing: { lead, words: word('Fiyatları', 'Maliyet Kalemleri') }, faq: { lead, words: word('Sık Sorulan Sorular', 'Yanıtlar') }, blog: { lead, words: word('Rehberleri', 'İpuçları') }, ...(spec.rotating ?? {}) },
-    primary: { overview: spec.hero.cta, features: 'Kapsamıma Göre Teklif Al', technologies: 'İhtiyacımı Paylaş', process: 'İlk Görüşme İçin Bilgilerimi Paylaş', portfolio: 'Projemi Görüşmek İstiyorum', pricing: spec.hero.cta, faq: 'Sorumu ve İhtiyacımı Paylaş', blog: spec.hero.cta },
+    primary: { overview: spec.hero.cta, features: 'Kapsamıma Göre Teklif Al', technologies: 'İhtiyacımı Paylaş', process: 'İlk Görüşme İçin Bilgilerimi Paylaş', portfolio: 'Projemi Görüşmek İstiyorum', pricing: spec.hero.cta, faq: 'Sorumu ve İhtiyacımı Paylaş', blog: spec.hero.cta, ...(spec.primaryLabels ?? {}) },
     secondary: { features: ['Hizmet Kapsamını İncele', ''], technologies: ['Araçları İncele', ''], process: ['Adımları İncele', ''], portfolio: ['Senaryoları İncele', ''], pricing: ['Gider Kalemlerini İncele', slug === 'ecommerce-meta-ads' ? '#gider-kalemleri' : ''], faq: ['Soruları İncele', ''] },
     closingLink: { overview: ['Hizmet Kapsamını İncele', `${base}/ozellikler`], features: ['Fiyatlandırmayı İncele', `${base}/fiyatlandirma`], technologies: ['Hizmet Kapsamına Dön', `${base}/ozellikler`], process: ['Araçlar ve Ölçüm', `${base}/teknoloji`], portfolio: ['Çalışma Sürecimiz', `${base}/surec`], pricing: ['Hizmet Kapsamını İncele', `${base}/ozellikler`], faq: [`${spec.short} Hizmeti`, base] },
     closingDefault: { title: `${spec.short} Planınızı Birlikte Oluşturalım`, text: 'Hedefinizi ve mevcut durumunuzu paylaşın; gerekli işleri birlikte belirleyelim.' },
     closingTitlePrefix: spec.closing as SeoServiceConfig['closingTitlePrefix'],
-    jumpLabels: spec.jump, faqAccordion: slug === 'chatbot-development' || slug === 'whatsapp-bots', sectionIds: spec.sectionIds ?? (slug === 'ecommerce-meta-ads' ? { 'overview:Mağazanız hangi aşamada?': 'hizmet-kapsami', 'pricing:Hangi giderler ayrı değerlendirilir?': 'gider-kalemleri' } : {}), structuredFaq: true, portfolioBadge: 'Temsili senaryo',
-    blog: { id: 'rehberler', title: `${spec.short} Rehberleri`, text: metadata.blog?.intro ?? '', asideTitle: spec.blogAside?.title ?? 'Mağazanız için reklam hazırlığını birlikte değerlendirelim', asideText: spec.blogAside?.text ?? 'Ürünlerinizi, mevcut kurulumunuzu ve ihtiyaç duyduğunuz çalışmaları paylaşın.', guides: () => guides.map((g) => ({ slug: g.slug, title: g.heading, categoryLabel: g.categoryLabel ?? spec.blogAside?.category ?? 'E-Ticaret Meta Reklam Rehberi', excerpt: g.excerpt, featuredImage: g.featuredImage, imageAlt: g.imageAlt, datePublished: (slug === 'chatbot-development' || slug === 'whatsapp-bots' ? (g as typeof g & { datePublished?: string }).datePublished : g.publishedAt) ?? null, readingMinutes: g.readingMinutes })) },
+    demo: (name) => own?.demos?.[name] ?? null,
+    jumpLabels: spec.jump, faqAccordion: slug === 'chatbot-development' || slug === 'whatsapp-bots' || slug === 'workflow-automation', sectionIds: spec.sectionIds ?? (slug === 'ecommerce-meta-ads' ? { 'overview:Mağazanız hangi aşamada?': 'hizmet-kapsami', 'pricing:Hangi giderler ayrı değerlendirilir?': 'gider-kalemleri' } : {}), structuredFaq: true, portfolioBadge: 'Temsili senaryo',
+    blog: { id: 'rehberler', title: `${spec.short} Rehberleri`, text: metadata.blog?.intro ?? '', asideTitle: spec.blogAside?.title ?? 'Mağazanız için reklam hazırlığını birlikte değerlendirelim', asideText: spec.blogAside?.text ?? 'Ürünlerinizi, mevcut kurulumunuzu ve ihtiyaç duyduğunuz çalışmaları paylaşın.', guides: () => guides.map((g) => ({ slug: g.slug, title: g.heading, categoryLabel: g.categoryLabel ?? spec.blogAside?.category ?? 'E-Ticaret Meta Reklam Rehberi', excerpt: g.excerpt, featuredImage: g.featuredImage, imageAlt: g.imageAlt, datePublished: (slug === 'chatbot-development' || slug === 'whatsapp-bots' || slug === 'workflow-automation' ? (g as typeof g & { datePublished?: string }).datePublished : g.publishedAt) ?? null, readingMinutes: g.readingMinutes })) },
   };
+  for (const [page, label] of Object.entries(spec.secondaryLabels ?? {})) {
+    const sec = (config.secondary as Record<string, [string, string]>)[page];
+    if (sec) sec[0] = label;
+  }
   for (const [page, href] of Object.entries(spec.secondaryHrefs ?? {})) {
     const sec = (config.secondary as Record<string, [string, string]>)[page];
     if (sec && page !== 'overview') sec[1] = href;
@@ -77,7 +84,7 @@ function build(slug: string) {
   const overviewArt = own?.overviewArt ?? <ServiceOverviewScene label={`Temsili ${n} akışı: ${spec.overview.chips.join(', ')} adım adım ilerliyor ve sonuç raporuna yansıyor.`} title={spec.overview.title} chips={spec.overview.chips} report={spec.overview.report} bars={spec.overview.bars} badge={spec.overview.badge} steps={spec.overview.steps} />;
   return {
     slug, service, heroArt: overviewArt,
-    hero: { eyebrow: spec.hero.eyebrow, lead: spec.hero.lead ?? spec.short, words: spec.hero.words, keywordLine: spec.hero.keywordLine, cta: spec.hero.cta, enquiry: `/start-project?service=${slug}`, base, ...(spec.secondaryHrefs?.overview ? { secondaryHref: `${base}${spec.secondaryHrefs.overview}` } : slug === 'ecommerce-meta-ads' ? { secondaryHref: `${base}#hizmet-kapsami` } : {}) },
+    hero: { eyebrow: spec.hero.eyebrow, lead: spec.hero.lead ?? spec.short, words: spec.hero.words, keywordLine: spec.hero.keywordLine, cta: spec.hero.cta, secondaryLabel: spec.secondaryLabels?.overview, enquiry: `/start-project?service=${slug}`, base, ...(spec.secondaryHrefs?.overview ? { secondaryHref: `${base}${spec.secondaryHrefs.overview}` } : slug === 'ecommerce-meta-ads' ? { secondaryHref: `${base}#hizmet-kapsami` } : {}) },
   };
 }
 

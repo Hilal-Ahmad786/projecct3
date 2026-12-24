@@ -7,6 +7,7 @@ import * as CB from '@/components/services/chatbot-demos/ChatbotDemos';
 import * as WA from '@/components/services/whatsapp-demos/WhatsAppDemos';
 import { ServiceReel } from '@/components/reels/ReelsSections';
 import { getReelsForService } from '@/lib/reels';
+import * as WF from '@/components/services/workflow-demos/WorkflowDemos';
 import * as WS from '@/components/services/whatsapp-demos/WaScenes';
 import { waHero } from '@/components/services/whatsapp-demos/WaHeroArt';
 import { EcommerceMetaAdsScene, WhatsAppBotScene } from '@/components/services/hero-visuals/scenes-3d';
@@ -15,7 +16,7 @@ import type { SeoServiceConfig } from '../seo-pages/SeoServiceEngine';
 // Per-service overrides for generated services: an individual overview hero, sub-page hero illustrations and
 // body-section art. A generated service without an entry here falls back to the shared label-driven scenes.
 // Every illustration is representative: short Turkish labels, no numbers, no brand logos.
-type Bespoke = { overviewArt?: ReactNode; heroArt?: Partial<SeoServiceConfig['heroArt']>; visuals?: SeoServiceConfig['visuals'] };
+type Bespoke = { demos?: Record<string, ReactNode>; overviewArt?: ReactNode; heroArt?: Partial<SeoServiceConfig['heroArt']>; visuals?: SeoServiceConfig['visuals'] };
 
 const art = (name: SeoVisualName, label: string, slotLabels: Record<string, string>, className = 'mx-auto w-full max-w-xl') =>
   <SeoArtwork name={name} loop label={label} slotLabels={slotLabels} className={className} />;
@@ -52,6 +53,17 @@ const bespoke: Record<string, Bespoke> = {
       process: [ ['Chatbot projesi beş aşamada', below(<CB.ProcessStagesDemo />)], ['Hangi durumlarda yayını bekletiriz', after(<CB.ReleaseDecisionDemo />)] ],
       portfolio: [ ['Senaryo 1', after(<CB.ScenarioChatDemo scenario="urun" />)], ['Senaryo 2', after(<CB.ScenarioChatDemo scenario="siparis" />)], ['Senaryo 3', after(<CB.ScenarioChatDemo scenario="parca" />)] ],
       pricing: [ ['Chatbot maliyeti hangi kalemlerden', after(<CB.CostItemsDemo />)], ['Aynı mağaza için neden', after(<CB.ScopeCompareDemo />)] ],
+    },
+  },
+  'workflow-automation': {
+    overviewArt: <WF.WfOrderReceipt />,
+    demos: { 'wf-retry': <WF.WfRetryDemo /> },
+    visuals: {
+      features: [['Hangi durumda ekip', { place: 'before', node: <WF.WfRecordMatch /> }]],
+      technologies: [['n8n ile bir iade', after(<WF.WfPartialReturn />)]],
+      process: [['Örnek kabul testi', { place: 'before', node: <WF.WfVersionApproval /> }]],
+      portfolio: [['Üç örnek iş akışı', after(<WF.WfCarrierCheck />)]],
+      pricing: [['Aynı mağazada kurulum', after(<WF.WfScopeChoice />)]],
     },
   },
   'whatsapp-bots': {

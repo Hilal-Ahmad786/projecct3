@@ -1,56 +1,44 @@
-## İş Akışı Otomasyonu hizmetinden hangi sonucu bekliyorsunuz?
+## Ödeme alındıktan sonra sipariş nasıl ilerler?
 
-### Elle taşınan işi ortadan kaldırmak
+Örnek iş akışı
 
-Bir sistemde oluşan kaydı başka bir sistemde elle yeniden girmek yerine, olay gerçekleştiğinde otomatik taşınan bir akış kurarız.
+1. Mağazanız ödeme bilgisini iletir. Sistem siparişin hâlâ geçerli olduğunu ve daha önce kargo kaydı açılmadığını kontrol eder.
+2. Teslimat bilgileri eksiksizse kargo kaydı oluşturulur. Adres eksikse sipariş beklemeye alınır ve sorumlu kişiye hangi alanı tamamlaması gerektiği bildirilir.
+3. Kargo firması takip numarasını verdiğinde numara mağazadaki siparişe eklenir. Müşteriye, belirlediğiniz kanaldan takip bağlantısı gönderilir.
+4. Kargo sistemi yanıt vermezse yeni bir gönderi açmadan önce mevcut kayıt araştırılır. Sonuç doğrulanamıyorsa sipariş, ekibinizin kontrol listesine alınır.
 
-### Onay ve bildirimi düzene sokmak
+Bu adımlar mağazanızın ve kargo firmanızın sunduğu bağlantı seçeneklerine göre uyarlanır.
 
-Teklif, harcama veya içerik gibi onay gerektiren işlerde, kimin ne zaman haberdar edileceğini ve onayın nerede beklediğini görünür hale getiririz.
+## Ekibiniz hangi adımlarda devreye girsin?
 
-### Akışın durmadığını bilmek
+### Satış talepleri
 
-Her adımın çalışıp çalışmadığını kaydeder, başarısız adımlar için yeniden deneme ve bildirim kurar, akış sessizce durmaz.
+Web formundan gelen talebi CRM’deki müşteri kaydıyla eşleştirip ilgili satış temsilcisine görev açabiliriz. Aynı müşteri yeniden yazdığında yeni talebi mevcut kayda ekleyebiliriz.
 
-## İş Akışı Otomasyonu hizmetimiz neleri kapsar?
+### Teklif onayları
 
-| Çalışma | Size sağladığı çıktı |
-| --- | --- |
-| Süreç haritalama | Bugünkü adımlar, kişiler, sistemler ve tıkanma noktaları |
-| Araç seçimi | Webhook, n8n veya Zapier türü platform ve özel kod arasında karar |
-| Akış kurulumu | Tetikleyici, adım ve koşulların yapılandırılması |
-| Onay ve bildirim | Onay adımları, hatırlatmalar ve yönlendirme |
-| Hata yönetimi ve izleme | Yeniden deneme, uyarı ve çalıştırma kaydı |
-| Belgeleme ve devir | Akış şeması, erişim listesi ve kullanım notları |
+Satış ekibi teklifi hazırladığında belirlediğiniz indirim sınırını aşan teklifler yöneticinin onayına gider. Yönetici düzeltme isterse teklif, açıklamasıyla birlikte hazırlayan kişiye döner.
 
-Çıktıların sayısı, teknik kurulumlar ve raporlama sıklığı teklif aşamasında netleştirilir. [Özellikler sayfasında](/tr/hizmetler/workflow-automation/ozellikler) hizmetin ayrıntılarını inceleyebilirsiniz.
+[Hizmet kapsamını inceleyin](/tr/hizmetler/workflow-automation/ozellikler) · [Örnek iş akışlarını görün](/tr/hizmetler/workflow-automation/portfoy)
 
-## Otomatikleştirmeden önce süreç sadeleşmelidir
+## n8n hangi durumlarda uygun?
 
-Kötü işleyen bir süreci otomatikleştirmek, sorunu daha hızlı üretmeye yol açar. Bu yüzden önce akışı haritalar, gereksiz adımları ve belirsiz sorumlulukları sizinle konuşur, ancak ondan sonra neyin otomatik, neyin insan kararı olacağını belirleriz.
+Kullandığınız uygulamalar gerekli verileri paylaşabiliyorsa n8n üzerinden sipariş kontrolü, görev atama ve bildirim adımlarını bir araya getirebiliriz. Örneğin mağazanız yeni siparişi bildiriyor ancak kargo firması farklı bir adres biçimi istiyorsa araya bir veri dönüştürme adımı ekleriz. Hazır bağlantıların karşılamadığı kurallar için özel kod ihtiyacını ayrıca değerlendiririz.
 
-## Hazır platform mı, özel kod mu?
+[Araçları ve bağlantı seçeneklerini karşılaştırın](/tr/hizmetler/workflow-automation/teknoloji)
 
-n8n veya Zapier türü platformlar hızlı kurulum ve görsel akış sunar; ancak bağlantı sayısı, veri hacmi ve gizlilik gereksinimleri arttıkça sınırlarına gelebilir. Webhook ile özel kod ise esnektir fakat bakım ister. Seçimi maliyet, güvenlik ve bakım yükünü birlikte tartarak yaparız.
+## İlk iş akışını nasıl seçiyoruz?
 
-## İş Akışı Otomasyonu için sağlayıcı seçerken kapsamı karşılaştırın
+Birlikte son tamamladığınız işlemi adım adım inceleriz. Hangi bilgiyi iki kez girdiğinizi, nerede onay beklediğinizi ve hata olduğunda kimin müdahale ettiğini belirleriz. İlk denemede bir normal işlemle bir istisnayı test ederiz. Sipariş örneğinde bunlar eksiksiz bir adresle gelen sipariş ve aynı siparişin ikinci kez bildirilmesi olabilir.
 
-Aylık veya proje bedelinin yanında neyin teslim edileceğini, hangi erişimlerin sizde kalacağını, raporlarda hangi kararların açıklanacağını ve çalışma sona erdiğinde dokümanların nasıl devredileceğini sorun. Kapsamı yazılı görmek, iki teklifi gerçekten karşılaştırabilmenizi sağlar. PakSoft teklifinde yapılacak işleri ve sizin ekibinizden beklenen katkıları birlikte netleştiririz. [Çalışma sürecimizi inceleyin](/tr/hizmetler/workflow-automation/surec).
+[Uygulama sürecini inceleyin](/tr/hizmetler/workflow-automation/surec)
 
-::cta İş Akışı Otomasyonu için ilk hangi noktaya bakmalıyız? Mevcut durumunuzu ve hedefinizi paylaşın; öncelikleri birlikte belirleyelim. | Görüşme Talep Et
+## Otomasyon maliyetini ne belirler?
 
-## İş Akışı Otomasyonu maliyetini neler etkiler?
+Mevcut bir kargo bağlantısıyla takip numarasını mağazaya aktarmak ile birden fazla taşıyıcı arasından seçim yapan bir sistem kurmak farklı çalışmalar gerektirir. Teklifte bağlantıları, karar kurallarını ve test senaryolarını ayrı ayrı ele alırız. Varsa platform aboneliği ve bakım giderlerini de açıklarız.
 
-Maliyet; kapsamın genişliğine, kullanılacak araçlara ve üçüncü taraf ücretlerine göre değişir. Bu sayfada tutar vermeyiz; işletmenize özel teklifte kalemleri ayrı ayrı yazarız. [Fiyatlandırma ve maliyet kalemlerini inceleyin](/tr/hizmetler/workflow-automation/fiyatlandirma).
+[Fiyatlandırmayı inceleyin](/tr/hizmetler/workflow-automation/fiyatlandirma) · [Sık sorulan sorular](/tr/hizmetler/workflow-automation/sss)
 
-## Birlikte değerlendirilebilecek hizmetler
+## En çok tekrarladığınız işi bize anlatın
 
-Bu çalışmayı destekleyen diğer hizmetlerimizi de inceleyebilirsiniz:
-
-- [Python Otomasyon](/tr/hizmetler/python-automation): Dosya ve veri işleme için özel betikler.
-- [Yapay Zekâ İş Akışı Otomasyonu](/tr/hizmetler/ai-workflow-automation): Akışlara yapay zekâ adımları ekleyin.
-- [Dijital Dönüşüm](/tr/hizmetler/digital-transformation): Süreçlerinizi bütüncül şekilde dijitalleştirin.
-
-## İhtiyacınıza uygun planı birlikte oluşturalım
-
-Ne yapmak istediğinizi, mevcut durumunuzu ve karşılaştığınız engeli paylaşın. Kapsamı ve öncelikli işleri birlikte belirleyelim.
+Hangi uygulamaları kullanıyorsunuz? İşlem nasıl başlıyor ve hangi adımda bekliyorsunuz? Bu üç bilgiyle başlayabiliriz. Gerçek müşteri verisi paylaşmanıza gerek yok.

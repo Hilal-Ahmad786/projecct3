@@ -1,52 +1,66 @@
-## Hangi gider kime ödenir?
+## Hangi gideri kime ödersiniz?
 
-| Gider | Kime ödenir? | Neye bağlıdır? |
+| Gider | Kime ödenir? | Ne zaman ödenir? |
 | --- | --- | --- |
-| Platform aboneliği | Platform sağlayıcısına | İşlem hacmine ve plana göre değişir |
-| Kurulum bedeli | PakSoft’a | Akış sayısına ve bağlantıların karmaşıklığına göre belirlenir |
-| API ve servis ücreti | Bağlanan servislere | Bağlı sistemin kullanım koşullarına göre değişir |
-| Bakım ve izleme | PakSoft’a (isteğe bağlı) | Akış sayısına ve değişiklik sıklığına göre belirlenir |
+| Analiz, kurulum ve test | PakSoft’a | İlk proje için teklifte belirlenen ödeme planına göre |
+| Otomasyon platformu aboneliği | Platform sağlayıcısına | Ücretli plan gerekiyorsa seçilen fatura döneminde |
+| Sunucu ve yedekleme | Altyapı sağlayıcısına | Kendi sunucunuzda kurulum için ek kaynak gerekiyorsa |
+| API, mesaj veya diğer servis kullanımı | İlgili hizmet sağlayıcısına | Sağlayıcının tarifesine ve kullanım miktarına göre |
+| İsteğe bağlı izleme ve bakım | PakSoft’a | Destek kapsamı ve süresi üzerinde anlaşıldığında |
 
-## İş Akışı Otomasyonu fiyatını neler etkiler?
+Mevcut aboneliğiniz gerekli bağlantıları ve işlem hacmini karşılıyorsa aynı iş için ikinci bir abonelik almanız gerekmeyebilir. Bunu teklif öncesinde kullandığınız plan üzerinden kontrol ederiz.
 
-İş Akışı Otomasyonu için herkese uyan tek bir fiyat yoktur; kapsam ve işin büyüklüğü belirleyicidir. Bu sayfada tutar vermeyiz. Fiyatı etkileyen başlıca etkenler şunlardır:
+## Aynı mağazada kurulum maliyeti nasıl değişir?
 
-- **Akış sayısı.** Kurulacak ve izlenecek akış adedi
-- **Bağlanacak sistemler.** API desteği olan ve olmayan sistem sayısı
-- **Onay yapısı.** Onaylayıcı sayısı ve koşullu yönlendirme
-- **Veri hassasiyeti.** Kişisel veri akışı ve barındırma tercihi
-- **Bakım beklentisi.** Değişiklik ve izleme kapsamı
+### İlk kapsam • Takip numarasını mağazaya aktarma
 
-## Üç farklı çalışma kapsamı
+Tek depo ve tek kargo firmasıyla çalışıyorsunuz. Gönderi oluştuğunda takip numarasının doğru siparişe yazılmasını istiyorsunuz. Önce iki sistemdeki sipariş numaralarının eşleşmesini ve aynı bildirim tekrar geldiğinde ne olacağını test ederiz.
 
-| Kapsam | Kimin işi? | Ne zaman uygun? |
+### Genişletilmiş kapsam • Bir siparişi iki depodan gönderme
+
+Ürünler farklı depolardan çıkıyorsa her paketi içindeki ürünlerle eşleştirmek gerekir. İlk paket teslim edildiğinde diğerinin durumunu izlemeye devam ederiz. Kısmi iptal ve paket değişikliği için de ayrı testler gerekir. Bu ek kurallar kurulum süresini etkiler.
+
+[Ayrıntılı sipariş ve kargo örneklerini inceleyin](/tr/hizmetler/workflow-automation/portfoy)
+
+## Hangi çalışma modeli size uygun?
+
+| Çalışma modeli | PakSoft ne yapar? | Ekibiniz ne yapar? |
 | --- | --- | --- |
-| Danışmanlık | Siz uygularsınız, biz yönlendiririz | Kendi ekibi işi yürütebilen işletmeler |
-| Uygulama | Biz planlar ve uygularız | Düzenli teslim bekleyenler |
-| Uygulama ve süreklilik | Biz uygular, izler ve geliştiririz | Sürekli iyileştirme isteyenler |
+| Danışmanlık | Mevcut süreci inceler, bağlantı ve test planını öneririz. | Kurulumu ve günlük takibi üstlenir. |
+| Uygulama | Kararlaştırılan akışı kurar, test eder ve kullanımını gösteririz. | Test sonuçlarını onaylar ve teslimden sonra akışı yönetir. |
+| Uygulama ve süreklilik | Kurulumdan sonra anlaşılan kapsamda akışı izler ve güncelleriz. | İş kurallarındaki değişiklikleri bildirir ve öncelikleri belirler. |
 
-## Teklifleri karşılaştırırken bunları sorun
+[Kurulum ve teslim adımlarını inceleyin](/tr/hizmetler/workflow-automation/surec)
 
-1. Hangi işler teklife dahil, hangileri kapsam dışı?
-2. Teslimlerin biçimi, sayısı ve revizyon hakkı nedir?
-3. Üçüncü taraf ücretleri ayrı mı yazılmış?
-4. Raporda hangi kararlar açıklanacak ve ne sıklıkla paylaşılacak?
-5. Çalışma bittiğinde hesaplar, dosyalar ve veriler kimde kalacak?
+## İki teklifi nasıl karşılaştırabilirsiniz?
 
-## Sık sorulan fiyat soruları
+Her iki teklif için de aynı sipariş hacmini ve aynı süreyi esas alın. Örneğin ilk yılın bütçesini çıkarırken tek seferlik kuruluma bir yıllık abonelikleri, tahmini kullanım ücretlerini ve seçtiğiniz bakım hizmetini ekleyin. Yıllık ödenen bir aboneliği aylık giderlere tekrar eklemeyin.
 
-### İş Akışı Otomasyonu için sabit bir fiyat listesi var mı?
+Karar vermeden önce şu soruları netleştirin.
 
-Hayır. Kapsam, işin büyüklüğü ve ihtiyaç duyulan araçlar fiyatı değiştirir; teklifte kalemler ayrı yazılır.
+- Yoğun bir kampanya ayında mevcut planın sınırı aşılırsa hangi ücret değişir?
+- Bağlantı kesildiğinde hatayı kim fark eder ve kim müdahale eder?
+- Yeni bir kargo firması eklemek bakım kapsamına girer mi?
+- Proje sonunda hesaplara, iş akışı dosyalarına ve kullanım kılavuzuna kim erişebilir?
 
-### Yalnızca danışmanlık alabilir miyim?
+Platform aboneliklerinin farklı birimlerle ölçüldüğünü görmek için [n8n, Make ve Zapier karşılaştırmasını](/tr/hizmetler/workflow-automation/blog/n8n-make-zapier-karsilastirmasi) inceleyebilirsiniz.
 
-Evet. Kendi ekibiniz işi yürütüyorsa planlama ve kontrol desteği ayrı bir kapsam olabilir.
+## Fiyatlandırma hakkında sık sorulan sorular
 
-### Kesin sonuç veya getiri garantisi var mı?
+### n8n kullanırsam her ay bakım ücreti öder miyim?
 
-Hayır. Sonuçlar birçok etkene bağlıdır; bu nedenle belirli bir sonuç sözü vermeyiz. Ölçüm ve raporlama ile ilerlemeyi şeffaf gösteririz.
+PakSoft’un bakım hizmeti isteğe bağlıdır. Ekibiniz bakımı üstlense bile seçtiğiniz kurulum türüne göre platform veya sunucu giderleri devam edebilir. [Kurulum seçeneklerini karşılaştırın](/tr/hizmetler/workflow-automation/teknoloji).
 
-## Kapsamınıza uygun teklif alın
+### Sipariş sayım iki katına çıkarsa maliyetim de iki katına çıkar mı?
 
-Hedefinizi ve mevcut durumunuzu paylaşın; çalışma kapsamını ve maliyet kalemlerini ayrı ayrı yazalım.
+Bu, sağlayıcının hangi işlemleri ücretlendirdiğine ve mevcut planınızın sınırlarına bağlıdır. Normal bir ay ile kampanya ayındaki tahmini kullanımınızı ayrı ayrı değerlendirebiliriz.
+
+### Önce tek bir iş akışı için teklif alabilir miyim?
+
+Evet. Örneğin ilk aşamada yalnızca takip numarasının mağazaya aktarılmasını isteyebilirsiniz. Geciken teslimatlar için bildirimleri ayrıca fiyatlandırabiliriz.
+
+## Teklif için hangi bilgiler yeterli?
+
+Kullandığınız uygulamaları, yaklaşık aylık işlem sayısını ve bugün elle yaptığınız işi yazın. Varsa onay gerektiren adımı da ekleyin.
+
+“ikas mağazamızdan ayda yaklaşık 600 sipariş alıyoruz. İki kargo firmasıyla çalışıyoruz. Takip numaralarını mağazaya elle giriyoruz. İlk aşamada bu aktarımı otomatikleştirmek istiyoruz. Bakım için ayrı bir fiyat paylaşabilir misiniz?”

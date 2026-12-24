@@ -47,7 +47,7 @@ const plain = (md: string) => md.replace(/\*\*|__|\[([^\]]+)\]\([^)]*\)/g, (_m, 
 
 /** Q&A pairs for FAQPage JSON-LD (visible text, same wording). */
 export function serviceFaqItems(chunks: Chunk[]) {
-  return chunks.filter(isFaqChunk).flatMap((c) => c.subs.map((s) => ({ question: s.title, answer: plain(s.body.replace(/^::cta .*$/gm, '')) })));
+  return chunks.filter(isFaqChunk).flatMap((c) => c.subs.map((s) => ({ question: s.title, answer: plain(s.body.replace(/^::(cta|demo) .*$/gm, '')) })));
 }
 
 /* ---------------------------------------------------------------- markdown */
@@ -84,10 +84,11 @@ function Md({ children, components = md }: { children: string; components?: Comp
 }
 
 /** Markdown with `::cta text | button` lines turned into inline CTA boxes. */
-function Blocks({ text, enquiry }: { text: string; enquiry: string }) {
+function Blocks({ text, enquiry, demo }: { text: string; enquiry: string; demo?: (name: string) => ReactNode }) {
   if (!text) return null;
-  const parts = text.split(/^(::cta .*)$/m).map((part) => part.trim()).filter(Boolean);
+  const parts = text.split(/^(::cta .*|::demo .*)$/m).map((part) => part.trim()).filter(Boolean);
   return <>{parts.map((part, i) => {
+    if (part.startsWith('::demo ')) return <Fragment key={i}>{demo?.(part.slice(7).trim())}</Fragment>;
     if (!part.startsWith('::cta ')) return <div key={i} className="mt-4 first:mt-0"><Md>{part}</Md></div>;
     const [copy, button = 'Projemi Paylaş'] = part.slice(6).split('|').map((x) => x.trim());
     return <div key={i} data-custom-ecom-reveal className="mt-7 flex max-w-4xl flex-col gap-4 rounded-xl border border-heritage-turquoise/30 bg-heritage-turquoise-light/60 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"><p className="text-sm font-medium leading-6 text-gray-800">{copy}</p><Link href={enquiry} className={`inline-flex min-h-11 shrink-0 items-center gap-2 self-start rounded-sm bg-heritage-turquoise-deep px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-heritage-turquoise sm:self-auto ${focus}`}>{button}<ArrowRightIcon className="h-4 w-4" aria-hidden="true" /></Link></div>;
@@ -100,7 +101,7 @@ export const SECTION_TONES = ['gray', 'white', 'ivory'] as const;
 export type SectionTone = (typeof SECTION_TONES)[number];
 const toneClass = { gray: 'bg-background-gray', white: 'bg-white', ivory: 'bg-heritage-ivory' } as const;
 
-export type SectionVisual = { place: 'aside' | 'below' | 'after'; node: ReactNode };
+export type SectionVisual = { place: 'aside' | 'before' | 'below' | 'after'; node: ReactNode };
 
 export interface ServiceMdConfig<P extends string> {
   enquiry: string;
@@ -116,6 +117,8 @@ export interface ServiceMdConfig<P extends string> {
   footer: (page: P, tone: SectionTone) => ReactNode;
   /** Render FAQ answers as an accessible accordion (open in server HTML, collapsed after hydration). */
   faqAccordion?: boolean;
+  /** Component for a `::demo name` line inside page or FAQ text. */
+  demo?: (name: string) => ReactNode;
   /** Optional service/page-specific IDs for stable CTA and jump targets. */
   sectionId?: (page: P, title: string) => string | undefined;
 }
@@ -124,13 +127,13 @@ function SubGroup<P extends string>({ chunk, page, config }: { chunk: Chunk; pag
   if (!chunk.subs.length) return null;
   const { enquiry } = config;
   if (isFaqChunk(chunk) && config.faqAccordion) {
-    return <FaqAccordion idPrefix={`faq-${sectionId(chunk.title)}`} items={chunk.subs.map((s) => ({ title: s.title, body: <Blocks text={s.body} enquiry={enquiry} /> }))} />;
+    return <FaqAccordion idPrefix={`faq-${sectionId(chunk.title)}`} items={chunk.subs.map((s) => ({ title: s.title, body: <Blocks text={s.body} enquiry={enquiry} demo={config.demo} /> }))} />;
   }
   if (isFaqChunk(chunk)) {
     return <div className="mt-6 max-w-4xl divide-y divide-heritage-sand border-y border-heritage-sand">{chunk.subs.map((s) => <div key={s.title} className="py-5"><h3 className="text-base font-semibold text-gray-900">{s.title}</h3><div className="mt-2 [&_p]:text-sm [&_p]:leading-6"><Blocks text={s.body} enquiry={enquiry} /></div></div>)}</div>;
   }
   if (isStepChunk(chunk)) {
-    return <ol className={`mt-6 grid gap-4 md:grid-cols-2 ${chunk.subs.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>{chunk.subs.map((s, i) => <li key={s.title} data-custom-ecom-reveal data-custom-ecom-delay={Math.min(i, 5) * 45} className="flex flex-col rounded-xl border border-heritage-sand bg-white p-5"><span className="flex h-9 w-9 items-center justify-center rounded-full bg-heritage-turquoise-light text-sm font-semibold text-heritage-turquoise-deep">{i + 1}</span><h3 className="mt-3 text-base font-semibold text-gray-900">{stripNumber(s.title)}</h3><div className="mt-2 [&_p]:mt-2 [&_p]:text-sm [&_p]:leading-6"><Md>{s.body}</Md></div></li>)}</ol>;
+    return <ol className={`mt-6 grid gap-4 md:grid-cols-2 ${chunk.subs.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>{chunk.subs.map((s, i) => <li key={s.title} data-custom-ecom-reveal data-custom-ecom-delay={Math.min(i, 5) * 45} className="flex min-w-0 flex-col rounded-xl border border-heritage-sand bg-white p-5"><span className="flex h-9 w-9 items-center justify-center rounded-full bg-heritage-turquoise-light text-sm font-semibold text-heritage-turquoise-deep">{i + 1}</span><h3 className="mt-3 text-base font-semibold text-gray-900">{stripNumber(s.title)}</h3><div className="mt-2 [&_p]:mt-2 [&_p]:text-sm [&_p]:leading-6"><Md>{s.body}</Md></div></li>)}</ol>;
   }
   const cols = chunk.subs.length % 3 === 0 ? 'lg:grid-cols-3' : 'lg:grid-cols-2';
   return <div className={`mt-6 grid gap-4 sm:grid-cols-2 ${cols}`}>{chunk.subs.map((s, i) => {
@@ -152,7 +155,8 @@ function ChunkSection<P extends string>({ chunk, page, index, config }: { chunk:
     <section id={config.sectionId?.(page, chunk.title) ?? sectionId(chunk.title)} className={`${toneClass[tone]} scroll-mt-[calc(var(--navbar-h,88px)+3.5rem)]`}>
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 cw-section">
         <SectionHead title={trTitleCase(chunk.title)} intro={lead ? <Md components={inline}>{lead}</Md> : undefined} aside={visual?.place === 'aside' ? visual.node : undefined} />
-        {rest && <div className="mt-5"><Blocks text={rest} enquiry={config.enquiry} /></div>}
+        {visual?.place === 'before' && visual.node}
+        {rest && <div className="mt-5"><Blocks text={rest} enquiry={config.enquiry} demo={config.demo} /></div>}
         {visual?.place === 'below' && visual.node}
         <SubGroup chunk={chunk} page={page} config={config} />
         {visual?.place === 'after' && visual.node}

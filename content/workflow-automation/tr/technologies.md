@@ -1,29 +1,49 @@
-## İş Akışı Otomasyonu çalışmasında hangi araç hangi soruya cevap verir?
+## n8n ile bir iade süreci nasıl yönetilir?
 
-| Araç veya kayıt | Cevapladığı soru |
-| --- | --- |
-| Süreç haritası | İş bugün adım adım nasıl ilerliyor? |
-| Webhook ve API bağlantısı | Bir sistemdeki olay diğerine nasıl ulaşıyor? |
-| Otomasyon platformu (n8n, Zapier türü) | Akış hangi adımlarla, hangi koşullarla çalışıyor? |
-| Çalıştırma kaydı | Hangi akış ne zaman çalıştı, nerede takıldı? |
-| Hata bildirimi | Başarısız bir adımı kim, ne zaman fark ediyor? |
+Diyelim ki müşteriniz üç ürün aldığı siparişten yalnızca birini iade etti. Siparişin tamamını kapatmadan iade edilen ürünü depoya, ilgili tutarı da muhasebeye iletmek istiyorsunuz.
 
-Platformu yalnızca ihtiyacınıza uygunsa öneririz; belirli bir platformla ortaklık iddiamız yoktur. Müşteri verisi akışta dolaşıyorsa verinin hangi servislerden geçtiğini ve KVKK açısından nelere dikkat edilmesi gerektiğini baştan yazarız.
+1. **İade talebi gelir.** Mağaza bu olayı bildirebiliyorsa n8n iş akışını başlatır. Talep, sipariş numarası ve iade edilen ürünün koduyla eşleştirilir.
+2. **Depo ürünü kontrol eder.** Ekip ürünü yeniden satışa uygun bulursa ilgili stok kaydı güncellenir. Hasarlı ürün için ayrı bir inceleme görevi açılır.
+3. **Muhasebe tutarı inceler.** Siparişte birden fazla ürüne uygulanan indirim varsa iade edilecek kaleme düşen tutar kontrol edilir. Gerektiğinde yetkili kişiden onay istenir.
+4. **Müşteri hizmetleri sonucu görür.** Ödeme sağlayıcısı iadeyi doğruladığında müşteri kaydı güncellenir. Yanıt gecikirse işlem beklemede görünür.
 
-## Hangi ölçüler birlikte izlenir?
+Bu örnekte mağazanın her ürün için ayrı iade bilgisi sunması gerekir. Yalnızca sipariş toplamına erişilebiliyorsa tutar kontrolünü muhasebe ekibine bırakırız.
 
-| Ölçü | Ne anlama gelir? | Dikkat edilecek nokta |
+## Hangi araç işletmenize uygun?
+
+| Seçenek | Ne zaman değerlendiririz? | İlk kontrolümüz |
 | --- | --- | --- |
-| Başarılı çalıştırma | Akış tamamlandı mı | Başarı, verinin doğru olduğu anlamına gelmez |
-| Hata ve tekrar | Hangi adım kaç kez başarısız oldu | Tekrarlayan hata kaynak sorununu gösterir |
-| Onay bekleme süresi | Onayın bir adımda ne kadar kaldığı | Süre kişilerin müsaitliğine göre değişir |
+| n8n | Sipariş durumuna göre farklı ekipler devreye giriyorsa | Gerekli kayıtları okuyup her aşamanın sonucunu ilgili sisteme yazabiliyor muyuz? |
+| Make | Bir siparişteki ürünleri ayrı ayrı işleyip tek raporda toplamak istiyorsanız | Birden fazla ürün ve kısmi iade olduğunda rapor toplamı doğru mu? |
+| Zapier | Teklif formundan CRM’de görev açmak gibi belirli bir işi bağlamak istiyorsanız | Hazır bağlantı, kullandığınız özel form alanlarını aktarabiliyor mu? |
+| Python ile özel geliştirme | Depo dosyalarındaki ürün kodlarını size özgü kurallarla eşleştirmeniz gerekiyorsa | Eşleşmeyen kodları stok güncellemeden ayırabiliyor muyuz? |
 
-Bu ölçülerin her biri tek başına başarı anlamına gelmez. Başlangıçta hangisinin ana ölçüt olacağını yazar, diğerlerini destekleyici veri olarak okuruz.
+Aynı işi birden fazla araçla yapmak mümkün olabilir. Seçim yaparken yoğun bir gündeki işlem sayınızı, abonelik giderlerini ve akışı daha sonra kimin güncelleyeceğini birlikte değerlendiririz.
 
-## Raporlar neden farklı sonuçlar gösterebilir?
+[Fiyatı etkileyen unsurları inceleyin](/tr/hizmetler/workflow-automation/fiyatlandirma)
 
-Farklı araçlar farklı yöntemlerle sayar; dönem, tanım ve veri kaynağı değişebilir. Bu nedenle kaynakları aynı dönem için yan yana okur, farkın nedenini açıklarız. Tek bir rakamın yanlış olduğu sonucuna acele etmeyiz; önce kaydın nasıl toplandığına bakarız.
+## API ve webhook ne işe yarar?
 
-## Altyapınız için doğru bağlantıyı seçelim
+**Webhook**, mağazanızda bir olay gerçekleştiğinde diğer sisteme haber verir. Örneğin “Yeni iade talebi açıldı” bildirimi akışı başlatabilir.
 
-Mevcut araçlarınızı ve verilerinizi paylaşın; hangi bağlantıların gerektiğini birlikte belirleyelim.
+**API**, uygulamaların izin verilen bilgileri okumasını veya güncellemesini sağlar. Bildirimin içinde yalnızca iade numarası varsa iş akışı bu numarayla ürünleri ve tutarları mağazadan sorgulayabilir.
+
+Mağazanız bildirim göndermiyorsa yeni kayıtları belirli aralıklarla sorgulama seçeneğini inceleriz. Yalnızca dosya aktarımına izin veren sistemlerde ise güncellemelerin ne sıklıkta yapılabileceğini dosyanın hazırlanma zamanı belirler.
+
+## n8n kurulumu ve bakımını kim üstlenir?
+
+Bulut hizmetini veya kendi sunucunuzda kurulumu değerlendirirken bağlantı ayarlarını kimin yöneteceğini, güncellemeleri kimin yapacağını ve bir hata durumunda kime haber verileceğini belirleriz. Mevcut bir n8n kurulumunuz varsa önce çalışan akışları ve yeni bağlantı için gereken izinleri inceleriz.
+
+Kurulumu önce kendi bilgisayarınızda denemek isterseniz [n8n kurulumu ve ilk sipariş otomasyonu rehberine](/tr/hizmetler/workflow-automation/blog/n8n-kurulumu-siparis-otomasyonu) bakabilirsiniz.
+
+[Kurulum ve test sürecini görün](/tr/hizmetler/workflow-automation/surec)
+
+## Otomasyonun doğru çalıştığını nasıl anlarız?
+
+İade örneğinde mağazadaki onaylı iadeleri muhasebenin doğruladığı kayıtlarla karşılaştırırız. Eksik kayıtları, aynı iade için birden fazla açılan işlemleri ve onay bekleme süresini ayrı ayrı izleriz. Böylece ekibiniz hangi iadeyi kontrol etmesi gerektiğini görebilir.
+
+[Diğer otomasyon özelliklerini inceleyin](/tr/hizmetler/workflow-automation/ozellikler)
+
+## Kullandığınız uygulamalarla başlayalım
+
+Mağazanızın adını, bilgiyi aktarmak istediğiniz uygulamayı ve bugün elle yaptığınız adımı paylaşın. Örneğin “ikas mağazamızdaki iadeleri her akşam muhasebe programına tek tek giriyoruz” yazmanız yeterli. İlk görüşme için şifre, API anahtarı veya müşteri bilgisi göndermenize gerek yok.

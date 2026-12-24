@@ -36,7 +36,7 @@ export const ENGINE_SERVICES: EngineServiceEntry[] = [
   { slug: 'cybersecurity', date: '2026-11-20' },
   { slug: 'web-scraping', date: '2026-11-20' },
   { slug: 'python-automation', date: '2026-11-20' },
-  { slug: 'workflow-automation', date: '2026-11-20' },
+  { slug: 'workflow-automation', date: '2026-11-20', blog: true },
   { slug: 'email-marketing', date: '2026-11-20' },
   { slug: 'content-marketing', date: '2026-11-20' },
   { slug: 'local-seo', date: '2026-11-20' },
