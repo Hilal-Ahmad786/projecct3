@@ -269,7 +269,7 @@ export const config = {
   // in the browser (HtmlLangSync). So it now only runs for admin routes and
   // for paths without a locale prefix (which it redirects to /<locale>/...).
   matcher: [
-    '/((?!api|_vercel|_next/static|_next/image|_next/data|images|downloads|favicon.ico|sitemap.xml|robots.txt|(?:en|tr|de|ur|ar)(?:/|$)).*)',
+    '/((?!api|_vercel|_next/static|_next/image|_next/data|images|reels|downloads|favicon.ico|sitemap.xml|robots.txt|(?:en|tr|de|ur|ar)(?:/|$)).*)',
     '/:locale(en|tr|de|ur|ar)/admin/:path*',
     '/:locale(en|tr|de|ur|ar)/admin',
     '/api/admin/:path*',

@@ -5,6 +5,8 @@ import type { SectionVisual } from '@/components/e-commerce/ServiceMarkdownPage'
 import { HeroStage } from '@/components/services/hero-visuals/scenes-subpages';
 import * as CB from '@/components/services/chatbot-demos/ChatbotDemos';
 import * as WA from '@/components/services/whatsapp-demos/WhatsAppDemos';
+import { ServiceReel } from '@/components/reels/ReelsSections';
+import { getReelsForService } from '@/lib/reels';
 import * as WS from '@/components/services/whatsapp-demos/WaScenes';
 import { waHero } from '@/components/services/whatsapp-demos/WaHeroArt';
 import { EcommerceMetaAdsScene, WhatsAppBotScene } from '@/components/services/hero-visuals/scenes-3d';
@@ -63,7 +65,7 @@ const bespoke: Record<string, Bespoke> = {
       faq: () => stage('WhatsApp bot hakkında sık sorulan sorular', waHero.faq(), ['Soru', 'Yanıt', 'Kapsam', 'Teklif']),
     },
     visuals: {
-      overview: [ ['WhatsApp chatbot hangi talepleri', after(<WA.FirstStepDemo />)], ['Sabit yanıt, konuşma akışı', after(<WA.AnswerSourceDemo />)], ['WhatsApp bot ile API', after(<WS.LayersScene />)], ['ikas, Shopify ve WooCommerce', after(<WS.PermissionsScene />)], ['Temsilciye aktarım müşteriye', after(<WS.HandoffStory />)], ['Kurulumda hangi çıktıları', after(<WS.ChecklistScene />)], ['WhatsApp bot maliyetini', after(<WS.CostFactorsScene />)] ],
+      overview: [ ['WhatsApp chatbot hangi talepleri', after(<><ServiceReel reel={getReelsForService('whatsapp-bots')[0]} /><WA.FirstStepDemo /></>)], ['Sabit yanıt, konuşma akışı', after(<WA.AnswerSourceDemo />)], ['WhatsApp bot ile API', after(<WS.LayersScene />)], ['ikas, Shopify ve WooCommerce', after(<WS.PermissionsScene />)], ['Temsilciye aktarım müşteriye', after(<WS.HandoffStory />)], ['Kurulumda hangi çıktıları', after(<WS.ChecklistScene />)], ['WhatsApp bot maliyetini', after(<WS.CostFactorsScene />)] ],
       features: [ ['Ürün sorularını onaylı', after(<WA.TaskPickerDemo />)], ['Temsilciye aktarımda konuşmanın', after(<WA.HandoffStateDemo />)], ['Sipariş sorgulamasını', after(<WS.VerifyOrderScene />)], ['Destek taleplerini doğru', after(<WS.RoutingScene />)], ['Belirsiz sorular', after(<WS.ClarifyScene />)], ['Yayın sonrası iyileştirmeyi', after(<WS.MeasureScene />)] ],
       technologies: [ ['Mağaza bağlantılarında okuma', after(<WA.ConnectionPathDemo />)], ['Hesap sahipliği, erişimler', after(<WA.AuthorityScopeDemo />)], ['Mesajlaşma bağlantısı', after(<WS.SplitLogicScene />)], ['Bağlantı kesintileri', after(<WS.OutageScene />)], ['Ürün bilgisi için', after(<WS.SourcesScene />)] ],
       process: [ ['Hesabı ve mağaza bağlantılarını', after(<WA.ShipmentStateDemo />)], ['Konuşmayı ekibinizle birlikte test', after(<WA.HandoffTestDemo />)], ['İlk görüşmede hangi müşteri', after(<WS.ProcessRailScene />)], ['Sınırlı kullanımla', after(<WS.LimitedLaunchScene />)] ],

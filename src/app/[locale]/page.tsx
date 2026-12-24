@@ -19,6 +19,8 @@ import OngoingSupportSection from '@/components/OngoingSupportSection'
 import FAQSection from '@/components/FAQSection'
 import ContactSection from '@/components/ContactSection'
 import { PatternDivider } from '@/components/heritage'
+import { HomeReels } from '@/components/reels/ReelsSections'
+import { getLatestReels } from '@/lib/reels'
 
 import { SITE_URL as baseUrl } from '@/config/site';
 
@@ -90,6 +92,7 @@ export default async function HomePage({ params }: PageProps) {
       <SocialProofBanner variant="stats" />
       <PatternDivider className="py-8" />
       <DemoSection />
+      <HomeReels reels={getLatestReels(4)} locale={validLocale} />
       <BusinessSolutionsSection locale={validLocale} />
       <MarketingJourneySection locale={validLocale} />
       <AutomationUseCasesSection locale={validLocale} />
