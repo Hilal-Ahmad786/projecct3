@@ -3063,6 +3063,7 @@
       "title": "Monatliche & projektbasierte Optionen",
       "subtitle": "Flexible Preisoptionen, zugeschnitten auf Ihre Bedürfnisse. Alle Pakete sind transparent – ohne versteckte Kosten.",
       "monthly": "Monatlich",
+      "oneTime": "Einmalig",
       "annual": "Jährlich",
       "annualDiscount": "10% Rabatt",
       "subscriptionPackages": "Abonnement-Pakete",
@@ -3075,12 +3076,12 @@
       "viewProjects": "Projekte ansehen",
       "subscriptions": {
         "seoMarketing": {
-          "title": "SEO & Digitales Marketing",
+          "title": "SEO",
           "features": [
             "Technische SEO-Optimierung (On- & Off-Page)",
-            "Google- & Meta-Ads-Management",
+            "Mindestlaufzeit 6 Monate",
             "Monatliche Performance-Berichte",
-            "4 Std./Monat Budget-Consulting"
+            "Google- & Meta-Ads-Management wird separat angeboten; Werbebudget kommt extra"
           ]
         },
         "maintenanceSupport": {
@@ -3159,7 +3160,7 @@
       "projects": {
         "corporateWebsite": {
           "title": "Corporate-Website",
-          "price": "$8,000–$16,000",
+          "price": "ab ₺40.000",
           "features": [
             "Modernes Design auf Basis von Next.js/React",
             "SEO- & Speed-Optimierung",
@@ -3169,7 +3170,7 @@
         },
         "ecommerceStore": {
           "title": "E-Commerce-Shop-Projekt",
-          "price": "$10,000–$20,000",
+          "price": "ab ₺60.000",
           "features": [
             "Shopify/WooCommerce-Integration",
             "Mehrsprachigkeit & Zahlungsinfrastruktur",

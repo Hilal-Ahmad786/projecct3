@@ -34,6 +34,16 @@ export function formatPrice(tryAmount: number, locale: string): string {
   return cfg.symbolAfter ? `${formatted} ${cfg.symbol}` : `${cfg.symbol}${formatted}`;
 }
 
+/**
+ * Format a lira amount as lira in every language. Used for prices we publish:
+ * the dollar/euro conversion rates in this file are old, so converting would
+ * show wrong figures. Only the number grouping follows the locale.
+ */
+export function formatTRY(tryAmount: number, locale: string): string {
+  const cfg = CONFIGS[locale as SupportedLocale] ?? CONFIGS.en;
+  return `₺${Math.round(tryAmount).toLocaleString(cfg.jsLocale)}`;
+}
+
 /** Get just the currency symbol for a locale. */
 export function getCurrencySymbol(locale: string): string {
   return (CONFIGS[locale as SupportedLocale] ?? CONFIGS.en).symbol;
@@ -41,7 +51,7 @@ export function getCurrencySymbol(locale: string): string {
 
 /** Subscription plan base prices (TRY/month). Annual = monthly × 12 × 0.90 */
 export const SUBSCRIPTION_PRICES_TRY: Record<string, number> = {
-  seoMarketing:       10000,
+  seoMarketing:       20000,
   maintenanceSupport:  5000,
   automationBot:       8000,
   uiuxDesign:          7000,
@@ -54,8 +64,8 @@ export const SUBSCRIPTION_PRICES_TRY: Record<string, number> = {
 
 /** One-time project base prices (TRY, starting-from). */
 export const PROJECT_PRICES_TRY: Record<string, number> = {
-  corporateWebsite:          100000,
-  ecommerceStore:            160000,
+  corporateWebsite:           40000,
+  ecommerceStore:             60000,
   mernApplication:           200000,
   mobileApplication:         240000,
   dataAnalyticsBi:           140000,

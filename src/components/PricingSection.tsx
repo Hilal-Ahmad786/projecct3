@@ -7,7 +7,7 @@ import SectionHeader from '@/components/SectionHeader';
 import Button from '@/components/Button';
 import { CheckIcon } from '@heroicons/react/24/outline';
 import { useTranslations, useSectionTranslations } from '@/hooks/useTranslations';
-import { formatPrice, PROJECT_PRICES_TRY } from '@/lib/currency';
+import { formatTRY, PROJECT_PRICES_TRY } from '@/lib/currency';
 
 export default function PricingSection() {
   const { dir, isLoading, locale } = useTranslations();
@@ -31,8 +31,8 @@ export default function PricingSection() {
   const subscriptionTiers = [
     {
       name: t('subscriptions.seoMarketing.title'),
-      priceMonthly: 10000,
-      priceAnnual: 90000,
+      priceMonthly: 20000,
+      priceAnnual: 216000,
       features: t('subscriptions.seoMarketing.features'),
     },
     {
@@ -85,7 +85,7 @@ export default function PricingSection() {
     },
   ];
 
-  const fp = (key: string) => formatPrice(PROJECT_PRICES_TRY[key] ?? 100000, locale);
+  const fp = (key: string) => formatTRY(PROJECT_PRICES_TRY[key] ?? 100000, locale);
   const startingFrom = t('startingFrom') || 'Starting from';
 
   const projectTiers = [
@@ -258,7 +258,7 @@ export default function PricingSection() {
                         </h3>
                         <div className="pb-6 border-b border-gray-200">
                           <span className="text-3xl font-light text-gray-900">
-                            {formatPrice(price, locale)}
+                            {formatTRY(price, locale)}
                           </span>
                           <span className="text-sm text-gray-500 ml-1">
                             {periodLabel}

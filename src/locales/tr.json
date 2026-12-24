@@ -3356,6 +3356,7 @@
       "title": "Aylık ve Proje Bazlı Seçenekler",
       "subtitle": "İhtiyaçlarınıza uygun esnek fiyatlandırma seçenekleri. Tüm paketlerimiz gizli ücret olmayan şeffaf fiyatlandırma içerir.",
       "monthly": "Aylık",
+      "oneTime": "Tek seferlik",
       "annual": "Yıllık",
       "annualDiscount": "%10 İndirim",
       "subscriptionPackages": "Abonelik Paketleri",
@@ -3373,12 +3374,12 @@
       "getDetailedQuote": "Detaylı Teklif Al",
       "subscriptions": {
         "seoMarketing": {
-          "title": "SEO ve Dijital Pazarlama",
+          "title": "SEO",
           "features": [
             "Teknik SEO optimizasyonu (site içi ve dışı)",
-            "Google ve Meta Ads yönetimi",
+            "En az 6 ay sözleşme süresi",
             "Aylık performans raporları",
-            "4 saat/ay reklam bütçe danışmanlığı"
+            "Google ve Meta Ads yönetimi ayrıca teklif edilir; reklam bütçesi ayrıdır"
           ]
         },
         "maintenanceSupport": {
@@ -3457,7 +3458,7 @@
       "projects": {
         "corporateWebsite": {
           "title": "Kurumsal Web Sitesi",
-          "price": "20.000–40.000₺",
+          "price": "40.000₺'den başlayan",
           "features": [
             "Next.js/React tabanlı modern tasarım",
             "SEO ve hız optimizasyonu",
@@ -3467,7 +3468,7 @@
         },
         "ecommerceStore": {
           "title": "E-Ticaret Mağaza Projesi",
-          "price": "25.000–50.000₺",
+          "price": "60.000₺'den başlayan",
           "features": [
             "Shopify/WooCommerce entegrasyonu",
             "Çok dilli ve ödeme altyapısı",

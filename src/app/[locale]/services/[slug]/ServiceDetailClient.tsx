@@ -27,7 +27,7 @@ import {
 } from '@/components/services/DetailExtras';
 import { HeroVisual, BgPatternRenderer, DecorationRenderer, type ServiceAnimation } from '@/components/services/hero-visuals';
 import { useTranslations } from '@/hooks/useTranslations';
-import { formatPrice } from '@/lib/currency';
+import { formatTRY } from '@/lib/currency';
 import { COMPANY_STATS } from '@/config/companyStats';
 import CorporateWebsiteOverview from '@/components/services/CorporateWebsiteOverview';
 import EcommercePlatformStrip from '@/components/e-commerce/EcommercePlatformStrip';
@@ -1283,7 +1283,7 @@ function PricingSection({ packages, locale }: { packages: PricingPackage[]; loca
   function displayPrice(raw: string): string {
     const num = parseFloat(raw.replace(/[₺$€£,\s]/g, ''));
     if (!isNaN(num) && num > 0 && /^\d[\d,.\s]*$/.test(raw.trim())) {
-      return formatPrice(num, locale);
+      return formatTRY(num, locale);
     }
     return raw;
   }
@@ -1316,9 +1316,18 @@ function PricingSection({ packages, locale }: { packages: PricingPackage[]; loca
                 </div>
               )}
               <h3 className="text-xl font-bold text-gray-900 mb-2">{pkg.name}</h3>
+              {/^\d[\d,.\s]*$/.test(pkg.price.trim()) && (
+                <p className="text-sm text-gray-500">{t('services.pricing.startingFrom')}</p>
+              )}
               <div className="text-3xl font-bold text-gray-900 mb-1">{displayPrice(pkg.price)}</div>
               {pkg.billingPeriod && (
-                <p className="text-sm text-gray-500 mb-4">{pkg.billingPeriod}</p>
+                <p className="text-sm text-gray-500 mb-4">
+                  {pkg.billingPeriod === 'one-time'
+                    ? t('services.pricing.oneTime')
+                    : pkg.billingPeriod === 'monthly'
+                      ? t('services.pricing.monthly')
+                      : pkg.billingPeriod}
+                </p>
               )}
               {pkg.description && <p className="text-gray-600 mb-6">{pkg.description}</p>}
               <ul className="space-y-3 mb-8">
