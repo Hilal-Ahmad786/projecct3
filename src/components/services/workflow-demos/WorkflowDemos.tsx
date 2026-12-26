@@ -11,7 +11,7 @@ const TEAL = 'text-[#095D5C]';
 
 /* ---------------------------------------------------------------- player */
 
-function usePlayer(durations: number[]) {
+export function usePlayer(durations: number[]) {
   const last = durations.length - 1;
   const [step, setStep] = useState(last); // server + no-JS: final state
   const [armed, setArmed] = useState(false); // client, motion allowed
@@ -52,9 +52,9 @@ function usePlayer(durations: number[]) {
   const replay = useCallback(() => { setUserPaused(false); setStarted(true); setStep(0); }, []);
   return { ref, step, armed, running, done, userPaused, pause: () => setUserPaused(true), resume: () => setUserPaused(false), replay };
 }
-type Player = ReturnType<typeof usePlayer>;
+export type Player = ReturnType<typeof usePlayer>;
 
-const btn = 'inline-flex min-h-9 items-center rounded-md border border-heritage-sand bg-white px-3 text-xs font-semibold text-gray-800 hover:border-[#0E7C7B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E7C7B]';
+export const btn = 'inline-flex min-h-9 items-center rounded-md border border-heritage-sand bg-white px-3 text-xs font-semibold text-gray-800 hover:border-[#0E7C7B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E7C7B]';
 
 function Controls({ p }: { p: Player }) {
   if (!p.armed) return null;
@@ -66,7 +66,7 @@ function Controls({ p }: { p: Player }) {
   </div>;
 }
 
-function Tracker({ labels, step }: { labels: string[]; step: number }) {
+export function Tracker({ labels, step }: { labels: string[]; step: number }) {
   return <ol aria-hidden="true" className="mb-3 flex items-center">
     {labels.map((l, i) => <li key={l} className="flex min-w-0 flex-1 items-center last:flex-none">
       <span className="flex flex-col items-center gap-1">
@@ -78,7 +78,7 @@ function Tracker({ labels, step }: { labels: string[]; step: number }) {
   </ol>;
 }
 
-function Frame({ id, title, summary, children, controls, innerRef, tracker }: { id: string; title: string; summary: string; children: ReactNode; controls?: ReactNode; innerRef?: React.Ref<HTMLElement>; tracker?: ReactNode }) {
+export function Frame({ id, title, summary, children, controls, innerRef, tracker }: { id: string; title: string; summary: string; children: ReactNode; controls?: ReactNode; innerRef?: React.Ref<HTMLElement>; tracker?: ReactNode }) {
   return <figure ref={innerRef} data-wf-demo={id} className="not-prose mx-auto my-8 w-full max-w-[560px] rounded-2xl border border-heritage-sand bg-[#F9FAFB] p-4 text-[#101828] sm:p-5">
     <figcaption className="mb-3 flex flex-wrap items-center gap-2"><span className="rounded-full border border-[#0F7C7B]/40 bg-white px-3 py-1 text-xs font-semibold text-[#095D5C]">Temsili örnek</span><span className="text-sm font-semibold">{title}</span></figcaption>
     {tracker}
@@ -101,10 +101,10 @@ const Mark = ({ s }: { s: RowState }) => {
   </svg>;
 };
 const sr = (s: RowState) => (s === 'done' ? 'Tamamlandı: ' : s === 'wait' ? 'Bekliyor: ' : s === 'stop' ? 'Kapalı: ' : '');
-function Row({ s, children, sub }: { s: RowState; children: ReactNode; sub?: ReactNode }) {
+export function Row({ s, children, sub }: { s: RowState; children: ReactNode; sub?: ReactNode }) {
   return <div className="wf-in flex items-start gap-2 rounded-lg border border-heritage-sand bg-white px-3 py-2 text-sm"><Mark s={s} /><span className="leading-snug"><span className="sr-only">{sr(s)}</span><span className="font-medium">{children}</span>{sub && <span className="block text-xs text-gray-600">{sub}</span>}</span></div>;
 }
-const show = (step: number, at: number) => step >= at;
+export const show = (step: number, at: number) => step >= at;
 
 /* ---------------------------------------------------------------- 01 */
 

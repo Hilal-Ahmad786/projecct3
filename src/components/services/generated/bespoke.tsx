@@ -8,6 +8,7 @@ import * as WA from '@/components/services/whatsapp-demos/WhatsAppDemos';
 import { ServiceReel } from '@/components/reels/ReelsSections';
 import { getReelsForService } from '@/lib/reels';
 import * as WF from '@/components/services/workflow-demos/WorkflowDemos';
+import * as API from '@/components/services/api-demos/ApiDemos';
 import * as WSc from '@/components/services/workflow-demos/WfScenes';
 import { wfHero } from '@/components/services/workflow-demos/WfHeroArt';
 import * as WS from '@/components/services/whatsapp-demos/WaScenes';
@@ -104,6 +105,17 @@ const bespoke: Record<string, Bespoke> = {
         ['Mağaza, CRM ve kargo', after(<WSc.HubScene />)],
         ['Erişim ve hata', after(<WSc.DuplicateScene />)],
       ],
+    },
+  },
+  'api-development': {
+    overviewArt: <API.ApiOrderToErp />,
+    demos: { 'api-faq-access': <API.ApiFaqAccess />, 'api-faq-duplicate': <API.ApiFaqDuplicate />, 'api-faq-cutover': <API.ApiFaqCutover /> },
+    visuals: {
+      features: [ ['Sipariş ve stok aktarımında', after(<API.ApiInventory />)] ],
+      technologies: [ ['Webhook mu', after(<API.ApiWebhookRecovery />)] ],
+      process: [ ['Kabul testlerini', after(<API.ApiAcceptance />)] ],
+      portfolio: [ ['Örnek 1', after(<API.ApiSplitShipment />)] ],
+      pricing: [ ['İlk kurulum ve', after(<API.ApiScopeChoice />)] ],
     },
   },
   'whatsapp-bots': {

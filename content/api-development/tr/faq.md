@@ -4,6 +4,8 @@
 
 Önce yazılım sağlayıcınızın hesabınıza API erişimi açıp açamadığını kontrol ederiz. Bu seçenek yoksa sağlayıcının desteklediği hazır bağlantıları veya dosya aktarımını inceleriz. Günlük ürün listesi için dosya aktarımı yeterli olabilir. Sipariş anında stok ayırmanız gerekiyorsa aynı yöntem ihtiyacınızı karşılamayabilir.
 
+::demo api-faq-access
+
 ### Programımın API sunması bağlantı için yeterli mi?
 
 Yapmak istediğiniz işlem için gerekli alanlar ve izinler de bulunmalı. Örneğin siparişleri görüntüleyebildiğiniz bir hesapta kargo takip numarası ekleme yetkiniz olmayabilir. Bu nedenle teknik belgelerde ilgili işlemi bulduktan sonra hesabınızın izinlerini de kontrol ederiz.
@@ -28,9 +30,13 @@ Evet, mevcut bağlantı ile yeni geliştirme aynı kayıtları çakışmadan iş
 
 Eski ve yeni bağlantının işleyeceği kayıtları ayırabildiğimiz projelerde mağaza satışa devam ederken geçiş planlayabiliriz. Gerekirse yalnızca aktarımı kısa süreliğine durdururuz. Bu sırada gelen siparişleri nasıl işleyeceğimizi ve kesinti gerektiren adımları geçişten önce paylaşırız.
 
+::demo api-faq-cutover
+
 ### Aynı sipariş iki kez gelirse iki sevkiyat açılır mı?
 
 Bağlantıyı, mağaza kimliği ve sipariş numarası üzerinden önceki kaydı tanıyacak şekilde tasarlarız. ERP’den yanıt gelmediğinde kayıt oluşup oluşmadığını kontrol ederiz. Sonucu doğrulayamıyorsak siparişi yeniden göndermek yerine incelemeye alırız.
+
+::demo api-faq-duplicate
 
 ### Eski siparişler ve açık iadeler ne olacak?
 
