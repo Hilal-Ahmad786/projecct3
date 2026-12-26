@@ -1,29 +1,30 @@
 {
-  "name": "API Geliştirme ve Entegrasyon",
-  "short": "API Geliştirme",
-  "shortLower": "apı geliştirme",
+  "name": "API Entegrasyonu ve Özel API Geliştirme",
+  "short": "API Entegrasyonu",
+  "shortLower": "api entegrasyonu",
   "hero": {
-    "eyebrow": "API Geliştirme ve Entegrasyon",
-    "keywordLine": "REST · GraphQL · Kimlik doğrulama · Dokümantasyon · Entegrasyon · İzleme",
-    "cta": "API Teklifi Al",
+    "eyebrow": "API Entegrasyonu ve Özel API Geliştirme",
+    "keywordLine": "E-ticaret · ERP · CRM · Kargo · Webhook · Özel API",
+    "cta": "Entegrasyon Teklifi Al",
     "words": [
-      "ve Entegrasyon",
-      "Danışmanlığı",
-      "Ekibi"
-    ]
+      "Entegrasyonu",
+      "Sistem Bağlantıları",
+      "Özel Geliştirme"
+    ],
+    "lead": "API"
   },
   "overview": {
-    "title": "API Geliştirme",
+    "title": "API Entegrasyonu",
     "chips": [
-      "REST veya GraphQL",
-      "Kimlik doğrulama",
-      "Dokümantasyon"
+      "REST ve webhook",
+      "XML aktarımı",
+      "Hata ve kayıt kontrolü"
     ],
     "report": "Sonuç raporu",
     "bars": [
-      "Şema",
-      "Kod",
-      "İzleme"
+      "Eşleştir",
+      "Aktar",
+      "İzle"
     ],
     "badge": "Kapsam yazılı belirlenir",
     "steps": [
@@ -37,32 +38,32 @@
     "scope": {
       "title": "Hizmet kapsamı",
       "items": [
-        "API tasarımı",
-        "Kimlik doğrulama",
-        "Dokümantasyon",
-        "İzleme ve sürümleme"
+        "Alan eşleştirme",
+        "REST, webhook, XML",
+        "Kabul testleri",
+        "İzleme ve devir"
       ],
       "test": [
-        "Seçenek A",
-        "Seçenek B",
+        "Mevcut sistem",
+        "Yeni bağlantı",
         "Karşılaştırma"
       ],
-      "result": "Sonraki adım"
+      "result": "Teslim kapsamı"
     },
     "meas": {
       "browser": [
-        "Test ortamı",
+        "Test siparişi",
         "Eylem"
       ],
       "server": [
-        "Canlı API",
+        "Hedef sistem",
         "Kayıt"
       ],
-      "report": "İzleme raporu",
+      "report": "Aktarım raporu",
       "events": [
-        "Hata oranı",
-        "Yanıt süresi",
-        "Kullanım hacmi"
+        "Başarılı aktarım",
+        "Hata ve tekrar",
+        "Bekleyen kayıt"
       ],
       "badge": "Kayıt doğrulandı",
       "consent": "İzin tercihi uygulanır"
@@ -76,10 +77,10 @@
         "Yayın"
       ],
       "plan": [
-        "Kullanım senaryosu",
-        "Sözleşme tasarımı",
-        "Geliştirme ve test",
-        "Yayın ve izleme"
+        "Erişim ve örnek",
+        "Alan eşleştirme",
+        "Kabul testi",
+        "Geçiş ve devir"
       ]
     },
     "kase": {
@@ -90,33 +91,33 @@
       ],
       "start": [
         "Başlangıç",
-        "Sistemler ayrı çalışıyor"
+        "Veri elle taşınıyor"
       ],
       "approach": [
         "Yaklaşım",
-        "Tek tutarlı API"
+        "Otomatik aktarım"
       ],
       "verdict": "Değerlendirme gerçek kayıtlarla yapılır"
     },
     "budget": {
-      "plan": "API planı",
+      "plan": "Entegrasyon planı",
       "spend": [
-        "Sunucu ve altyapı",
+        "Sağlayıcı ücreti",
         "Ayrı ödenir"
       ],
       "items": [
-        "Geliştirme",
-        "Dokümantasyon",
-        "İzleme"
+        "Kurulum",
+        "Test ve geçiş",
+        "İzleme ve bakım"
       ],
       "badge": "Kalemler ayrı yazılır"
     },
     "faq": {
-      "search": "API geliştirme ve entegrasyon maliyeti",
+      "search": "API entegrasyonu",
       "questions": [
-        "REST mi GraphQL mi seçmeliyim?",
-        "API’yi nasıl güvenli hale getirirsiniz?",
-        "Mevcut sistemimize API yazar mısınız?"
+        "API erişimim yoksa ne olur?",
+        "Aynı sipariş iki kez gelirse?",
+        "Test için gerçek veri gerekir mi?"
       ],
       "answer": [
         "Dış API kullanım ücretleri ayrı,",
@@ -131,182 +132,233 @@
   },
   "related": [
     [
-      "Web Yazılım Geliştirme",
-      "API’yi kullanan web uygulaması geliştirme.",
-      "/tr/hizmetler/web-development"
-    ],
-    [
       "ERP Geliştirme",
       "Sistemler arası veri akışı ve entegrasyon.",
       "/tr/hizmetler/erp-development"
     ],
     [
-      "Yapay Zekâ İş Akışı Otomasyonu",
-      "API’lerle bağlanan otomatik iş akışları.",
-      "/tr/hizmetler/ai-workflow-automation"
+      "İş Akışı Otomasyonu",
+      "Aktarım sonrası onay ve bildirim adımları.",
+      "/tr/hizmetler/workflow-automation"
+    ],
+    [
+      "Web Yazılım Geliştirme",
+      "API’yi kullanan web uygulaması geliştirme.",
+      "/tr/hizmetler/web-development"
     ]
   ],
   "jump": [
     [
-      "API Geliştirme hizmetind",
-      "API Geliştirme hizmetinden"
+      "Hangi verileri elle",
+      "Elle taşınan veriler"
     ],
     [
-      "API Geliştirme ve Entegr",
-      "API Geliştirme ve Entegrasyon"
+      "Sipariş ve muhasebe",
+      "Sipariş ve muhasebe"
     ],
     [
-      "REST mi, GraphQL mi?",
-      "REST mi, GraphQL mi"
+      "Stok ve ürün",
+      "Stok ve ürün"
     ],
     [
-      "Dokümantasyon API’nin pa",
-      "Dokümantasyon API’nin"
+      "Kargo takibi",
+      "Kargo takibi"
     ],
     [
-      "API Geliştirme için sağl",
-      "API Geliştirme için sağlayıcı"
+      "Satış ve müşteri",
+      "Satış ve müşteri"
     ],
     [
-      "API Geliştirme maliyetin",
-      "API Geliştirme maliyetini"
+      "Mevcut API yeterli",
+      "Mevcut veya yeni API"
     ],
     [
-      "Birlikte değerlendirileb",
-      "Birlikte"
+      "Bir sipariş ERP",
+      "Sipariş örneği"
     ],
     [
-      "İhtiyacınıza uygun planı",
-      "İhtiyacınıza uygun planı"
+      "Aktarım başarısız",
+      "Başarısız aktarım"
     ],
     [
-      "API geliştirme ve entegr",
-      "API geliştirme ve"
+      "Teklif için hangi",
+      "Teklif bilgileri"
     ],
     [
-      "Üçüncü taraf entegrasyon",
-      "Üçüncü taraf entegrasyonlar"
+      "Sipariş ve stok aktarımında",
+      "Sipariş ve stok"
     ],
     [
-      "Hizmete dahil olanlar te",
-      "Hizmete dahil olanlar"
+      "İptal ve iadelerde",
+      "İptal ve iade"
     ],
     [
-      "Hangi durumlarda farklı ",
-      "Hangi durumlarda farklı bir"
+      "CRM entegrasyonunda",
+      "CRM eşleştirme"
     ],
     [
-      "Kapsamı birlikte belirle",
-      "Kapsamı birlikte belirleyelim"
+      "Kargo ve fatura",
+      "Kargo ve fatura"
     ],
     [
-      "API Geliştirme çalışması",
-      "API Geliştirme çalışmasında"
+      "Proje sonunda",
+      "Teslim kapsamı"
     ],
     [
-      "Hangi ölçüler birlikte i",
-      "Hangi ölçüler birlikte izlenir"
+      "Hangi işler ayrıca",
+      "Ayrı planlanan işler"
     ],
     [
-      "Raporlar neden farklı so",
-      "Raporlar neden farklı"
+      "Kullandığınız sistem hangi",
+      "Veri erişimi"
     ],
     [
-      "Altyapınız için doğru ba",
-      "Altyapınız için doğru"
+      "REST API ve GraphQL",
+      "REST ve GraphQL"
     ],
     [
-      "Sistemlerinizi ve ihtiya",
-      "Sistemlerinizi ve"
+      "XML dosyasında",
+      "XML dosyası"
     ],
     [
-      "Kullanım senaryolarını n",
-      "Kullanım senaryolarını"
+      "Webhook mu",
+      "Webhook veya sorgu"
     ],
     [
-      "Sözleşmeyi tasarlayalım",
-      "Sözleşmeyi tasarlayalım"
+      "Erişim izinleri",
+      "İzin ve sürüm"
     ],
     [
-      "Geliştirelim ve test ede",
-      "Geliştirelim ve test edelim"
+      "Bağlantının çalıştığını",
+      "İzleme"
     ],
     [
-      "Yayınlayalım ve izleyeli",
-      "Yayınlayalım ve izleyelim"
+      "Erişim ve örnek",
+      "Erişim"
     ],
     [
-      "İlk dönemde ne yapılır?",
-      "İlk dönemde ne yapılır"
+      "İki sistemdeki alanları",
+      "Alan eşleştirme"
     ],
     [
-      "Başlamak için hangi bilg",
-      "Başlamak için hangi bilgileri"
+      "Kabul testlerini",
+      "Kabul testleri"
     ],
     [
-      "Mobil uygulama arka yüzü",
-      "Mobil uygulama arka yüzü için"
+      "Canlıya geçişi",
+      "Canlıya geçiş"
     ],
     [
-      "Sipariş ve kargo entegra",
-      "Sipariş ve kargo entegrasyonu"
+      "Takip ve bakım",
+      "Devir"
     ],
     [
-      "Bir sonuç raporunda hang",
-      "Bir sonuç raporunda hangi"
+      "Örnek 1",
+      "İki depo örneği"
     ],
     [
-      "Sizin çalışmanızda hangi",
-      "Sizin çalışmanızda hangi"
+      "Hangi ürün hangi",
+      "Paket eşleşmesi"
     ],
     [
-      "Hangi gider kime ödenir?",
-      "Hangi gider kime ödenir"
+      "Tek takip alanı",
+      "Takip alanı"
     ],
     [
-      "API Geliştirme fiyatını ",
-      "API Geliştirme fiyatını neler"
+      "Paket sayısı",
+      "Paket sayısı"
     ],
     [
-      "Üç farklı çalışma kapsam",
-      "Üç farklı çalışma kapsamı"
+      "Örnek 2",
+      "Mobil uygulama"
     ],
     [
-      "Teklifleri karşılaştırır",
-      "Teklifleri karşılaştırırken"
+      "Müşterinin göreceği",
+      "Örnek ekran"
     ],
     [
-      "Sık sorulan fiyat sorula",
-      "Sık sorulan fiyat soruları"
+      "Mobil uygulama hangi",
+      "Uygulama verileri"
     ],
     [
-      "Kapsamınıza uygun teklif",
-      "Kapsamınıza uygun teklif alın"
+      "Teslim sırasında",
+      "Teslim kontrolü"
     ],
     [
-      "Hizmet ve kapsam",
-      "Hizmet ve kapsam"
+      "İlk kurulum ve",
+      "Kurulum bedeli"
     ],
     [
-      "Süreç ve sonuçlar",
-      "Süreç ve sonuçlar"
+      "Üçüncü taraf",
+      "Sağlayıcı ücretleri"
     ],
     [
-      "Hesap, erişim ve veri",
-      "Hesap, erişim ve veri"
+      "Bakım ve izleme",
+      "Bakım ve izleme"
     ],
     [
-      "Sorunuz işletmenize özel",
-      "Sorunuz işletmenize özel mi"
+      "İki örnek proje",
+      "Örnek karşılaştırma"
+    ],
+    [
+      "Teklif almak için",
+      "Teklif metni"
+    ],
+    [
+      "Erişim ve uyumluluk",
+      "Erişim ve uyumluluk"
+    ],
+    [
+      "Test ve canlıya",
+      "Test ve geçiş"
+    ],
+    [
+      "Teslim, maliyet",
+      "Teslim ve maliyet"
     ]
   ],
   "closing": {
-    "overview": "İhtiyacınıza uygun planı",
-    "features": "Kapsamı birlikte belirle",
-    "technologies": "Altyapınız için doğru ba",
-    "process": "Başlamak için hangi bilg",
-    "portfolio": "Sizin çalışmanızda hangi",
-    "pricing": "Kapsamınıza uygun teklif",
-    "faq": "Sorunuz işletmenize özel"
+    "faq": "Kendi sisteminizle"
+  },
+  "sectionIds": {
+    "overview:Bir sipariş ERP’ye nasıl aktarılır?": "siparis-ornegi",
+    "features:Proje sonunda ekibinize ne teslim edilir?": "teslim-kapsami",
+    "technologies:Webhook mu, düzenli sorgu mu?": "yontem-secimi",
+    "process:Kabul testlerini ekibinizle yürütüyoruz": "kabul-testleri",
+    "portfolio:Örnek 1 — Bir sipariş, iki depo, iki takip kaydı": "ornek-siparis",
+    "pricing:İlk kurulum ve geliştirme bedeline neler girer?": "maliyet-kalemleri",
+    "faq:Erişim ve uyumluluk": "erisim-uyumluluk"
+  },
+  "secondaryHrefs": {
+    "overview": "#siparis-ornegi",
+    "features": "#teslim-kapsami",
+    "technologies": "#yontem-secimi",
+    "process": "#kabul-testleri",
+    "portfolio": "#ornek-siparis",
+    "pricing": "#maliyet-kalemleri",
+    "faq": "#erisim-uyumluluk"
+  },
+  "secondaryLabels": {
+    "overview": "Sipariş Örneğini Görün",
+    "features": "Teslim Kapsamını İnceleyin",
+    "technologies": "Yöntemleri Karşılaştırın",
+    "process": "Kabul Testlerini Görün",
+    "portfolio": "Örnekleri İnceleyin",
+    "pricing": "Maliyet Kalemlerini Görün",
+    "faq": "Soruları İnceleyin"
+  },
+  "primaryLabels": {
+    "features": "Entegrasyon Teklifi Al",
+    "technologies": "Bağlantı Seçeneklerini Görüşelim",
+    "process": "Entegrasyon Projemi Görüşmek İstiyorum",
+    "portfolio": "Benzer Bir Entegrasyon İçin Teklif Al",
+    "pricing": "Projem İçin Teklif Al",
+    "faq": "Projemi Görüşmek İstiyorum",
+    "blog": "Entegrasyon Teklifi Al"
+  },
+  "blogAside": {
+    "title": "Entegrasyonunuzu birlikte değerlendirelim",
+    "text": "Hangi iki sistemi bağlamak istediğinizi ve bugün elle yaptığınız işlemi paylaşın.",
+    "category": "API Entegrasyonu Rehberi"
   }
 }

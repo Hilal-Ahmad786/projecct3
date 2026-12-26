@@ -23,6 +23,7 @@ import ecommerceMetaAdsArticles from '../../content/blog/ecommerce-meta-ads/mani
 import chatbotDevelopmentArticles from '../../content/blog/chatbot-development/manifest.json';
 import whatsappBotsArticles from '../../content/blog/whatsapp-bots/manifest.json';
 import workflowAutomationArticles from '../../content/blog/workflow-automation/manifest.json';
+import apiDevelopmentArticles from '../../content/blog/api-development/manifest.json';
 
 import { SITE_URL as baseUrl } from '@/config/site';
 const allLocales: Locale[] = ['en', 'tr', 'de', 'ar', 'ur'];
@@ -247,6 +248,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: PRIORITY.blogPost,
       changeFreq: 'monthly',
       date: new Date('2026-11-24T00:00:00Z'),
+      includeAlternates: false,
+    }));
+  });
+  apiDevelopmentArticles.forEach(({ slug, datePublished }) => {
+    entries.push(entry('tr', `/services/api-development/blog/${slug}`, {
+      priority: PRIORITY.blogPost,
+      changeFreq: 'monthly',
+      date: new Date(`${datePublished}T00:00:00Z`),
       includeAlternates: false,
     }));
   });

@@ -1,50 +1,50 @@
 {
   "overview": {
-    "title": "API Geliştirme ve Entegrasyon | PakSoft",
-    "description": "API geliştirme ve entegrasyon: REST veya GraphQL tasarımı, kimlik doğrulama, dokümantasyon, sürümleme ve izleme için PakSoft ile kapsamı belirleyin.",
-    "heading": "API Geliştirme ve Entegrasyon",
-    "intro": "Sistemlerinizin birbiriyle ve dış servislerle güvenle konuşması için API’lerinizi tasarlayalım. Tasarım, kimlik doğrulama, dokümantasyon, sürümleme ve izlemeyi tek çerçevede ele alırız."
+    "title": "API Entegrasyonu ve Özel API Geliştirme | PakSoft",
+    "description": "E-ticaret mağazanızı ERP, CRM ve kargo sistemlerinize bağlayın. Sipariş, stok ve takip verilerinin aktarımı için PakSoft’tan teklif alın.",
+    "heading": "API Entegrasyonu ve Özel API Geliştirme",
+    "intro": "Mağazanıza gelen siparişi muhasebe programına tekrar mı giriyorsunuz? PakSoft olarak e-ticaret sitenizi, depo yazılımınızı ve kargo sisteminizi birbirine bağlıyoruz. Böylece ekibiniz her siparişi yeniden yazmak yerine yalnızca müdahale gerektiren kayıtlarla ilgilenebilir."
   },
   "features": {
-    "title": "API Geliştirme ve Entegrasyon Hizmet Kapsamı | PakSoft",
-    "description": "API Geliştirme hizmet kapsamını, dahil olan işleri ve teslim edilen çıktıları inceleyin. İhtiyacınıza uygun kapsamı PakSoft ile belirleyin.",
-    "heading": "API Geliştirme ve Entegrasyon Hizmet Kapsamı",
-    "intro": "Her işletmenin ihtiyacı farklıdır. Hedefinizi, mevcut durumunuzu ve ekibinizin kapasitesini dikkate alarak apı geliştirme çalışmalarını seçeriz."
+    "title": "E-Ticaret, ERP ve Kargo Entegrasyonu | PakSoft",
+    "description": "Mağaza, ERP, CRM ve kargo sistemleri arasında hangi verilerin hangi yönde aktarılacağını ve hataların nasıl ele alınacağını inceleyin.",
+    "heading": "Sipariş, Stok ve Müşteri Verileri Nasıl Aktarılır?",
+    "intro": "Depoda 12 adet ürün var. Bunların üçü daha önce verilen siparişler için ayrıldı. Mağazanızda müşteriye kaç adet göstermelisiniz? Yanıt, depo yazılımınızın size hangi miktarı gönderdiğine bağlı. PakSoft olarak e-ticaret entegrasyonuna başlarken her alanın iki sistemde de ne anlama geldiğini kontrol ediyoruz. Böylece mağazanızda satışa açık miktarı gösterecek kuralı birlikte belirliyoruz."
   },
   "technologies": {
-    "title": "API Geliştirme ve Entegrasyon Araçlar ve Ölçüm | PakSoft",
-    "description": "API Geliştirme çalışmasında kullanılan araçları, ölçüleri ve raporlama yaklaşımını inceleyin. Altyapınıza uygun ölçüm planını belirleyin.",
-    "heading": "API Geliştirme ve Entegrasyon Araçları ve Ölçüm Yaklaşımı",
-    "intro": "Doğru karar için önce neyin ölçüldüğünü bilmek gerekir. Araçları ve kayıtları işletmenizin mevcut altyapısı üzerinden planlarız."
+    "title": "API Entegrasyonunda REST, Webhook ve XML | PakSoft",
+    "description": "REST API, webhook ve XML ile veri aktarımını stok güncelleme ve kargo takibi örnekleri üzerinden karşılaştırın.",
+    "heading": "Sistemleriniz İçin Hangi Aktarım Yöntemi Uygun?",
+    "intro": "Bir tedarikçi ürün kataloğunu her gece yeniliyor. Kargo firmanız ise paket hareketlerini gün içinde bildiriyor. Katalog için gece çalışan bir dosya aktarımı yeterli olabilir. Müşterinin sipariş ekranında güncel kargo bilgisini göstermek içinse gün sonunu beklemek istemeyebilirsiniz. PakSoft olarak bağlantıyı tasarlarken önce iki soruya yanıt arıyoruz. Kaynak sistem veriyi ne zaman sunuyor? Ekibiniz o bilgiye en geç ne zaman ihtiyaç duyuyor?"
   },
   "process": {
-    "title": "API Geliştirme ve Entegrasyon Süreci | PakSoft",
-    "description": "API Geliştirme çalışmasında analiz, plan, uygulama, test ve değerlendirme adımlarını görün. Sorumlulukları başlangıçta netleştirin.",
-    "heading": "API Geliştirme ve Entegrasyon Çalışma Süreci",
-    "intro": "Çalışmaya başlamadan önce hedefi, gerekli erişimleri ve kararları kimin onaylayacağını belirleriz. Böylece hazırlık ile işletmenizin günlük işleyişi aynı plana bağlanır."
+    "title": "API Entegrasyon Süreci ve Kabul Testleri | PakSoft",
+    "description": "Entegrasyon öncesinde gereken belgeleri, alan eşleştirmeyi, kabul testlerini ve canlıya geçiş planını adım adım inceleyin.",
+    "heading": "İlk Veri Örneğinden Canlıya Geçişe API Entegrasyonu",
+    "intro": "Mağazanız aynı siparişi iki kez bildirirse depoda kaç hazırlama fişi açılmalı? Bu sorunun yanıtını projenin başında birlikte belirliyor, canlıya geçmeden önce de depo ekibinizle kontrol ediyoruz. PakSoft’ta API entegrasyon sürecini, ekibinizin bugün elle yaptığı bir işlem üzerinden planlıyoruz. Hangi kayıtların otomatik aktarılacağını, hangilerinin insan onayı bekleyeceğini ve sonuçları kimin kontrol edeceğini yazılı hâle getiriyoruz."
   },
   "portfolio": {
-    "title": "API Geliştirme ve Entegrasyon Çalışma Yaklaşımı | PakSoft",
-    "description": "API Geliştirme çalışmalarında hedef, uygulama ve sonuçların nasıl değerlendirildiğini inceleyin. Temsili senaryolarla yaklaşımımızı görün.",
-    "heading": "API Geliştirme ve Entegrasyon Çalışmalarını Nasıl Değerlendiriyoruz?",
-    "intro": "Bir çalışmayı değerlendirirken başlangıç koşulunu, yapılan işi ve sonuçların hangi kapsamda ölçüldüğünü birlikte görmek gerekir. Aşağıdaki örnekler yaklaşımımızı açıklamak için hazırlanmıştır; gerçek müşteri sonucu değildir."
+    "title": "API Entegrasyonu Örnekleri ve Test Senaryoları | PakSoft",
+    "description": "İki pakete ayrılan bir siparişte takip numaralarının nasıl eşleştirildiğini ve mobil uygulamanın müşteriye hangi bilgileri gösterdiğini inceleyin.",
+    "heading": "Sipariş, Kargo ve Mobil Uygulama İçin API Örnekleri",
+    "intro": "“Kargom teslim edildi görünüyor ama hediyem gelmedi.” Müşteri hizmetleri bu soruyu yanıtlamak için hangi ürünün hangi pakete konduğunu ve taşıyıcının hangi paketi teslim ettiğini görebilmeli. Aşağıdaki iki temsili senaryo, aynı siparişin depo ve mobil uygulama ekranlarında nasıl izlenebileceğini gösteriyor. Sipariş numarası, ürünler ve paket bilgileri örnek amaçlıdır."
   },
   "pricing": {
-    "title": "API Geliştirme ve Entegrasyon Fiyatları | PakSoft",
-    "description": "API Geliştirme fiyatını belirleyen etkenleri ve maliyet kalemlerini öğrenin. Kapsama göre ayrı ayrı yazılan teklif için PakSoft ile görüşün.",
-    "heading": "API Geliştirme ve Entegrasyon Fiyatları ve Maliyet Kalemleri",
-    "intro": "API Geliştirme maliyeti tek bir kalemden oluşmaz. Kapsam, ihtiyaç duyulan araçlar ve üçüncü taraf ücretleri birlikte değerlendirilir. PakSoft teklifinde bu kalemleri ayrı ayrı netleştirelim."
+    "title": "API Entegrasyonu Fiyatları ve Maliyet Kalemleri | PakSoft",
+    "description": "Tek yönlü aktarım ile çift yönlü senkronizasyonu karşılaştırın. API entegrasyonu için kurulum, sağlayıcı ve bakım giderlerini ayrı ayrı değerlendirin.",
+    "heading": "API Entegrasyonu Fiyatı Nasıl Belirlenir?",
+    "intro": "Bir mağazaya kargo takip numarası aktarmakla aynı mağazanın siparişlerini, stoklarını ve iadelerini ERP sistemiyle eşleştirmek farklı işler gerektirir. İki projede de aynı yazılımları kullanabilirsiniz. Fiyatı değiştiren, bağlantının hangi işlemleri yapacağı ve bir kayıt eksik geldiğinde nasıl davranacağıdır. PakSoft’tan teklif alırken ilk kurulum bedelini, kullandığınız yazılımların ek ücretlerini ve varsa düzenli bakım giderlerini ayrı ayrı değerlendirebilirsiniz."
   },
   "faq": {
-    "title": "API Geliştirme ve Entegrasyon Sık Sorulan Sorular | PakSoft",
-    "description": "API Geliştirme hizmetinin kapsamı, süreci, ücretlendirmesi ve hesap erişimi hakkında en sık sorulan soruları yanıtlıyoruz.",
-    "heading": "API Geliştirme ve Entegrasyon Hakkında Sık Sorulan Sorular",
-    "intro": "Başlamadan önce kapsam, sorumluluk ve ölçüm konusunda netleşmek çalışmayı daha yönetilebilir hale getirir. En sık karşılaştığımız soruları burada yanıtladık."
+    "title": "API Entegrasyonu Hakkında Sık Sorulan Sorular | PakSoft",
+    "description": "API erişimi, test verileri, canlıya geçiş, hatalı kayıtlar ve bakım sorumluluğu hakkında teklif öncesi sorularınıza yanıt bulun.",
+    "heading": "API Entegrasyonuna Başlamadan Önce",
+    "intro": "Hangi sistemleri bağlamak istediğinizi biliyor ancak API erişiminizin olup olmadığından emin olamıyor musunuz? İlk görüşmeye kullandığınız programların adları ve bugün elle yaptığınız bir işlemle başlayabilirsiniz."
   },
   "blog": {
-    "title": "API Geliştirme ve Entegrasyon Rehberleri | PakSoft",
-    "description": "API Geliştirme hakkında uygulamalı rehberler.",
-    "heading": "API Geliştirme ve Entegrasyon Rehberleri",
-    "intro": "API Geliştirme konusunda uygulamalı rehberler."
+    "title": "API Entegrasyonu Rehberleri | PakSoft",
+    "description": "API entegrasyonu, XML, webhook ve REST API konularında sipariş ve stok örnekleriyle hazırlanmış rehberler.",
+    "heading": "API Entegrasyonu Rehberleri",
+    "intro": "API entegrasyonu, XML ile stok güncelleme, webhook ve REST API konularında örnek siparişlerle anlatılan rehberler."
   }
 }

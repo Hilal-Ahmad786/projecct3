@@ -1,0 +1,70 @@
+[
+  {
+    "slug": "api-entegrasyonu-nedir",
+    "title": "API Entegrasyonu Nedir? Sipariş ve ERP Örneği | PakSoft",
+    "heading": "API Entegrasyonu Nedir? Bir Siparişin Mağazadan ERP’ye Yolculuğu",
+    "metaDescription": "Bir sipariş mağazadan ERP’ye nasıl aktarılır? Eksik ürün kodunu, çift kayıt riskini ve tutar farklarını örnek bir sipariş üzerinden inceleyin.",
+    "excerpt": "Bir sipariş mağazadan ERP’ye nasıl aktarılır? Eksik ürün kodunu, çift kayıt riskini ve tutar farklarını örnek bir sipariş üzerinden inceleyin.",
+    "featuredImage": "/images/blog/api-development/api-entegrasyonu-nedir.webp",
+    "imageAlt": "10482 numaralı siparişin mağazadan ERP’ye aktarımı ve depoda hazırlık fişinin açılması.",
+    "categoryLabel": "API Entegrasyonu Rehberi",
+    "tags": [
+      "api entegrasyonu",
+      "erp entegrasyonu",
+      "sipariş aktarımı"
+    ],
+    "datePublished": "2026-12-27",
+    "coverStacked": true
+  },
+  {
+    "slug": "xml-entegrasyonu-api-stok-guncelleme",
+    "title": "XML Entegrasyonu mu, API mi? Stok Güncelleme | PakSoft",
+    "heading": "XML Entegrasyonu mu, API Bağlantısı mı? Stok Güncelleme Rehberi",
+    "metaDescription": "Tedarikçi stoklarını mağazanıza aktarırken XML dosyası ile API bağlantısını karşılaştırın. Eksik ürünleri, gecikmeleri ve stok farklarını örneklerle inceleyin.",
+    "excerpt": "Tedarikçi stoklarını mağazanıza aktarırken XML dosyası ile API bağlantısını karşılaştırın. Eksik ürünleri, gecikmeleri ve stok farklarını örneklerle inceleyin.",
+    "featuredImage": "/images/blog/api-development/xml-entegrasyonu-api-stok-guncelleme.webp",
+    "imageAlt": "Mağaza, ürün kataloğunu XML dosyasından alıyor ve sipariş sırasında tedarikçinin API’sinden stok sorguluyor.",
+    "categoryLabel": "XML ve API Rehberi",
+    "tags": [
+      "xml entegrasyonu",
+      "stok güncelleme",
+      "api entegrasyonu"
+    ],
+    "datePublished": "2026-12-27",
+    "coverStacked": true
+  },
+  {
+    "slug": "webhook-nedir-kargo-bildirimleri",
+    "title": "Webhook Nedir? Kargo Bildirimleri Nasıl Çalışır? | PakSoft",
+    "heading": "Webhook Nedir? Aynı Kargo Bildirimi İki Kez Gelirse Ne Olur?",
+    "metaDescription": "Webhook nasıl çalışır? Aynı kargo mesajının neden iki kez gittiğini, geciken olayları ve eksik bildirimleri bir sipariş örneğiyle inceleyin.",
+    "excerpt": "Webhook nasıl çalışır? Aynı kargo mesajının neden iki kez gittiğini, geciken olayları ve eksik bildirimleri bir sipariş örneğiyle inceleyin.",
+    "featuredImage": "/images/blog/api-development/webhook-nedir-kargo-bildirimleri.webp",
+    "imageAlt": "Kargo firmasından mağazaya gelen webhook ile mağazadan müşteriye giden kargo mesajı iki ayrı adımda gösteriliyor.",
+    "categoryLabel": "Webhook Rehberi",
+    "tags": [
+      "webhook nedir",
+      "kargo bildirimi",
+      "webhook"
+    ],
+    "datePublished": "2026-12-27",
+    "coverStacked": true
+  },
+  {
+    "slug": "rest-api-nedir-siparis-sorgusu",
+    "title": "REST API Nedir? GET İsteği ve JSON Yanıtı | PakSoft",
+    "heading": "REST API Nedir? Bir Sipariş Sorgusu Üzerinden Örnek",
+    "metaDescription": "REST API nasıl çalışır? Bir siparişin iki paketini GET isteğiyle sorgulayın, JSON yanıtını okuyun ve 401, 403, 404 hatalarını ayırt edin.",
+    "excerpt": "REST API nasıl çalışır? Bir siparişin iki paketini GET isteğiyle sorgulayın, JSON yanıtını okuyun ve 401, 403, 404 hatalarını ayırt edin.",
+    "featuredImage": "/images/blog/api-development/rest-api-nedir-siparis-sorgusu.webp",
+    "imageAlt": "Mobil uygulama 10482 numaralı siparişi sorguluyor ve sunucudan iki paketin ayrı durumlarını alıyor.",
+    "categoryLabel": "REST API Rehberi",
+    "tags": [
+      "rest api nedir",
+      "rest api",
+      "json yanıtı"
+    ],
+    "datePublished": "2026-12-27",
+    "coverStacked": true
+  }
+]

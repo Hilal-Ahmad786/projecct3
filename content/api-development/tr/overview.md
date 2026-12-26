@@ -1,56 +1,76 @@
-## API Geliştirme hizmetinden hangi sonucu bekliyorsunuz?
+## Hangi verileri elle taşıyorsunuz?
 
-### Tutarlı ve anlaşılır API tasarımı
+Sistem entegrasyonuna başlarken önce ekibinizin aynı bilgiyi hangi ekranlara girdiğini belirliyoruz. Ardından her bilgi için hangi sistemin esas alınacağını seçiyoruz. Örneğin siparişin kaynağı mağazanız, satışa açık stok miktarının kaynağı ise depo yazılımınız olabilir.
 
-Uç noktaları, istek ve yanıt biçimlerini, hata kodlarını baştan tasarlarız. Böylece API’yi kullanan ekip veya ortak, tahmin yürütmeden entegrasyon yapabilir.
+### Sipariş ve muhasebe
 
-### Güvenli erişim
+Ödemesi onaylanan siparişin ürün kodlarını, adetlerini, indirimlerini ve teslimat bedelini muhasebe programınızdaki alanlarla eşleştiriyoruz. Sipariş sonradan kısmen iptal edilirse hangi kalemlerin nasıl düzeltileceğini de baştan belirliyoruz.
 
-Kimin neye erişebileceğini OAuth, API anahtarı veya JWT gibi yöntemlerle belirler, yetki sınırlarını ve istek sınırlarını tanımlarız. Kişisel veri akışı ayrıca gözden geçirilir.
+### Stok ve ürün bilgileri
 
-### Kırılmadan evrilen servis
+Depoda aynı ürünün farklı renkleri ayrı kodlarla tutuluyorsa her kodu mağazadaki doğru seçenekle eşleştiriyoruz. Böylece mavi ürünün stok bilgisi değiştiğinde yalnızca ilgili seçeneğin miktarı güncelleniyor.
 
-Sürümleme düzeni ve değişiklik notlarıyla, API’yi kullananların eski sürümde çalışmaya devam edebildiği bir yapı kurarız. Kullanımı izleyerek sorunları erken görürüz.
+### Kargo takibi
 
-## API Geliştirme ve Entegrasyon hizmetimiz neleri kapsar?
+Bir sipariş iki paket hâlinde çıkabilir. Her takip numarasını ait olduğu paketle ilişkilendiriyoruz. İlk paket teslim edildiğinde müşteri, ikinci paketin hâlâ yolda olduğunu sipariş ekranında görebiliyor.
 
-| Çalışma | Size sağladığı çıktı |
-| --- | --- |
-| Kullanım senaryosu analizi | API’yi kimin ne için kullanacağı ve veri akışı şeması |
-| API tasarımı | OpenAPI veya GraphQL şeması ve hata sözleşmesi |
-| Kimlik doğrulama ve yetki | Erişim yöntemi, roller ve istek sınırları |
-| Geliştirme ve test | Çalışan servis ve otomatik test seti |
-| Dokümantasyon | Geliştiricilere yönelik rehber ve örnek istekler |
-| Entegrasyon ve izleme | Üçüncü taraf bağlantıları ve kullanım ile hata izleme |
+### Satış ve müşteri takibi
 
-Çıktıların sayısı, teknik kurulumlar ve raporlama sıklığı teklif aşamasında netleştirilir. [Özellikler sayfasında](/tr/hizmetler/api-development/ozellikler) hizmetin ayrıntılarını inceleyebilirsiniz.
+Web sitenizdeki teklif taleplerini müşteri ilişkileri yönetimi (CRM) yazılımınıza aktarıyoruz. Aynı şirketin birden fazla açık teklifi varsa yeni mesajı doğru kayda bağlamak için teklif numarasını kullanıyoruz. Eşleşme belirsizse kaydı satış ekibinin kontrolüne bırakıyoruz.
 
-## REST mi, GraphQL mi?
+[Entegrasyon kapsamını ve veri akışlarını inceleyin](/tr/hizmetler/api-development/ozellikler)
 
-REST basit, yaygın ve önbelleğe uygundur; GraphQL ise farklı istemcilerin farklı veri ihtiyacı olduğunda gereksiz veri trafiğini azaltabilir. Karar; istemci sayısına, veri ilişkilerine ve ekibin deneyimine bağlıdır. Her ikisini de kurabilir, tercihi gerekçesiyle yazılı sunarız.
+## Mevcut API yeterli mi, yeni bir API mi gerekiyor?
 
-## Dokümantasyon API’nin parçasıdır
+API, bir yazılımın başka bir yazılımdan bilgi almasını veya o yazılımda işlem yapmasını sağlar. Örneğin bir mağaza, depodaki stok miktarını sorgulayabilir. Ancak aynı bağlantı üzerinden stok değiştirme yetkisi olmayabilir.
 
-İyi dokümante edilmemiş bir API, çalışsa bile kullanılmaz. OpenAPI gibi standartlarla uç noktaları, örnek istekleri ve hata durumlarını yazar, mümkünse etkileşimli bir deneme sayfası hazırlarız. Dokümanın güncel kalması için kodla birlikte değişmesini sağlarız.
+**Mevcut sistemleri bağlamak istiyorsanız** kullandığınız yazılımların hangi işlemlere izin verdiğini kontrol ediyoruz. Hazır bağlantı ihtiyacınızı karşılıyorsa kurulum ve test kapsamını buna göre belirliyoruz. Eksik kalan işlemler için iki sistem arasında veri dönüştüren bir bağlantı geliştirebiliyoruz.
 
-## API Geliştirme için sağlayıcı seçerken kapsamı karşılaştırın
+**Kendi yazılımınızı bayilerinize veya mobil uygulamanıza açmak istiyorsanız** özel API geliştiriyoruz. Örneğin her bayinin yalnızca kendi siparişlerini sorgulayabilmesi için erişim kurallarını tanımlıyoruz. Uygulamayı geliştiren ekibe örnek istekleri, yanıtları ve hata açıklamalarını içeren bir kullanım kılavuzu hazırlıyoruz.
 
-Aylık veya proje bedelinin yanında neyin teslim edileceğini, hangi erişimlerin sizde kalacağını, raporlarda hangi kararların açıklanacağını ve çalışma sona erdiğinde dokümanların nasıl devredileceğini sorun. Kapsamı yazılı görmek, iki teklifi gerçekten karşılaştırabilmenizi sağlar. PakSoft teklifinde yapılacak işleri ve sizin ekibinizden beklenen katkıları birlikte netleştiririz. [Çalışma sürecimizi inceleyin](/tr/hizmetler/api-development/surec).
+**Yazılımınız API sunmuyorsa** sağlayıcının desteklediği dosya aktarım seçeneklerini inceliyoruz. Günlük ürün güncellemesi için XML dosyası yeterli olabilir. Sipariş anında stok ayırmanız gerekiyorsa bu yöntemin uygunluğunu ayrıca değerlendiriyoruz.
 
-::cta API Geliştirme için ilk hangi noktaya bakmalıyız? Mevcut durumunuzu ve hedefinizi paylaşın; öncelikleri birlikte belirleyelim. | Görüşme Talep Et
+[REST API, webhook ve dosya aktarım yöntemlerini karşılaştırın](/tr/hizmetler/api-development/teknoloji)
 
-## API Geliştirme maliyetini neler etkiler?
+## Bir sipariş ERP’ye nasıl aktarılır?
 
-Maliyet; kapsamın genişliğine, kullanılacak araçlara ve üçüncü taraf ücretlerine göre değişir. Bu sayfada tutar vermeyiz; işletmenize özel teklifte kalemleri ayrı ayrı yazarız. [Fiyatlandırma ve maliyet kalemlerini inceleyin](/tr/hizmetler/api-development/fiyatlandirma).
+**Temsili örnek · Sipariş 10482**
 
-## Birlikte değerlendirilebilecek hizmetler
+Mağazanızda iki ürün içeren bir siparişin ödemesi onaylandı. Kurumsal kaynak planlama (ERP) sisteminiz ilk ürünün kodunu tanıyor, ikinci ürünün kodunu bulamıyor. Bu örnekte depo yalnızca eksiksiz siparişleri hazırlayabiliyor.
 
-Bu çalışmayı destekleyen diğer hizmetlerimizi de inceleyebilirsiniz:
+1. **Sipariş kontrol edilir.** Entegrasyon, mağaza kimliği ve sipariş numarasıyla ERP’de daha önce açılmış bir kayıt olup olmadığını sorgular.
+2. **Eksik ürün belirlenir.** İkinci ürünün kodu eşleşmediği için sipariş depoya eksik gönderilmez. Ekibiniz hangi kodun kontrol edilmesi gerektiğini görür.
+3. **Eşleştirme düzeltilir.** Yetkili kişi doğru ürün kartını seçer. Entegrasyon iki kalemi de yeniden kontrol ederek siparişi ERP’ye aktarır.
+4. **Sonuç doğrulanır.** ERP’nin verdiği kayıt numarası mağazadaki siparişle ilişkilendirilir. Aynı bildirim tekrar gelirse ikinci bir sipariş açılmadan önce mevcut kaydın durumu kontrol edilir.
 
-- [Web Yazılım Geliştirme](/tr/hizmetler/web-development): API’yi kullanan web uygulaması geliştirme.
-- [ERP Geliştirme](/tr/hizmetler/erp-development): Sistemler arası veri akışı ve entegrasyon.
-- [Yapay Zekâ İş Akışı Otomasyonu](/tr/hizmetler/ai-workflow-automation): API’lerle bağlanan otomatik iş akışları.
+Bu kuralı deponuzun çalışma biçimine göre belirliyoruz. Kısmi sevkiyata izin veriyorsanız hazır ürünlerle bekleyen ürünleri ayrı takip edecek bir akış da kurabiliriz.
 
-## İhtiyacınıza uygun planı birlikte oluşturalım
+[Sipariş ve kargo entegrasyonu örneklerini görün](/tr/hizmetler/api-development/portfoy)
 
-Ne yapmak istediğinizi, mevcut durumunuzu ve karşılaştığınız engeli paylaşın. Kapsamı ve öncelikli işleri birlikte belirleyelim.
+## Aktarım başarısız olursa ne olur?
+
+Bir bağlantının yanıt vermemesi, siparişin karşı sisteme ulaşmadığı anlamına gelmez. ERP kaydı açmış, ancak yanıt mağazaya ulaşmamış olabilir. Böyle bir durumda siparişi hemen yeniden göndermek çift kayıt oluşturabilir.
+
+Karşı sistem sorgulamaya izin veriyorsa önce kaydın oluşup oluşmadığını kontrol ediyoruz. Sonuç belirsiz kalırsa işlemi incelemeye ayırıyoruz. Geçici bir kesinti ile hatalı ürün kodunu da farklı ele alıyoruz. Bağlantı geri geldiğinde aktarım yeniden denenebilir, ancak yanlış kodun önce düzeltilmesi gerekir.
+
+Canlıya geçmeden önce bu durumları örnek siparişlerle test ediyoruz. Hangi hatada kimin bilgilendirileceğini ve bekleyen işlemleri kimin takip edeceğini ekibinizle birlikte belirliyoruz.
+
+[Test ve canlıya geçiş sürecini inceleyin](/tr/hizmetler/api-development/surec) · [Sık sorulan sorulara göz atın](/tr/hizmetler/api-development/sss)
+
+## Teklif için hangi bilgiler gerekli?
+
+İlk görüşme için teknik belge hazırlamanız gerekmez. Kullandığınız iki yazılımın adını, aktarmak istediğiniz bilgileri ve yaklaşık günlük işlem sayısını paylaşmanız yeterli. Bilginin ne kadar hızlı güncellenmesi gerektiğini de yazarsanız uygun yöntemi daha kolay belirleyebiliriz.
+
+**Örnek teklif talebi**
+
+> Shopify mağazamızdan günde yaklaşık 80 sipariş alıyoruz. Ödemesi tamamlanan siparişlerin ERP’ye aktarılmasını ve depoda değişen stokların mağazaya geri yansımasını istiyoruz. İptalleri şimdilik ekibimiz kontrol edecek.
+
+Tek yönlü sipariş aktarımı ile stok, iade ve iptalleri iki sistemde güncel tutan bir bağlantının geliştirme maliyeti farklıdır. Teklifte ilk kurulum, varsa sağlayıcı ücretleri ve talep ettiğiniz bakım hizmetini ayrı ayrı ele alıyoruz.
+
+[Maliyeti etkileyen kalemleri inceleyin](/tr/hizmetler/api-development/fiyatlandirma)
+
+**Hangi iki sistemi birbirine bağlamak istiyorsunuz?** Bugün elle yaptığınız işlemi birkaç cümleyle anlatın. İlk olarak hangi adımı otomatikleştirebileceğinizi birlikte değerlendirelim.
+
+[Entegrasyon Teklifi Al](/tr/start-project?service=api-development)
+
+Formda parola, API anahtarı veya müşterilerinize ait kişisel bilgiler paylaşmayın.

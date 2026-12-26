@@ -30,6 +30,8 @@ export type ServiceArticleData = {
   standfirst: string;
   metaDescription: string;
   coverImage?: string | null;
+  /** Cover art already carries its own title and spans the full width: stack the title block above it instead of overlaying it. */
+  coverStacked?: boolean;
   coverAlt: string;
   /** YYYY-MM-DD */
   datePublished?: string;
@@ -273,7 +275,7 @@ export function ServiceArticlePage({ article, config, related, relatedPosts, mot
           {/* Same CSS entrance as the service heroes (hero-enter): visible in the
               server HTML, animated at first paint, disabled for reduced motion.
               The cover image is not animated so it never delays the LCP. */}
-          <div className="hero-enter relative z-20 px-5 pb-6 pt-6 sm:px-8 sm:pb-8 sm:pt-8 lg:absolute lg:inset-y-0 lg:left-0 lg:flex lg:w-[45%] lg:flex-col lg:justify-center lg:px-10 lg:pb-10 lg:pt-24 xl:px-12">
+          <div className={article.coverStacked ? 'hero-enter relative z-20 px-5 pb-6 pt-6 sm:px-8 sm:pb-8 sm:pt-8 lg:px-10 lg:pt-10' : 'hero-enter relative z-20 px-5 pb-6 pt-6 sm:px-8 sm:pb-8 sm:pt-8 lg:absolute lg:inset-y-0 lg:left-0 lg:flex lg:w-[45%] lg:flex-col lg:justify-center lg:px-10 lg:pb-10 lg:pt-24 xl:px-12'}>
             <p className="flex items-center gap-2 text-overline font-semibold text-heritage-turquoise-deep"><span aria-hidden="true" className="h-px w-8 bg-heritage-turquoise" />{article.category}</p>
             <h1 className={`text-display mt-2 max-w-[30rem] font-medium leading-[1.08] text-gray-950 ${longTitle ? '!text-[clamp(1.75rem,2.6vw,2.6rem)] lg:max-w-none' : 'text-[clamp(2rem,3vw,2.9rem)]'}`}>{article.title}</h1>
             <p className="mt-4 max-w-[27rem] text-base leading-7 text-gray-700 sm:text-lg sm:leading-8">{article.standfirst}</p>

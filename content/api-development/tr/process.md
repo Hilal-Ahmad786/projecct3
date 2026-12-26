@@ -1,32 +1,62 @@
-## 1. Sistemlerinizi ve ihtiyacınızı tanıyalım
+## 1. Erişim ve örnek kayıtlarla başlıyoruz
 
-Hangi sistemlerin konuşacağını, kimin API’yi kullanacağını ve mevcut entegrasyon sorunlarını dinleriz.
+İlk görüşmede kullandığınız programların adlarını, yaklaşık günlük işlem sayısını ve en sık karşılaştığınız aksaklığı paylaşmanız yeterli. Örneğin “Öğleden önce ödenen siparişlerin aynı günkü sevkiyat listesine yetişmesini istiyoruz” demeniz, aktarımın ne kadar gecikebileceğini konuşmamıza yardımcı olur.
 
-## 2. Kullanım senaryolarını netleştirelim
+Teknik inceleme için varsa sağlayıcının API belgelerini ve kişisel bilgilerden arındırılmış bir örnek kaydı inceliyoruz. Test hesabıyla hangi alanları okuyabildiğimizi ve hangi işlemleri yapabildiğimizi doğruluyoruz. Gerekli bir izin eksikse sağlayıcınızdan ne talep etmeniz gerektiğini belirtiyoruz.
 
-Veri akışını, ihtiyaç duyulan uç noktaları ve güvenlik beklentilerini yazılı hale getiririz.
+**Bu aşamada elinizde** ilk sürüme girecek işlemlerin listesi, erişim ihtiyaçları ve sağlayıcıdan yanıt bekleyen konular olur.
 
-## 3. Sözleşmeyi tasarlayalım
+[Hangi verilerin aktarılabileceğini inceleyin](/tr/hizmetler/api-development/ozellikler)
 
-Uç noktaları, şemayı ve hata kodlarını tasarlar; kodlamaya geçmeden onayınızı alırız.
+## 2. İki sistemdeki alanları eşleştiriyoruz
 
-## 4. Geliştirelim ve test edelim
+Bir mağazada sipariş numarası tek başına yeterli olabilir. Aynı ERP sistemine iki mağaza bağlandığında ise ikisi de 10482 numaralı bir sipariş gönderebilir. Bu durumda mağaza kodunu ve sipariş numarasını birlikte kullanırız.
 
-Servisi ve entegrasyonları geliştirir, otomatik testlerle ve test ortamında dener, dokümanı birlikte hazırlarız.
+**Temsili alan eşleştirme tablosu**
 
-## 5. Yayınlayalım ve izleyelim
+| Mağazadaki bilgi | ERP’deki karşılığı | Birlikte kararlaştıracağımız kural |
+|---|---|---|
+| Mağaza kodu ve sipariş numarası | Dış sipariş referansı | Aynı mağazadaki aynı sipariş için tek kayıt açılır. |
+| Ürün seçeneğinin kodu | Stok kartı | Kod bulunamazsa sipariş kontrol için bekletilir. |
+| Satış miktarı ve birimi | Sevk miktarı | Kutu ile adet arasındaki dönüşüm ürün kartından doğrulanır. |
+| Satır indirimi | İndirim tutarı | Sipariş toplamı iki sistemde karşılaştırılır. |
 
-Canlıya kontrollü alır, kullanım ve hata kayıtlarını izler, sürümleme ve bakım düzenini birlikte belirleriz.
+Kısmi sevkiyat, iptal ve iade gibi durumları ayrıca ele alıyoruz. Örneğin ekip eksik ürün kodunu düzeltene kadar siparişin tamamını bekletmekle, hazır kalemleri hemen sevk etmek farklı kurallar gerektirir.
 
-## 6. İlk dönemde ne yapılır?
+## 3. Kabul testlerini ekibinizle yürütüyoruz
 
-| Dönem | Yapılan iş | Çıktı |
-| --- | --- | --- |
-| Hazırlık | Hedef, erişim, kapsam ve plan | Onaylı plan |
-| Uygulama | Planlanan işlerin yapılması | Çalışan teslim |
-| İlk değerlendirme | Sonuçların ve kalitenin incelenmesi | Bulgular ve öneriler |
-| Sonraki adım | Gerekçeli iyileştirme veya ek kapsam | Güncel plan |
+Kabul testinde, günlük işi yapan kişi kendi ekranında beklediği sonucu kontrol eder. Sağlayıcı test ortamı sunmuyorsa hangi işlemleri örnek verilerle canlandırabileceğimizi ve hangilerinin kontrollü canlı doğrulama gerektirdiğini önceden bildiriyoruz.
 
-## Başlamak için hangi bilgileri paylaşmalısınız?
+Aşağıdaki örnekte depo, yalnızca tüm ürün kodları eşleşen siparişleri hazırlıyor.
 
-Bağlanacak sistemlerin listesi, varsa mevcut API dokümanları, örnek veri akışı ve kullanıcıların kim olacağı yeterli bir başlangıçtır. Gizli anahtarları paylaşmanız gerekmez; güvenli aktarım yöntemini birlikte belirleriz.
+| Test | Beklenen sonuç | Onay sorumlusu |
+|---|---|---|
+| 10482 numaralı sipariş iki kez bildirilir. | ERP’de tek sipariş ve tek hazırlama fişi bulunur. | Depo sorumlusu |
+| İkinci ürünün kodu ERP’de bulunamaz. | Eksik kod inceleme listesinde görünür. Hazırlama fişi açılmaz. | Ürün yöneticisi |
+| Kod düzeltilip işlem yeniden başlatılır. | İki ürün de doğru miktarla aynı siparişte görünür. | Depo sorumlusu |
+| ERP yanıtı zamanında ulaşmaz. | Yeniden göndermeden önce hedef kayıt sorgulanır. Sonuç belirsizse işlem bekletilir. | Teknik sorumlu |
+| İki paketten biri teslim edilir. | Yalnızca ilgili paket teslim edildi görünür. | Müşteri hizmetleri sorumlusu |
+
+Her denemede gerçekleşen sonucu ve ilgili kayıt numarasını test raporuna ekliyoruz. Beklenen sonuçla uyuşmayan işlemleri düzelttikten sonra aynı testi tekrarlıyoruz.
+
+[10482 numaralı siparişin paketlere nasıl ayrıldığını görün](/tr/hizmetler/api-development/portfoy)
+
+## 4. Canlıya geçişi ve geri dönüşü planlıyoruz
+
+Önce eski yöntemle işlenen son siparişi ve yeni bağlantının devralacağı ilk kaydı belirliyoruz. Böylece geçiş sırasında hangi siparişleri ekibinizin elle girmeye devam edeceği açık oluyor.
+
+İlk aktarımı mümkünse tek mağaza veya sınırlı bir sipariş grubuyla başlatıyoruz. Ekibinizle sipariş numaralarını, kalemleri ve tutarları karşılaştırıyoruz. Çift kayıt ya da yanlış stok hareketi görürsek kapsamı genişletmeden yeni aktarımları durduruyoruz.
+
+Bağlantıyı durdurmak, ERP’de açılmış fişleri geri almaz. Bu yüzden önce tamamlanan ve bekleyen işlemleri ayırıyoruz. Düzeltme gerektiren kayıtları ilgili birimin onayıyla ele alıyor, geçici olarak elle işlenen siparişleri yeniden aktarımın dışında tutuyoruz.
+
+## 5. Takip ve bakım sorumluluklarını devrediyoruz
+
+Teslim sırasında ekibinizle bekleyen bir kaydı bulma, hata nedenini okuma ve düzeltme sonrasında sonucu doğrulama adımlarını uyguluyoruz. Alan eşleştirme tablosunu, kabul testi sonuçlarını ve sorun hâlinde başvurulacak kişileri ekibinizle paylaşıyoruz.
+
+Sağlayıcı bir API sürümünü değiştirdiğinde uyarlamayı kimin yapacağını, uyarıları kimin izleyeceğini ve hangi destek işlerinin ayrıca ücretlendirileceğini teklif kapsamında belirliyoruz.
+
+[Bakım kapsamını ve maliyet kalemlerini inceleyin](/tr/hizmetler/api-development/fiyatlandirma)
+
+**İlk görüşmede hangi işlemi ele alalım?** Kullandığınız iki sistemi ve işlemin hangi aşamada aksadığını yazın. Teklif formunda parola, API anahtarı veya gerçek müşteri kaydı paylaşmayın.
+
+[Entegrasyon Teklifi Al](/tr/start-project?service=api-development)

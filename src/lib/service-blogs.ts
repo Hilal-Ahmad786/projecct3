@@ -27,6 +27,7 @@ const SERVICE_BLOGS: Record<string, readonly string[]> = {
   'chatbot-development': ['tr'],
   'whatsapp-bots': ['tr'],
   'workflow-automation': ['tr'],
+  'api-development': ['tr'],
 };
 
 export function hasServiceBlog(category: string | null | undefined, locale: string): boolean {

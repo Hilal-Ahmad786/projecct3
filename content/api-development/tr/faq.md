@@ -1,53 +1,69 @@
-## Hizmet ve kapsam
+## Erişim ve uyumluluk
 
-### REST mi GraphQL mi seçmeliyim?
+### API erişimim yoksa ne yapılabilir?
 
-İstemci sayısına ve veri ihtiyacına bakarak öneririz. Çoğu durumda REST yeterlidir.
+Önce yazılım sağlayıcınızın hesabınıza API erişimi açıp açamadığını kontrol ederiz. Bu seçenek yoksa sağlayıcının desteklediği hazır bağlantıları veya dosya aktarımını inceleriz. Günlük ürün listesi için dosya aktarımı yeterli olabilir. Sipariş anında stok ayırmanız gerekiyorsa aynı yöntem ihtiyacınızı karşılamayabilir.
 
-### API’yi nasıl güvenli hale getirirsiniz?
+### Programımın API sunması bağlantı için yeterli mi?
 
-Kimlik doğrulama, yetki sınırı, istek sınırı ve veri doğrulamasıyla; hiçbir önlem mutlak değildir.
+Yapmak istediğiniz işlem için gerekli alanlar ve izinler de bulunmalı. Örneğin siparişleri görüntüleyebildiğiniz bir hesapta kargo takip numarası ekleme yetkiniz olmayabilir. Bu nedenle teknik belgelerde ilgili işlemi bulduktan sonra hesabınızın izinlerini de kontrol ederiz.
 
-### Mevcut sistemimize API yazar mısınız?
+[Veri aktarım yöntemlerini karşılaştırın](/tr/hizmetler/api-development/teknoloji)
 
-Evet. Önce mevcut yapıyı inceler, ne kadar açılabileceğini değerlendiririz.
+### Mevcut mağazamı veya muhasebe programımı değiştirmem gerekir mi?
 
-### Dokümantasyon dahil mi?
+Kullandığınız sistemler gerekli verileri okuyup yazabiliyorsa mevcut düzeninizi koruyabiliriz. Bir işlev eksikse önce hangi adımın etkilendiğini belirleriz. Örneğin sipariş aktarımı otomatik çalışırken iade onayı muhasebe ekibinde kalabilir.
 
-Evet. OpenAPI veya benzeri bir doküman teslim edilir; kapsamı teklifte yazılır.
+### Hazır bir bağlantım var. Sadece eksik kalan kısmı yaptırabilir miyim?
 
-## Süreç ve sonuçlar
+Evet, mevcut bağlantı ile yeni geliştirme aynı kayıtları çakışmadan işleyebiliyorsa yalnızca eksik bölümü ele alabiliriz. Örneğin mevcut uygulama siparişi oluştururken yeni bağlantı yalnızca paket hareketlerini güncelleyebilir. Her alanı hangi uygulamanın değiştireceğini önceden belirleriz.
 
-### Dış servis çalışmazsa ne olur?
+## Test ve canlıya geçiş
 
-Tekrar deneme, zaman aşımı ve uyarı düzenini kurar, sisteminizin nasıl davranacağını belirleriz.
+### Test için gerçek müşteri verisi gerekir mi?
 
-### Sürüm değişince eski kullanıcılar etkilenir mi?
+Çoğu senaryoyu örnek siparişlerle sınayabiliriz. Gerçek bir hatayı yeniden oluşturmak için kayıt yapısını görmemiz gerekirse ad, adres ve telefon gibi kişisel bilgileri çıkarılmış bir örnek üzerinden ilerleriz. Teklif formuna gerçek sipariş dosyası yüklemeniz gerekmez.
 
-Sürümleme düzeniyle eski sürümleri bir süre çalışır tutmayı planlarız.
+### Mağazam açıkken geçiş yapılabilir mi?
 
-### Hangi sistemlerle entegrasyon yapabilirsiniz?
+Eski ve yeni bağlantının işleyeceği kayıtları ayırabildiğimiz projelerde mağaza satışa devam ederken geçiş planlayabiliriz. Gerekirse yalnızca aktarımı kısa süreliğine durdururuz. Bu sırada gelen siparişleri nasıl işleyeceğimizi ve kesinti gerektiren adımları geçişten önce paylaşırız.
 
-Ödeme, kargo, muhasebe, ERP ve CRM gibi API sunan sistemleri değerlendiririz; imkân servise bağlıdır.
+### Aynı sipariş iki kez gelirse iki sevkiyat açılır mı?
 
-### Yayından sonra izleme yapılıyor mu?
+Bağlantıyı, mağaza kimliği ve sipariş numarası üzerinden önceki kaydı tanıyacak şekilde tasarlarız. ERP’den yanıt gelmediğinde kayıt oluşup oluşmadığını kontrol ederiz. Sonucu doğrulayamıyorsak siparişi yeniden göndermek yerine incelemeye alırız.
 
-Evet. Hata ve yanıt süresi kayıtlarını izleyecek düzeni kurar, bakım kapsamını belirleriz.
+### Eski siparişler ve açık iadeler ne olacak?
 
-## Hesap, erişim ve veri
+Geçişten önce hangi kayıtların devralınacağını birlikte seçeriz. Örneğin tamamlanmış siparişler eski sistemde kalabilir. İadesi devam eden bir ürün içinse yeni sistemde ilgili sipariş satırına erişmek gerekebilir. Bu nedenle yalnızca tarih aralığını değil, açık işlemleri de kontrol ederiz.
 
-### Hesap veya sistem şifremi paylaşmam gerekir mi?
+[Geçiş planını ve kabul testlerini inceleyin](/tr/hizmetler/api-development/surec)
 
-Hayır. Erişim, ilgili platformun yetkilendirme araçlarıyla verilir ve istediğiniz zaman geri alınabilir.
+## Teslim, maliyet ve destek
 
-### Çalışma sona erdiğinde ne olur?
+### Hatalı kayıtları kim düzeltir?
 
-Hesaplarınız, dosyalarınız ve verileriniz işletmenize aittir. Çalışma bittiğinde yetkiler kapatılır ve gerekli dokümanlar size teslim edilir.
+Sorumluluğu hatanın kaynağına göre belirleriz. Ürün kartında barkod eksikse doğru barkodu işletmenizin ürün sorumlusu doğrular. Bağlantı doğru barkodu yanlış alana yazıyorsa teknik ekip eşleştirmeyi düzeltir. Bekleyen kaydı kimin yeniden işleme alacağını teslim sırasında gösteririz.
 
-### Sonuçlar nasıl ölçülür ve raporlanır?
+### Sağlayıcı API sürümünü değiştirirse ne olur?
 
-Başlangıçta başarıyı hangi kayıtla değerlendireceğimizi yazarız. Raporlarda dönem, veri kaynağı, yapılan işler ve açıklanamayan farklar yer alır.
+Önce değişikliğin kullandığınız işlemleri etkileyip etkilemediğini inceleriz. Etkilenen alanlar varsa uyarlama ve test planı hazırlarız. Sürüm duyurularını kimin takip edeceğini ve güncellemenin bakım kapsamına girip girmediğini teklif aşamasında belirleriz.
 
-## Sorunuz işletmenize özel mi?
+### Kaynak kodu ve belgeler kime teslim edilir?
 
-Sorunuzu ve işletme durumunuzu paylaşın; ilk görüşmede yanıtlayalım.
+Teslim alacak kişiyi ve paylaşılacak dosyaları sözleşmede belirtiriz. Özel geliştirmede kaynak kodu teslimi, kod deposuna erişim ve kullanım hakları ayrı ayrı ele alınır. Alan eşleştirme tablosunu ve işlem kontrol adımlarını hangi ekiplerin kullanacağını da birlikte belirleriz.
+
+### Entegrasyon ne kadar sürer?
+
+Süreyi netleştirmek için erişim izinlerini, örnek kayıtları ve test ortamını kontrol ederiz. Sağlayıcıdan erişim onayı bekleniyorsa bu süreyi geliştirme takviminden ayrı gösteririz. Birden fazla bağlantı varsa önce hangi işlemi kullanmaya başlayabileceğinizi planlarız.
+
+### Teklifte hangi giderleri kontrol etmeliyim?
+
+İlk kurulumun hangi işlemleri kapsadığını, üçüncü taraf aboneliklerini ve yayın sonrası destek koşullarını kontrol edin. Geçmiş verilerin taşınması veya yeni bir depo eklenmesi gerekiyorsa bu işlerin teklife dahil olup olmadığını ayrıca sorun.
+
+[Örnek proje kapsamlarını ve maliyet kalemlerini karşılaştırın](/tr/hizmetler/api-development/fiyatlandirma)
+
+## Kendi sisteminizle ilgili bir sorunuz mu var?
+
+Hangi programdan hangi bilgiyi almak istediğinizi ve bu bilgiyi nerede kullanacağınızı yazın. İlk değerlendirme için parola veya API anahtarı paylaşmayın.
+
+[Entegrasyon Teklifi Al](/tr/start-project?service=api-development)

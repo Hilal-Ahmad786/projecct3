@@ -18,7 +18,7 @@ export const ENGINE_SERVICES: EngineServiceEntry[] = [
   { slug: 'woocommerce-development', date: '2026-11-20' },
   { slug: 'wordpress-development', date: '2026-11-20' },
   { slug: 'saas-development', date: '2026-11-20' },
-  { slug: 'api-development', date: '2026-11-20' },
+  { slug: 'api-development', date: '2026-11-20', blog: true },
   { slug: 'crm-development', date: '2026-11-20' },
   { slug: 'erp-development', date: '2026-11-20' },
   { slug: 'ui-ux-design', date: '2026-11-20' },

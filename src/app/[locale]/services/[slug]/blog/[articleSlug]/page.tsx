@@ -24,6 +24,7 @@ import { getEcommerceMetaAdsGuide, getEcommerceMetaAdsGuides } from '@/component
 import { getChatbotDevelopmentGuide, getChatbotDevelopmentGuides } from '@/components/services/service-blogs/chatbot-development';
 import { getWhatsappBotsGuide, getWhatsappBotsGuides } from '@/components/services/service-blogs/whatsapp-bots';
 import { getWorkflowAutomationGuide, getWorkflowAutomationGuides } from '@/components/services/service-blogs/workflow-automation';
+import { getApiDevelopmentGuide, getApiDevelopmentGuides } from '@/components/services/service-blogs/api-development';
 
 // DB-backed service guides (see getServiceBlogArticle) pick up edits hourly;
 // admin saves also revalidate the 'blog' cache tag immediately.
@@ -52,7 +53,8 @@ export function generateStaticParams() {
   const chatbotDevelopment = getChatbotDevelopmentGuides().map(({ slug: articleSlug }) => ({ locale: 'tr', slug: 'chatbot-development', articleSlug }));
   const whatsappBots = getWhatsappBotsGuides().map(({ slug: articleSlug }) => ({ locale: 'tr', slug: 'whatsapp-bots', articleSlug }));
   const workflowAutomation = getWorkflowAutomationGuides().map(({ slug: articleSlug }) => ({ locale: 'tr', slug: 'workflow-automation', articleSlug }));
-  return [...workflowAutomation, ...whatsappBots, ...chatbotDevelopment, ...ecommerceMetaAds, ...instagramAds, ...facebookAds, ...metaAds, ...corporate, ...shopify, ...customEcommerce, ...marketplace, ...seo, ...ecommerceSeo, ...technicalSeo, ...googleAds, ...googleSearchAds, ...googleShopping, ...performanceMax];
+  const apiDevelopment = getApiDevelopmentGuides().map(({ slug: articleSlug }) => ({ locale: 'tr', slug: 'api-development', articleSlug }));
+  return [...apiDevelopment, ...workflowAutomation, ...whatsappBots, ...chatbotDevelopment, ...ecommerceMetaAds, ...instagramAds, ...facebookAds, ...metaAds, ...corporate, ...shopify, ...customEcommerce, ...marketplace, ...seo, ...ecommerceSeo, ...technicalSeo, ...googleAds, ...googleSearchAds, ...googleShopping, ...performanceMax];
 }
 
 interface PageProps {
@@ -115,6 +117,11 @@ async function getServiceBlogArticle(serviceSlug: string, locale: string, articl
   }
   if (serviceSlug === 'performance-max' && locale === 'tr') {
     const post = getPerformanceMaxGuide(articleSlug);
+    if (!post) return null;
+    return { blog, post, canonical: `${SITE_URL}${serviceBlogPath(blog.config)}/${articleSlug}` };
+  }
+  if (serviceSlug === 'api-development' && locale === 'tr') {
+    const post = getApiDevelopmentGuide(articleSlug);
     if (!post) return null;
     return { blog, post, canonical: `${SITE_URL}${serviceBlogPath(blog.config)}/${articleSlug}` };
   }
@@ -254,6 +261,7 @@ export default async function CorporateWebsiteGuideRoute({ params }: PageProps) 
       : slug === 'google-search-ads' ? getGoogleSearchAdsGuides().map((guide) => ({ slug: guide.slug, title: guide.title, excerpt: guide.excerpt, featuredImage: guide.featuredImage }))
       : slug === 'google-shopping' ? getGoogleShoppingGuides().map((guide) => ({ slug: guide.slug, title: guide.title, excerpt: guide.excerpt, featuredImage: guide.featuredImage }))
       : slug === 'performance-max' ? getPerformanceMaxGuides().map((guide) => ({ slug: guide.slug, title: guide.title, excerpt: guide.excerpt, featuredImage: guide.featuredImage }))
+      : slug === 'api-development' ? getApiDevelopmentGuides().map((guide) => ({ slug: guide.slug, title: guide.title, excerpt: guide.excerpt, featuredImage: guide.featuredImage }))
       : slug === 'workflow-automation' ? getWorkflowAutomationGuides().map((guide) => ({ slug: guide.slug, title: guide.title, excerpt: guide.excerpt, featuredImage: guide.featuredImage }))
       : slug === 'whatsapp-bots' ? getWhatsappBotsGuides().map((guide) => ({ slug: guide.slug, title: guide.title, excerpt: guide.excerpt, featuredImage: guide.featuredImage }))
       : slug === 'chatbot-development' ? getChatbotDevelopmentGuides().map((guide) => ({ slug: guide.slug, title: guide.title, excerpt: guide.excerpt, featuredImage: guide.featuredImage }))
@@ -283,6 +291,7 @@ export default async function CorporateWebsiteGuideRoute({ params }: PageProps) 
         standfirst: post.excerpt || post.metaDescription || '',
         metaDescription: post.metaDescription || post.excerpt || '',
         coverImage: post.featuredImage,
+        coverStacked: 'coverStacked' in post && post.coverStacked === true,
         coverAlt,
         datePublished: published || undefined,
         // Same-day re-publishes are not shown as "updated".
