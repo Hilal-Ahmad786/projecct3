@@ -71,10 +71,9 @@ export default function SocialProofBanner({
       if (Array.isArray(raw)) return raw as Array<{ value: string; label: string }>;
     } catch {}
     return [
-      { value: COMPANY_STATS.projects,    label: 'Projects Completed' },
-      { value: COMPANY_STATS.clients,     label: 'Happy Clients' },
-      { value: COMPANY_STATS.years,       label: 'Years Experience' },
-      { value: COMPANY_STATS.teamMembers, label: 'Team Members' },
+      { value: COMPANY_STATS.projects,  label: 'Projects in Our Portfolio' },
+      { value: COMPANY_STATS.years,     label: 'Years in Web Development' },
+      { value: COMPANY_STATS.languages, label: 'Site Languages' },
     ];
   })();
 

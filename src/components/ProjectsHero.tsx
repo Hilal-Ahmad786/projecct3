@@ -12,7 +12,6 @@ import { COMPANY_STATS } from '@/config/companyStats';
 export default function ProjectsHero() {
   const { dir, isLoading, t: tGlobal, t: tNav } = useTranslations();
   const t = useSectionTranslations('projects.hero');
-  const tStats = useSectionTranslations('stats');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -101,12 +100,11 @@ export default function ProjectsHero() {
             </div>
 
             {/* Project Stats */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t border-gray-200">
+            <div className="grid grid-cols-3 gap-6 pt-8 border-t border-gray-200">
               {[
                 { value: COMPANY_STATS.projects, label: t('stats.projects') },
-                { value: COMPANY_STATS.clients, label: t('stats.clients') },
-                { value: COMPANY_STATS.satisfaction, label: t('stats.successRate') },
-                { value: tStats('support247'), label: t('stats.support') }
+                { value: COMPANY_STATS.languages, label: t('stats.languages') },
+                { value: COMPANY_STATS.years, label: t('stats.years') }
               ].map((stat, index) => (
                 <motion.div
                   key={stat.label}

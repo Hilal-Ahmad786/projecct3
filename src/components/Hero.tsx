@@ -279,7 +279,7 @@ export default function Hero() {
             <div className="hero-enter grid grid-cols-3 gap-8 pt-8 border-t border-gray-200" style={{ animationDelay: '0.36s' }}>
               {[
                 { value: COMPANY_STATS.projects, label: t('stats.projects') },
-                { value: COMPANY_STATS.clients,  label: t('stats.clients')  },
+                { value: COMPANY_STATS.languages, label: t('stats.languages') },
                 { value: COMPANY_STATS.years,    label: t('stats.years')    },
               ].map(stat => (
                 <CountUpStat

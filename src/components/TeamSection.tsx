@@ -6,35 +6,17 @@ import SectionHeader from '@/components/SectionHeader';
 import Button from '@/components/Button';
 import { useTranslations, useSectionTranslations } from '@/hooks/useTranslations';
 
-type Member = {
-  name: string;
-  title: string;
-  bio: string;
-  skills: string[];
-  initial: string;
-};
-
-const members: Member[] = [
-  {
-    name: 'Hilal Ahmad',
-    title: 'Founder & Lead Developer',
-    bio: 'Full-stack developer with expertise in modern web technologies and AI solutions.',
-    skills: ['React/Next.js', 'Python', 'AI/ML', 'System Architecture'],
-    initial: 'H',
-  },
-  {
-    name: 'Arslan Shahab',
-    title: 'Full Stack Developer',
-    bio: 'Specialized in MERN stack development and modern JavaScript frameworks.',
-    skills: ['MERN Stack', 'Node.js', 'Database Design', 'API Development'],
-    initial: 'A',
-  },
+const MEMBERS = [
+  { name: 'Hilal Ahmad', initial: 'H' },
+  { name: 'Arslan Shahab', initial: 'A' },
 ];
 
 export default function TeamSection() {
   const { dir, isLoading } = useTranslations();
   const t = useSectionTranslations('about.team');
   const tCommon = useSectionTranslations('common');
+  const localized = (t('members') || []) as Array<{ title: string; bio: string; skills: string[] }>;
+  const members = MEMBERS.map((m, i) => ({ ...m, ...(localized[i] || { title: '', bio: '', skills: [] }) }));
 
   if (isLoading) {
     return (
@@ -124,7 +106,7 @@ export default function TeamSection() {
               {/* Skills */}
               <div className="space-y-2">
                 <p className="text-caption text-gray-500 uppercase tracking-wide">
-                  Expertise
+                  {t('expertise')}
                 </p>
                 <div className="flex flex-wrap gap-2 justify-center">
                   {member.skills.map((skill) => (

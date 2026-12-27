@@ -346,7 +346,7 @@ export default function AboutRightExcellence() {
               transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
             />
           </svg>
-          <div className="mt-0.5 text-center text-[9px] font-medium text-slate-600">{statusT('codeQuality')} 95%</div>
+          <div className="mt-0.5 text-center text-[9px] font-medium text-slate-600">{statusT('codeQuality')}</div>
         </motion.div>
 
         {/* Security Badge */}
@@ -390,23 +390,6 @@ export default function AboutRightExcellence() {
             />
           </svg>
           <div className="mt-0.5 text-center text-[9px] text-slate-600">{statusT('performance')}</div>
-        </motion.div>
-
-        {/* Client Satisfaction (5 stars) */}
-        <motion.div
-          className="absolute left-1/2 top-1/2 z-30"
-          style={{ transform: 'translate(calc(-50% + 2px), calc(-50% - 122px))' }}
-          animate={prefersReduced ? {} : { opacity: [0.95, 1, 0.95] }}
-          transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-        >
-          <div className="flex items-center gap-0.5">
-            {[0,1,2,3,4].map((i) => (
-              <svg key={i} viewBox="0 0 24 24" className="h-3.5 w-3.5 text-amber-400 drop-shadow">
-                <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="currentColor" />
-              </svg>
-            ))}
-          </div>
-          <div className="mt-0.5 text-center text-[9px] text-slate-600">5.0 {statusT('satisfaction')}</div>
         </motion.div>
 
         {/* =========================================================

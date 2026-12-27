@@ -8,6 +8,7 @@ import LocalizedLink from '@/components/LocalizedLink';
 import Image from 'next/image';
 import { ArrowRightIcon, ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline';
 import { useTranslations } from '@/hooks/useTranslations';
+import { COMPANY_STATS } from '@/config/companyStats';
 
 interface PortfolioItem {
   title: string;
@@ -333,10 +334,9 @@ export default function PortfolioPageClient({
               {/* Stats Grid with Sequential Reveal */}
               <div className="grid grid-cols-2 gap-4 sm:gap-6">
                 {[
-                  { value: '150+', labelKey: 'projectsDelivered' },
-                  { value: '98%', labelKey: 'clientRetention' },
-                  { value: '40%', labelKey: 'performanceGain' },
-                  { value: '5.0', labelKey: 'averageRating' },
+                  { value: COMPANY_STATS.projects, labelKey: 'projectsDelivered' },
+                  { value: COMPANY_STATS.years, labelKey: 'yearsWeb' },
+                  { value: COMPANY_STATS.languages, labelKey: 'languages' },
                 ].map((stat, i) => (
                   <motion.div
                     key={i}

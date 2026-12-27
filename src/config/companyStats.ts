@@ -1,11 +1,11 @@
-// Single source of truth for company stats. EDIT THESE to real, defensible numbers.
-// Every prominent stat block/banner should import from here instead of hardcoding
-// numbers, so the whole site stays consistent when a figure changes.
+// Single source of truth for company stats.
+// Only figures we can back up belong here (no client counts, satisfaction rates or
+// team sizes). Update `projects` when the published portfolio count changes.
+//   projects  - published portfolio entries (35 unique sites, Dec 2026)
+//   years     - web development experience since Oct 2020
+//   languages - site locales: tr, en, de, ur, ar
 export const COMPANY_STATS = {
-  projects: '50+',
-  clients: '30+',
-  years: '5+',
-  satisfaction: '98%',
-  teamMembers: '10+',
-  countries: '10+',
+  projects: '35+',
+  years: '6+',
+  languages: '5',
 } as const;

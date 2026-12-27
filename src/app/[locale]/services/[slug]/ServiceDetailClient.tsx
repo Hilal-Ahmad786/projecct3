@@ -436,8 +436,7 @@ export default function ServiceDetailClient({
 // ═══════════════════════════════════════════════════════════════════════
 const STATS = [
   { value: COMPANY_STATS.projects,     labelKey: 'projectsDelivered', fallback: 'Projects Delivered' },
-  { value: COMPANY_STATS.clients,      labelKey: 'happyClients',      fallback: 'Happy Clients'      },
-  { value: COMPANY_STATS.satisfaction, labelKey: 'satisfactionRate',  fallback: 'Satisfaction Rate'  },
+  { value: COMPANY_STATS.languages,    labelKey: 'languages',         fallback: 'Languages'          },
   { value: COMPANY_STATS.years,        labelKey: 'yearsExpertise',    fallback: 'Years of Expertise' },
 ];
 
@@ -450,7 +449,7 @@ function StatsBar({ accent }: { accent: AccentColor }) {
   return (
     <div className="w-full bg-white border-y border-gray-100">
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-2 sm:flex sm:items-center sm:justify-center">
+        <div className="grid grid-cols-3 sm:flex sm:items-center sm:justify-center">
           {STATS.map(({ value, labelKey, fallback }, i) => {
             const translated = t(`services.detail.stats.${labelKey}`);
             const label = typeof translated === 'string' && !translated.startsWith('services.') ? translated : fallback;

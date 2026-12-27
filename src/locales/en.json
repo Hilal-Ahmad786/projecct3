@@ -510,7 +510,8 @@
     "stats": {
       "projects": "Projects",
       "clients": "Clients",
-      "years": "Years"
+      "years": "Years",
+      "languages": "Languages"
     },
     "scroll": "Scroll"
   },
@@ -557,39 +558,54 @@
       "subtitle": "A dedicated team of professionals committed to delivering exceptional digital solutions and driving innovation.",
       "joinTeam": "Join Our Team",
       "joinDescription": "We're always looking for talented individuals who share our passion for technology and innovation.",
-      "viewPositions": "View Open Positions"
+      "viewPositions": "View Open Positions",
+      "expertise": "Expertise",
+      "members": [
+        {
+          "title": "Founder & Lead Developer",
+          "bio": "Full-stack developer working with modern web technologies and AI automation.",
+          "skills": [
+            "React/Next.js",
+            "Python",
+            "AI automation",
+            "System architecture"
+          ]
+        },
+        {
+          "title": "Full Stack Developer",
+          "bio": "Works with the MERN stack and modern JavaScript frameworks.",
+          "skills": [
+            "MERN stack",
+            "Node.js",
+            "Database design",
+            "API development"
+          ]
+        }
+      ]
     },
     "timeline": {
       "eyebrow": "Our Journey",
-      "title": "Company Timeline",
-      "subtitle": "From humble beginnings to innovative solutions - discover the key milestones that shaped our company's growth and evolution.",
+      "title": "Our Story",
+      "subtitle": "A short, honest timeline of how PakSoft grew from hands-on web development into a multilingual digital studio.",
       "milestones": {
-        "2021": {
-          "label": "Foundation & First MVP",
-          "description": "R&D supported prototype launched"
-        },
-        "2022": {
-          "label": "Pilot Projects",
-          "description": "Field tests conducted with 3 different SMEs"
-        },
-        "2023": {
-          "label": "Technopark Application",
-          "description": "Candidate for R&D Center at Bozok Technopark"
-        },
-        "2024": {
-          "label": "Modular Platform",
-          "description": "MDL-01…MDL-07 modules live"
+        "2020": {
+          "label": "Web development begins",
+          "description": "Started building websites and web applications professionally"
         },
         "2025": {
-          "label": "International Target",
-          "description": "Expansion plan to Middle East and Europe"
+          "label": "PakSoft is founded",
+          "description": "Web development, e-commerce and SEO under one studio"
+        },
+        "2026": {
+          "label": "Automation & AI services, five languages",
+          "description": "Chatbots, WhatsApp bots, workflow automation and API integration added; the site is published in Turkish, English, German, Urdu and Arabic"
         }
       },
       "stats": {
-        "yearsJourney": "Years Journey",
-        "projectsDelivered": "Projects Delivered",
-        "majorMilestones": "Major Milestones",
-        "marketExpansions": "Market Expansions"
+        "yearsJourney": "Years in web development",
+        "projectsDelivered": "Projects in our portfolio",
+        "languages": "Site languages",
+        "majorMilestones": "Milestones"
       }
     }
   },
@@ -3206,7 +3222,9 @@
           "projectsDelivered": "Projects Delivered",
           "clientRetention": "Client Retention",
           "performanceGain": "Performance Gain",
-          "averageRating": "Average Rating"
+          "averageRating": "Average Rating",
+          "yearsWeb": "Years in Web Development",
+          "languages": "Site Languages"
         },
         "filters": {
           "all": "All"
@@ -3325,7 +3343,8 @@
         "projectsDelivered": "Projects Delivered",
         "happyClients": "Happy Clients",
         "satisfactionRate": "Satisfaction Rate",
-        "yearsExpertise": "Years of Expertise"
+        "yearsExpertise": "Years of Expertise",
+        "languages": "Languages"
       },
       "testimonials": {
         "eyebrow": "Client Voices",
@@ -3637,7 +3656,8 @@
         "projects": "Projects",
         "clients": "Clients",
         "successRate": "Success Rate",
-        "support": "Support"
+        "support": "Support",
+        "languages": "Languages"
       }
     },
     "gallery": {
@@ -4049,7 +4069,7 @@
       "viewServices": "View Services"
     },
     "brand": {
-      "description": "Full-service digital agency delivering Web Development, Mobile Apps, AI Solutions, and Digital Marketing from Turkey — trusted by teams in 30+ countries."
+      "description": "Full-service digital agency delivering Web Development, Mobile Apps, AI Solutions, and Digital Marketing from Turkey."
     },
     "newsletter": {
       "label": "Newsletter",
@@ -5491,20 +5511,16 @@
     },
     "stats": [
       {
-        "value": "150+",
-        "label": "Projects Completed"
+        "value": "35+",
+        "label": "Projects in Our Portfolio"
       },
       {
-        "value": "50+",
-        "label": "Satisfied Clients"
+        "value": "6+",
+        "label": "Years in Web Development"
       },
       {
-        "value": "98%",
-        "label": "Success Rate"
-      },
-      {
-        "value": "24/7",
-        "label": "Support Available"
+        "value": "5",
+        "label": "Site Languages"
       }
     ],
     "processSteps": [
@@ -13901,23 +13917,19 @@
     "savePreferences": "Save Preferences"
   },
   "socialProof": {
-    "title": "Trusted by leading companies worldwide",
+    "title": "Real projects for real businesses",
     "stats": [
       {
-        "value": "50+",
-        "label": "Projects Completed"
+        "value": "35+",
+        "label": "Projects in Our Portfolio"
       },
       {
-        "value": "30+",
-        "label": "Happy Clients"
+        "value": "6+",
+        "label": "Years in Web Development"
       },
       {
-        "value": "5+",
-        "label": "Years Experience"
-      },
-      {
-        "value": "10+",
-        "label": "Team Members"
+        "value": "5",
+        "label": "Site Languages"
       }
     ],
     "badges": [

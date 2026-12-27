@@ -217,7 +217,8 @@
     "stats": {
       "projects": "Projekte",
       "clients": "Kunden",
-      "years": "Jahre"
+      "years": "Jahre",
+      "languages": "Sprachen"
     },
     "scroll": "Scrollen"
   },
@@ -264,39 +265,54 @@
       "subtitle": "Ein engagiertes Team von Profis, das sich der Bereitstellung außergewöhnlicher digitaler Lösungen und der Förderung von Innovation verschrieben hat.",
       "joinTeam": "Werde Teil unseres Teams",
       "joinDescription": "Wir suchen stets talentierte Menschen, die unsere Leidenschaft für Technologie und Innovation teilen.",
-      "viewPositions": "Offene Stellen ansehen"
+      "viewPositions": "Offene Stellen ansehen",
+      "expertise": "Expertise",
+      "members": [
+        {
+          "title": "Gründer & Lead Developer",
+          "bio": "Full-Stack-Entwickler mit moderner Web-Technologie und KI-Automatisierung.",
+          "skills": [
+            "React/Next.js",
+            "Python",
+            "KI-Automatisierung",
+            "Systemarchitektur"
+          ]
+        },
+        {
+          "title": "Full-Stack-Entwickler",
+          "bio": "Arbeitet mit dem MERN-Stack und modernen JavaScript-Frameworks.",
+          "skills": [
+            "MERN-Stack",
+            "Node.js",
+            "Datenbankdesign",
+            "API-Entwicklung"
+          ]
+        }
+      ]
     },
     "timeline": {
       "eyebrow": "Unsere Reise",
-      "title": "Unternehmens-Zeitlinie",
-      "subtitle": "Von bescheidenen Anfängen zu innovativen Lösungen – entdecken Sie die wichtigsten Meilensteine unserer Entwicklung.",
+      "title": "Unsere Geschichte",
+      "subtitle": "Ein kurzer, ehrlicher Überblick darüber, wie aus praktischer Webentwicklung ein mehrsprachiges Digitalstudio wurde.",
       "milestones": {
-        "2021": {
-          "label": "Gründung & erstes MVP",
-          "description": "R&D-unterstützter Prototyp veröffentlicht"
-        },
-        "2022": {
-          "label": "Pilotprojekte",
-          "description": "Praxistests mit 3 verschiedenen KMUs"
-        },
-        "2023": {
-          "label": "Technopark-Bewerbung",
-          "description": "Kandidat für R&D-Center im Bozok Technopark"
-        },
-        "2024": {
-          "label": "Modulare Plattform",
-          "description": "Module MDL-01…MDL-07 live"
+        "2020": {
+          "label": "Beginn der Webentwicklung",
+          "description": "Professioneller Start mit dem Bau von Websites und Webanwendungen"
         },
         "2025": {
-          "label": "Internationales Ziel",
-          "description": "Expansionsplan in den Nahen Osten und nach Europa"
+          "label": "Gründung von PakSoft",
+          "description": "Webentwicklung, E-Commerce und SEO unter einem Dach"
+        },
+        "2026": {
+          "label": "Automatisierung, KI-Services und fünf Sprachen",
+          "description": "Chatbots, WhatsApp-Bots, Workflow-Automatisierung und API-Integration kamen hinzu; die Website erscheint auf Türkisch, Englisch, Deutsch, Urdu und Arabisch"
         }
       },
       "stats": {
-        "yearsJourney": "Jahre der Reise",
-        "projectsDelivered": "Abgeschlossene Projekte",
-        "majorMilestones": "Wichtige Meilensteine",
-        "marketExpansions": "Markterweiterungen"
+        "yearsJourney": "Jahre in der Webentwicklung",
+        "projectsDelivered": "Projekte in unserem Portfolio",
+        "languages": "Website-Sprachen",
+        "majorMilestones": "Meilensteine"
       }
     }
   },
@@ -2913,7 +2929,9 @@
           "projectsDelivered": "Gelieferte Projekte",
           "clientRetention": "Kundenbindung",
           "performanceGain": "Leistungssteigerung",
-          "averageRating": "Durchschnittsbewertung"
+          "averageRating": "Durchschnittsbewertung",
+          "yearsWeb": "Jahre in der Webentwicklung",
+          "languages": "Website-Sprachen"
         },
         "filters": {
           "all": "Alle"
@@ -3032,7 +3050,8 @@
         "projectsDelivered": "Abgeschlossene Projekte",
         "happyClients": "Zufriedene Kunden",
         "satisfactionRate": "Zufriedenheitsrate",
-        "yearsExpertise": "Jahre Erfahrung"
+        "yearsExpertise": "Jahre Erfahrung",
+        "languages": "Sprachen"
       },
       "testimonials": {
         "eyebrow": "Kundenstimmen",
@@ -3344,7 +3363,8 @@
         "projects": "Projekte",
         "clients": "Kunden",
         "successRate": "Erfolgsquote",
-        "support": "Support"
+        "support": "Support",
+        "languages": "Sprachen"
       }
     },
     "gallery": {
@@ -3756,7 +3776,7 @@
       "viewServices": "Leistungen ansehen"
     },
     "brand": {
-      "description": "Full-Service Digitalagentur für Webentwicklung, Mobile Apps, KI-Lösungen und digitales Marketing aus der Türkei — von Teams in 30+ Ländern vertraut."
+      "description": "Full-Service Digitalagentur für Webentwicklung, Mobile Apps, KI-Lösungen und digitales Marketing aus der Türkei."
     },
     "newsletter": {
       "label": "Newsletter",
@@ -4310,20 +4330,16 @@
     },
     "stats": [
       {
-        "value": "150+",
-        "label": "Abgeschlossene Projekte"
+        "value": "35+",
+        "label": "Projekte im Portfolio"
       },
       {
-        "value": "50+",
-        "label": "Zufriedene Kunden"
+        "value": "6+",
+        "label": "Jahre in der Webentwicklung"
       },
       {
-        "value": "98%",
-        "label": "Erfolgsquote"
-      },
-      {
-        "value": "24/7",
-        "label": "Support verfügbar"
+        "value": "5",
+        "label": "Website-Sprachen"
       }
     ],
     "processSteps": [
@@ -13913,23 +13929,19 @@
     }
   },
   "socialProof": {
-    "title": "Von führenden Unternehmen weltweit vertraut",
+    "title": "Echte Projekte für echte Unternehmen",
     "stats": [
       {
-        "value": "50+",
-        "label": "Abgeschlossene Projekte"
+        "value": "35+",
+        "label": "Projekte im Portfolio"
       },
       {
-        "value": "30+",
-        "label": "Zufriedene Kunden"
+        "value": "6+",
+        "label": "Jahre in der Webentwicklung"
       },
       {
-        "value": "5+",
-        "label": "Jahre Erfahrung"
-      },
-      {
-        "value": "10+",
-        "label": "Teammitglieder"
+        "value": "5",
+        "label": "Website-Sprachen"
       }
     ],
     "badges": [

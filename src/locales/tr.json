@@ -510,7 +510,8 @@
     "stats": {
       "projects": "Proje",
       "clients": "Müşteri",
-      "years": "Yıl"
+      "years": "Yıl",
+      "languages": "Dil"
     },
     "scroll": "Kaydır"
   },
@@ -557,39 +558,54 @@
       "subtitle": "Olağanüstü dijital çözümler sunmaya ve inovasyonu yönlendirmeye kendini adamış profesyonellerden oluşan adanmış bir ekip.",
       "joinTeam": "Ekibimize Katılın",
       "joinDescription": "Teknoloji ve inovasyon tutkumuzu paylaşan yetenekli bireyleri her zaman arıyoruz.",
-      "viewPositions": "Açık Pozisyonları Görüntüle"
+      "viewPositions": "Açık Pozisyonları Görüntüle",
+      "expertise": "Uzmanlık",
+      "members": [
+        {
+          "title": "Kurucu ve Baş Geliştirici",
+          "bio": "Modern web teknolojileri ve yapay zeka otomasyonu ile çalışan full-stack geliştirici.",
+          "skills": [
+            "React/Next.js",
+            "Python",
+            "Yapay zeka otomasyonu",
+            "Sistem mimarisi"
+          ]
+        },
+        {
+          "title": "Full Stack Geliştirici",
+          "bio": "MERN stack ve modern JavaScript framework’leri ile çalışır.",
+          "skills": [
+            "MERN stack",
+            "Node.js",
+            "Veritabanı tasarımı",
+            "API geliştirme"
+          ]
+        }
+      ]
     },
     "timeline": {
       "eyebrow": "Yolculuğumuz",
-      "title": "Şirket Zaman Çizelgesi",
-      "subtitle": "Mütevazı başlangıçlardan yenilikçi çözümlere - şirketimizin büyümesini ve gelişimini şekillendiren kilit dönüm noktalarını keşfedin.",
+      "title": "Hikayemiz",
+      "subtitle": "PakSoft'un uygulamalı web geliştirmeden çok dilli bir dijital stüdyoya nasıl dönüştüğünün kısa ve dürüst özeti.",
       "milestones": {
-        "2021": {
-          "label": "Kuruluş ve İlk MVP",
-          "description": "Ar-Ge destekli prototip yayınlandı"
-        },
-        "2022": {
-          "label": "Pilot Projeler",
-          "description": "3 farklı KOBİ ile saha testleri yapıldı"
-        },
-        "2023": {
-          "label": "Teknopark Başvurusu",
-          "description": "Bozok Teknopark'ta Ar-Ge Merkezi adayı"
-        },
-        "2024": {
-          "label": "Modüler Platform",
-          "description": "MDL-01…MDL-07 modülleri canlı"
+        "2020": {
+          "label": "Web geliştirmeye başlangıç",
+          "description": "Web siteleri ve web uygulamaları geliştirmeye profesyonel olarak başlandı"
         },
         "2025": {
-          "label": "Uluslararası Hedef",
-          "description": "Orta Doğu ve Avrupa'ya genişleme planı"
+          "label": "PakSoft'un kuruluşu",
+          "description": "Web geliştirme, e-ticaret ve SEO tek stüdyo çatısı altında"
+        },
+        "2026": {
+          "label": "Otomasyon ve yapay zeka hizmetleri, beş dil",
+          "description": "Chatbot, WhatsApp botu, iş akışı otomasyonu ve API entegrasyonu eklendi; site Türkçe, İngilizce, Almanca, Urduca ve Arapça yayında"
         }
       },
       "stats": {
-        "yearsJourney": "Yıllık Yolculuk",
-        "projectsDelivered": "Teslim Edilen Projeler",
-        "majorMilestones": "Önemli Dönüm Noktaları",
-        "marketExpansions": "Pazar Genişlemeleri"
+        "yearsJourney": "Yıllık web geliştirme deneyimi",
+        "projectsDelivered": "Portfolyomuzdaki proje",
+        "languages": "Site dili",
+        "majorMilestones": "Dönüm noktası"
       }
     }
   },
@@ -3206,7 +3222,9 @@
           "projectsDelivered": "Teslim Edilen Projeler",
           "clientRetention": "Müşteri Tutma",
           "performanceGain": "Performans Kazanımı",
-          "averageRating": "Ortalama Puan"
+          "averageRating": "Ortalama Puan",
+          "yearsWeb": "Yıllık Web Geliştirme Deneyimi",
+          "languages": "Site Dili"
         },
         "filters": {
           "all": "Tümü"
@@ -3325,7 +3343,8 @@
         "projectsDelivered": "Tamamlanan Proje",
         "happyClients": "Mutlu Müşteri",
         "satisfactionRate": "Memnuniyet Oranı",
-        "yearsExpertise": "Yıllık Deneyim"
+        "yearsExpertise": "Yıllık Deneyim",
+        "languages": "Dil"
       },
       "testimonials": {
         "eyebrow": "Müşteri Yorumları",
@@ -3637,7 +3656,8 @@
         "projects": "Proje",
         "clients": "Müşteri",
         "successRate": "Başarı Oranı",
-        "support": "Destek"
+        "support": "Destek",
+        "languages": "Dil"
       }
     },
     "gallery": {
@@ -4049,7 +4069,7 @@
       "viewServices": "Hizmetleri Gör"
     },
     "brand": {
-      "description": "Web Geliştirme, Mobil Uygulamalar, Yapay Zeka Çözümleri ve Dijital Pazarlama sunan tam hizmet dijital ajans — Türkiye'den 30'dan fazla ülkedeki ekiplerin tercihi."
+      "description": "Web Geliştirme, Mobil Uygulamalar, Yapay Zeka Çözümleri ve Dijital Pazarlama sunan tam hizmet dijital ajans, Türkiye'den."
     },
     "newsletter": {
       "label": "Bülten",
@@ -4603,20 +4623,16 @@
     },
     "stats": [
       {
-        "value": "150+",
-        "label": "Tamamlanan Proje"
+        "value": "35+",
+        "label": "Portfolyomuzdaki Proje"
       },
       {
-        "value": "50+",
-        "label": "Memnun Müşteri"
+        "value": "6+",
+        "label": "Yıllık Web Geliştirme Deneyimi"
       },
       {
-        "value": "98%",
-        "label": "Başarı Oranı"
-      },
-      {
-        "value": "24/7",
-        "label": "Destek Mevcut"
+        "value": "5",
+        "label": "Site Dili"
       }
     ],
     "processSteps": [
@@ -11693,23 +11709,19 @@
     }
   },
   "socialProof": {
-    "title": "Dünya genelinde önde gelen şirketler tarafından tercih edilen",
+    "title": "Gerçek işletmeler için gerçek projeler",
     "stats": [
       {
-        "value": "50+",
-        "label": "Tamamlanan Proje"
+        "value": "35+",
+        "label": "Portfolyomuzdaki Proje"
       },
       {
-        "value": "30+",
-        "label": "Mutlu Müşteri"
+        "value": "6+",
+        "label": "Yıllık Web Geliştirme Deneyimi"
       },
       {
-        "value": "5+",
-        "label": "Yıl Deneyim"
-      },
-      {
-        "value": "10+",
-        "label": "Ekip Üyesi"
+        "value": "5",
+        "label": "Site Dili"
       }
     ],
     "badges": [

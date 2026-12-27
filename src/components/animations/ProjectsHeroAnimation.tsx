@@ -169,10 +169,9 @@ export default function ProjectsHeroAnimation() {
             ))}
           </div>
           <div>
-            <div className="text-[9px] text-gray-500">Satisfaction</div>
+            <div className="text-[9px] text-gray-500">Projects</div>
             <div className="flex items-center gap-1">
-              <span className="text-xs font-bold text-gray-900">98%</span>
-              <span className="text-amber-500 text-xs">⭐</span>
+              <span className="text-xs font-bold text-gray-900">{COMPANY_STATS.projects}</span>
             </div>
           </div>
         </div>

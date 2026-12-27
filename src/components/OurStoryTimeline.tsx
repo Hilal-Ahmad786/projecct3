@@ -7,9 +7,7 @@ import { useTranslations, useSectionTranslations } from '@/hooks/useTranslations
 import { COMPANY_STATS } from '@/config/companyStats';
 import {
   RocketLaunchIcon,
-  BoltIcon,
   BuildingOffice2Icon,
-  WrenchScrewdriverIcon,
   GlobeAltIcon,
   CalendarDaysIcon,
 } from '@heroicons/react/24/outline';
@@ -30,74 +28,38 @@ export default function OurStoryTimeline() {
     );
   }
 
-  // Get milestones from translations with fallback
+  // Milestones come from the locale files (about.timeline.milestones).
   const getMilestones = () => {
-    try {
-      const milestonesData = t('milestones');
-      if (milestonesData && typeof milestonesData === 'object') {
-        // Convert object to array with years as keys
-        const milestonesArray = Object.entries(milestonesData).map(([year, data]: [string, any]) => ({
-          year,
-          label: (data.label || '') as string,
-          description: (data.description || '') as string,
-          Icon: getIconForYear(year),
-        }));
-        
-        // Sort by year
-        return milestonesArray.sort((a, b) => parseInt(a.year) - parseInt(b.year));
-      }
-    } catch (error) {
-      console.error('Error loading timeline milestones:', error);
-    }
-    
-    // Fallback data
-    return [
-      { year: '2021', label: 'Foundation & First MVP',   description: 'R&D supported prototype launched',                  Icon: getIconForYear('2021') },
-      { year: '2022', label: 'Pilot Projects',           description: 'Field tests conducted with 3 different SMEs',        Icon: getIconForYear('2022') },
-      { year: '2023', label: 'Technopark Application',   description: 'Candidate for R&D Center at Bozok Technopark',       Icon: getIconForYear('2023') },
-      { year: '2024', label: 'Modular Platform',         description: 'MDL-01…MDL-07 modules live',                        Icon: getIconForYear('2024') },
-      { year: '2025', label: 'International Target',     description: 'Expansion plan to Middle East and Europe',           Icon: getIconForYear('2025') },
-    ];
+    const milestonesData = t('milestones');
+    if (!milestonesData || typeof milestonesData !== 'object') return [];
+    return Object.entries(milestonesData)
+      .map(([year, data]: [string, any]) => ({
+        year,
+        label: (data.label || '') as string,
+        description: (data.description || '') as string,
+        Icon: getIconForYear(year),
+      }))
+      .sort((a, b) => parseInt(a.year) - parseInt(b.year));
   };
 
   type TimelineIcon = React.ComponentType<{ className?: string }>;
   const yearIconMap: { [key: string]: TimelineIcon } = {
-    '2021': RocketLaunchIcon,
-    '2022': BoltIcon,
-    '2023': BuildingOffice2Icon,
-    '2024': WrenchScrewdriverIcon,
-    '2025': GlobeAltIcon,
+    '2020': RocketLaunchIcon,
+    '2025': BuildingOffice2Icon,
+    '2026': GlobeAltIcon,
   };
 
   const getIconForYear = (year: string): TimelineIcon => yearIconMap[year] || CalendarDaysIcon;
 
-  // Get stats from translations with fallback
-  const getStats = () => {
-    try {
-      const statsData = t('stats');
-      if (statsData && typeof statsData === 'object') {
-        return [
-          { value: statsData.yearsJourney || COMPANY_STATS.years, label: statsData.yearsJourney || "Years Journey" },
-          { value: statsData.projectsDelivered || COMPANY_STATS.projects, label: statsData.projectsDelivered || "Projects Delivered" },
-          { value: statsData.majorMilestones || "5", label: statsData.majorMilestones || "Major Milestones" },
-          { value: statsData.marketExpansions || "2", label: statsData.marketExpansions || "Market Expansions" }
-        ];
-      }
-    } catch (error) {
-      console.error('Error loading timeline stats:', error);
-    }
-
-    // Fallback stats
-    return [
-      { value: COMPANY_STATS.years, label: "Years Journey" },
-      { value: COMPANY_STATS.projects, label: "Projects Delivered" },
-      { value: "5", label: "Major Milestones" },
-      { value: "2", label: "Market Expansions" }
-    ];
-  };
+  // Stats: figures from COMPANY_STATS, labels from the locale files.
+  const statsLabels = (t('stats') || {}) as Record<string, string>;
+  const stats = [
+    { value: COMPANY_STATS.years, label: statsLabels.yearsJourney },
+    { value: COMPANY_STATS.projects, label: statsLabels.projectsDelivered },
+    { value: COMPANY_STATS.languages, label: statsLabels.languages },
+  ];
 
   const milestones = getMilestones();
-  const stats = getStats();
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -157,7 +119,7 @@ export default function OurStoryTimeline() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className={`grid grid-cols-1 lg:grid-cols-${milestones.length} gap-8 lg:gap-0`}
+            className={`grid grid-cols-1 ${milestones.length === 3 ? 'lg:grid-cols-3' : milestones.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-5'} gap-8 lg:gap-0`}
           >
             {milestones.map((milestone, index) => {
               const MilestoneIcon = milestone.Icon;
@@ -215,7 +177,7 @@ export default function OurStoryTimeline() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.6 }}
           viewport={{ once: true }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16 pt-16 border-t border-gray-200"
+          className="grid grid-cols-3 gap-8 mt-16 pt-16 border-t border-gray-200"
         >
           {stats.map((stat, index) => (
             <motion.div
