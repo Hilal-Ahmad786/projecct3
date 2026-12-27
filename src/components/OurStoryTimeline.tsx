@@ -44,7 +44,7 @@ export default function OurStoryTimeline() {
 
   type TimelineIcon = React.ComponentType<{ className?: string }>;
   const yearIconMap: { [key: string]: TimelineIcon } = {
-    '2020': RocketLaunchIcon,
+    '2021': RocketLaunchIcon,
     '2025': BuildingOffice2Icon,
     '2026': GlobeAltIcon,
   };
