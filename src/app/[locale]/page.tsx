@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       type: 'website',
       images: [
         {
-          url: '/images/og-image.jpg',
+          url: `/images/og/og-${validLocale}.jpg`,
           width: 1200,
           height: 630,
           alt: title,
@@ -72,7 +72,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       card: 'summary_large_image',
       title,
       description,
-      images: ['/images/og-image.jpg'],
+      images: [`/images/og/og-${validLocale}.jpg`],
     },
   }
 }
