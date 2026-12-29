@@ -367,6 +367,13 @@ export default function Footer() {
                   </LocalizedLink>
                 )
               )}
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event('openCookieSettings'))}
+                className="text-[12px] text-gray-400 hover:text-gray-200 transition-colors"
+              >
+                {t('legal.cookieSettings') as string}
+              </button>
             </nav>
 
             <button

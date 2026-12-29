@@ -27,6 +27,8 @@ export default function CookieConsent({
   const { t } = useTranslations();
   const [isVisible, setIsVisible] = useState(false);
   const [showPreferences, setShowPreferences] = useState(false);
+  // True when the visitor reopened the banner from the footer ("Cookie settings"): Cancel then just closes it.
+  const [reopened, setReopened] = useState(false);
   const [preferences, setPreferences] = useState<CookiePreferences>({
     necessary: true,
     analytics: false,
@@ -42,6 +44,35 @@ export default function CookieConsent({
       return () => clearTimeout(timer);
     }
   }, []);
+
+  // Footer "Cookie settings" link: reopen on the preferences panel with the current choices filled in.
+  useEffect(() => {
+    const reopen = () => {
+      try {
+        const stored = JSON.parse(localStorage.getItem(COOKIE_CONSENT_KEY) || 'null');
+        if (stored?.preferences) {
+          setPreferences({
+            necessary: true,
+            analytics: !!stored.preferences.analytics,
+            marketing: !!stored.preferences.marketing,
+          });
+        }
+      } catch {
+        /* keep defaults */
+      }
+      setReopened(true);
+      setShowPreferences(true);
+      setIsVisible(true);
+    };
+    window.addEventListener('openCookieSettings', reopen);
+    return () => window.removeEventListener('openCookieSettings', reopen);
+  }, []);
+
+  const closeWithoutChanges = () => {
+    setIsVisible(false);
+    setShowPreferences(false);
+    setReopened(false);
+  };
 
   const handleAcceptAll = () => {
     const fullConsent: CookiePreferences = {
@@ -78,6 +109,7 @@ export default function CookieConsent({
       timestamp: new Date().toISOString(),
     }));
     setIsVisible(false);
+    setReopened(false);
 
     // Dispatch event for analytics setup
     if (typeof window !== 'undefined') {
@@ -142,7 +174,8 @@ export default function CookieConsent({
                     {t('cookieConsent.preferencesTitle')}
                   </h3>
                   <button
-                    onClick={() => setShowPreferences(false)}
+                    onClick={() => (reopened ? closeWithoutChanges() : setShowPreferences(false))}
+                    aria-label={t('cookieConsent.cancel') as string}
                     className="text-gray-500 hover:text-gray-700"
                   >
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -210,7 +243,7 @@ export default function CookieConsent({
 
                 <div className="flex justify-end gap-3">
                   <button
-                    onClick={() => setShowPreferences(false)}
+                    onClick={() => (reopened ? closeWithoutChanges() : setShowPreferences(false))}
                     className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors"
                   >
                     {t('cookieConsent.cancel')}
