@@ -443,7 +443,7 @@ export function ServerStackScene() {
           ))}
           {/* uptime badge */}
           <motion.div {...popIn(1.4)} className="mx-auto w-max px-3 py-1 rounded-full text-[10px] font-bold shadow-md" style={{ background: H.turquoise, color: H.white }}>
-            ▲ {L('uptime', '99.99% uptime')}
+            ▲ {L('uptime', 'Uptime monitoring')}
           </motion.div>
         </motion.div>
       </div>

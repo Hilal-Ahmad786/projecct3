@@ -1,5 +1,6 @@
 import { getPrisma } from '@/lib/db/prisma';
 import { unstable_cache } from 'next/cache';
+import claimEditsFile from '@/data/claim-edits.json';
 import {
   fallbackServices,
   fallbackServicesLocalized,
@@ -70,7 +71,7 @@ export const getPublishedServices = unstable_cache(
       return fallbackServicesLocalized(locale);
     }
   },
-  ['public:services-all:v2'],
+  ['public:services-all:v3'],
   CACHE_OPTS,
 );
 
@@ -93,7 +94,7 @@ export const getFeaturedServices = unstable_cache(
       return fallbackServicesLocalized(locale).filter((s) => s.featured);
     }
   },
-  ['public:services-featured:v2'],
+  ['public:services-featured:v3'],
   CACHE_OPTS,
 );
 
@@ -148,7 +149,7 @@ export const getServicesForSitemap = unstable_cache(
       }));
     }
   },
-  ['public:services-sitemap:v2'],
+  ['public:services-sitemap:v3'],
   CACHE_OPTS,
 );
 
@@ -172,7 +173,7 @@ export const getPublishedServiceBySlug = unstable_cache(
       return fallbackServiceBySlug(slug, locale);
     }
   },
-  ['public:service-by-slug:v2'],
+  ['public:service-by-slug:v3'],
   CACHE_OPTS,
 );
 
@@ -182,7 +183,57 @@ export const getPublishedServiceBySlug = unstable_cache(
 // two fields from it. Other services are untouched on purpose.
 const EN_META_FROM_TRANSLATION = new Set(['ikas-development', 'ecommerce-meta-ads']);
 
+// Unproven uptime guarantees, savings and performance figures are removed at read time (the database is
+// not changed). See src/data/claim-edits.json: slug -> locale -> path -> new text, null = remove the item.
+type ClaimEdits = Record<string, Record<string, Record<string, string | null>>>;
+const CLAIM_EDITS = (claimEditsFile as unknown as { edits: ClaimEdits }).edits;
+
+function applyClaimEdits(slug: string, locale: string, merged: any) {
+  const edits = CLAIM_EDITS[slug]?.[locale];
+  if (!edits || !merged) return merged;
+  const out: any = { ...merged };
+  const removals = new Map<string, Set<number>>(); // array path -> indexes to remove
+  const clone = (parent: any, key: string) => {
+    const v = parent[key];
+    parent[key] = Array.isArray(v) ? [...v] : v && typeof v === 'object' ? { ...v } : v;
+    return parent[key];
+  };
+  for (const [path, after] of Object.entries(edits)) {
+    const keys = path.split('.');
+    let node = out;
+    for (let i = 0; i < keys.length - 1; i++) {
+      if (node == null) break;
+      node = clone(node, keys[i]);
+    }
+    if (node == null) continue;
+    const last = keys[keys.length - 1];
+    if (after === null) {
+      // list item (benefits.N / features.N) or a FAQ item (content.faq.N.answer): remove the whole item
+      const isFaq = last === 'answer' && keys[keys.length - 3] === 'faq';
+      const arrKeys = isFaq ? keys.slice(0, -2) : keys.slice(0, -1);
+      const idx = Number(isFaq ? keys[keys.length - 2] : last);
+      const arrPath = arrKeys.join('.');
+      if (!removals.has(arrPath)) removals.set(arrPath, new Set());
+      removals.get(arrPath)!.add(idx);
+    } else {
+      node[last] = after;
+    }
+  }
+  for (const [arrPath, idxs] of removals) {
+    const keys = arrPath.split('.');
+    let node = out;
+    for (let i = 0; i < keys.length - 1; i++) node = clone(node, keys[i]);
+    const arr = node[keys[keys.length - 1]];
+    if (Array.isArray(arr)) node[keys[keys.length - 1]] = arr.filter((_: unknown, i: number) => !idxs.has(i));
+  }
+  return out;
+}
+
 function mergeServiceTranslation(service: any, locale?: string) {
+  return applyClaimEdits(service.slug, locale || 'en', mergeServiceTranslationRaw(service, locale));
+}
+
+function mergeServiceTranslationRaw(service: any, locale?: string) {
   const translation = service.translations?.[0];
   if (!translation || !locale || locale === 'en') {
     const { translations, ...rest } = service;
@@ -235,7 +286,7 @@ export const getSubServices = unstable_cache(
       return fallbackSubServices(parentSlug, locale);
     }
   },
-  ['public:sub-services:v2'],
+  ['public:sub-services:v3'],
   CACHE_OPTS,
 );
 
@@ -273,7 +324,7 @@ export const getParentService = unstable_cache(
       return s ? { name: s.name, slug: s.slug, icon: s.icon, color: s.color } : null;
     }
   },
-  ['public:parent-service:v2'],
+  ['public:parent-service:v3'],
   CACHE_OPTS,
 );
 
@@ -317,7 +368,7 @@ export const getServicesIndex = unstable_cache(
       return fallbackServicesLocalized(locale).map(toIndex);
     }
   },
-  ['public:services-index:v2'],
+  ['public:services-index:v3'],
   CACHE_OPTS,
 );
 
@@ -600,7 +651,7 @@ export const getPublicServiceBlogPostBySlug = unstable_cache(
     if (post.category !== category || post.language !== locale) return null;
     return post;
   },
-  ['public:service-blog-post-by-slug:v2'],
+  ['public:service-blog-post-by-slug:v3'],
   BLOG_CACHE_OPTS,
 );
 
@@ -618,7 +669,7 @@ export const getPublicServiceBlogCards = unstable_cache(
     });
     return posts.map((post) => ({ ...post, publishedAt: post.publishedAt?.toISOString() ?? null }));
   },
-  ['public:service-blog-cards:v2'],
+  ['public:service-blog-cards:v3'],
   BLOG_CACHE_OPTS,
 );
 
@@ -637,7 +688,7 @@ export const getBlogSlugsForSitemap = unstable_cache(
       return [];
     }
   },
-  ['public:blog-sitemap:v2'],
+  ['public:blog-sitemap:v3'],
   BLOG_CACHE_OPTS,
 );
 
