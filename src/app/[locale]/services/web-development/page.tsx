@@ -2,6 +2,7 @@
 // Dedicated page — overrides the generic [slug] route for web-development.
 // Adds a unique hero, sticky sub-nav, and per-service blog feed.
 
+import { visibleCaseStudies } from '@/lib/portfolio-visibility';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Locale, locales, defaultLocale } from '@/lib/i18n';
@@ -147,7 +148,7 @@ export default async function WebDevelopmentPage({ params }: PageProps) {
         image: item.image || '',
       }))
     : [];
-  const portfolio = portfolioFromSubpages.length ? portfolioFromSubpages : (content.portfolio?.length ? content.portfolio : []);
+  const portfolio = visibleCaseStudies(portfolioFromSubpages.length ? portfolioFromSubpages : (content.portfolio?.length ? content.portfolio : []));
 
   const subServices = subs.map((s: any) => ({
     slug: s.slug,
