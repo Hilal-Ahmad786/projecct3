@@ -1,6 +1,7 @@
 // Service content utilities
 // Maps service slugs to JSON translation keys and provides content fallbacks
 
+import { visibleCaseStudies } from '@/lib/portfolio-visibility';
 import { Locale } from './i18n';
 
 /**
@@ -157,7 +158,7 @@ export function mergeServiceContent(
       // Technologies from JSON
       technologies: jsonContent.technologies?.items || dbService.content?.technologies,
       // Portfolio from JSON
-      portfolio: jsonContent.portfolio?.items?.map(item => ({
+      portfolio: jsonContent.portfolio?.items ? visibleCaseStudies(jsonContent.portfolio.items.map(item => ({
         title: item.title,
         category: item.industry || '',
         image: '',
@@ -165,7 +166,7 @@ export function mergeServiceContent(
         challenge: item.challenge,
         solution: item.solution,
         results: item.results,
-      })) || dbService.content?.portfolio,
+      }))) : visibleCaseStudies(dbService.content?.portfolio),
     },
 
     // Store full JSON content for components that need it

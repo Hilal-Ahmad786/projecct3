@@ -1,4 +1,5 @@
 import { MetaAdsOverviewBody, getMetaAdsMeta, getMetaAdsSocialMeta } from '@/components/services/MetaAdsTurkishPage';
+import { visibleCaseStudies } from '@/lib/portfolio-visibility';
 import { getEngine } from '@/components/services/engine-registry';
 import { FacebookAdsOverviewBody, getFacebookAdsMeta, getFacebookAdsSocialMeta } from '@/components/services/FacebookAdsTurkishPage';
 import { GoogleAdsHubScene, PerformanceMaxScene, GoogleShoppingScene, MetaAdsScene, FacebookAdsScene, EcommerceSeoScene, TechnicalSeoScene, CustomEcommerceScene, MarketplaceScene, ShopifyScene } from '@/components/services/hero-visuals/scenes-3d';
@@ -314,13 +315,15 @@ export default async function ServicePage({ params }: PageProps) {
     : (jsonContent?.technologies?.items || []).map(item => ({ name: item.name, icon: item.icon ?? '' }));
 
   // Portfolio: database content first, then JSON fallback
-  const portfolio = (content.portfolio && content.portfolio.length > 0)
-    ? content.portfolio
-    : jsonContent?.portfolio?.items?.map(item => ({
-        title: item.title,
-        category: item.industry || '',
-        image: '',
-      })) || [];
+  const portfolio = visibleCaseStudies(
+    (content.portfolio && content.portfolio.length > 0)
+      ? content.portfolio
+      : jsonContent?.portfolio?.items?.map(item => ({
+          title: item.title,
+          category: item.industry || '',
+          image: '',
+        })) || [],
+  );
 
   const isTurkishEcommerce = slug === 'e-commerce' && locale === 'tr';
   // Turkish custom overviews publish localized URLs (/tr/hizmetler/...) in JSON-LD, matching the canonical.
