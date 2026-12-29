@@ -122,6 +122,8 @@ const bespoke: Record<string, Bespoke> = {
     },
     visuals: {
       overview: [
+        ['Hangi verileri elle', after(<ASc.ApiManualDataScene />)],
+        ['Teklif için hangi bilgiler', after(<ASc.ApiQuoteInfoScene />)],
         ['Mevcut API yeterli', after(<ASc.ApiNeedScene />)],
         ['Aktarım başarısız olursa', after(<ASc.ApiFailureScene />)],
       ],
@@ -129,12 +131,18 @@ const bespoke: Record<string, Bespoke> = {
         ['Sipariş ve stok aktarımında', after(<API.ApiInventory />)],
         ['CRM entegrasyonunda', after(<ASc.ApiCrmMatchScene />)],
         ['Kargo ve fatura durumları', after(<ASc.ApiShipmentStatusScene />)],
+        ['Proje sonunda ekibinize', after(<ASc.ApiDeliverablesScene />)],
+        ['Hangi işler ayrıca', after(<ASc.ApiExtraScopeScene />)],
       ],
       technologies: [
+        ['Kullandığınız sistem hangi verilere', after(<ASc.ApiPermissionDataScene />)],
+        ['Bağlantının çalıştığını', after(<ASc.ApiMonitorScene />)],
         ['Webhook mu', after(<API.ApiWebhookRecovery />)],
         ['Erişim izinleri', after(<><ASc.ApiAccessScene /><ASc.ApiVersionScene /></>)],
       ],
       process: [
+        ['Erişim ve örnek kayıtlarla', after(<ASc.ApiStartScene />)],
+        ['Takip ve bakım sorumluluklarını', after(<ASc.ApiHandoverScene />)],
         ['İki sistemdeki alanları', after(<ASc.ApiMappingScene />)],
         ['Kabul testlerini', after(<API.ApiAcceptance />)],
         ['Canlıya geçişi', after(<ASc.ApiCutoverScene />)],
@@ -142,10 +150,14 @@ const bespoke: Record<string, Bespoke> = {
       portfolio: [
         ['Örnek 1', after(<API.ApiSplitShipment />)],
         ['Örnek 2', after(<ASc.ApiMobileScene />)],
+        ['Teslim sırasında hangi', after(<ASc.ApiHandoffTestScene />)],
       ],
       pricing: [
         ['İlk kurulum ve', after(<API.ApiScopeChoice />)],
         ['Üçüncü taraf ücretlerini', after(<ASc.ApiThirdPartyScene />)],
+        ['Bakım ve izleme', after(<ASc.ApiMaintenanceScene />)],
+        ['İki örnek proje', after(<ASc.ApiScopeCompareScene />)],
+        ['Teklif almak için', after(<ASc.ApiQuoteWriteScene />)],
       ],
     },
   },
