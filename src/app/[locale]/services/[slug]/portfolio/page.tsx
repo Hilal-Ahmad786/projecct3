@@ -1,4 +1,5 @@
 import { FacebookAdsTurkishPage, getFacebookAdsMeta, getFacebookAdsSocialMeta } from '@/components/services/FacebookAdsTurkishPage';
+import { visibleCaseStudies } from '@/lib/portfolio-visibility';
 import { getEngine } from '@/components/services/engine-registry';
 import { MetaAdsTurkishPage, getMetaAdsMeta, getMetaAdsSocialMeta } from '@/components/services/MetaAdsTurkishPage';
 import { notFound } from 'next/navigation';
@@ -143,7 +144,7 @@ export default async function ServicePortfolioPage({ params }: PageProps) {
   if (slug === 'shopify-development' && locale === 'tr') return <ShopifyTurkishPortfolio />;
 
   const content = service.content as any || {};
-  let portfolio = content.portfolio || [];
+  let portfolio: any[] = visibleCaseStudies(content.portfolio || []);
 
   // Do not present unrelated company projects as ikas case studies when we
   // have no verified project content for this service yet.
