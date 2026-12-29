@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { verifyCaptchaToken } from '@/lib/captcha';
+import { parseAttribution } from '@/lib/attribution-server';
 
 // Validation schema
 const projectRequestSchema = z.object({
@@ -32,6 +33,7 @@ const projectRequestSchema = z.object({
   urgencyLevel: z.enum(['LOW', 'NORMAL', 'HIGH', 'CRITICAL']).default('NORMAL'),
   preferredStartDate: z.string().optional(),
   additionalNotes: z.string().optional(),
+  attribution: z.unknown().optional(),
 }).superRefine((data, context) => {
   if (data.submissionMode === 'detailed' && data.description.length < 50) {
     context.addIssue({ code: 'custom', message: 'Detailed project briefs must include at least 50 characters.', path: ['description'] });
@@ -88,6 +90,7 @@ export async function POST(request: NextRequest) {
       savedRequest = await prisma.projectRequest.create({
         data: {
           leadId: lead.id,
+          ...parseAttribution(validatedData.attribution),
           serviceType: validatedData.serviceType,
           projectTitle: validatedData.projectTitle,
           description: validatedData.description,

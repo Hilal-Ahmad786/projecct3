@@ -12,6 +12,7 @@ import HeatmapTracker from '@/components/HeatmapTracker'
 import { isDbTrackingEnabled } from '@/lib/tracking-flags'
 import MotionProvider from '@/components/MotionProvider'
 import CookieConsent from '@/components/CookieConsent'
+import AttributionCapture from '@/components/AttributionCapture'
 import HtmlLangSync from '@/components/HtmlLangSync'
 import NavigationProgress from '@/components/NavigationProgress'
 
@@ -45,6 +46,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
           <FloatingButtons />
           {isDbTrackingEnabled() && <HeatmapTracker />}
           <CookieConsent />
+          <AttributionCapture />
         </MotionProvider>
       </TranslationsProvider>
     </div>

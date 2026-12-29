@@ -405,6 +405,7 @@ export async function createContactMessage(data: {
   subject: string;
   message: string;
   leadId?: string;
+  attribution?: import('@/lib/attribution-server').AttributionData;
 }) {
   // Try to find existing lead or create link
   let leadId = data.leadId;
@@ -423,6 +424,7 @@ export async function createContactMessage(data: {
       phone: data.phone,
       subject: data.subject,
       message: data.message,
+      ...(data.attribution ?? {}),
       leadId,
     },
     include: {

@@ -15,6 +15,7 @@ import { useTranslations, useSectionTranslations } from '@/hooks/useTranslations
 // wired end-to-end: see src/components/forms/FileUpload.tsx.
 import BudgetCalculator, { BudgetEstimate } from './BudgetCalculator';
 import { trackContactFormConversion, trackQuoteConversion } from '@/lib/analytics';
+import { getFormAttribution } from '@/lib/attribution';
 
 // Storage key for form progress
 const FORM_STORAGE_KEY = 'paksoft_project_request_draft';
@@ -289,9 +290,12 @@ export default function ProjectRequestForm({
       // or failed to load, so it never blocks the submission.
       const captchaToken = await executeReCaptcha('project_request');
 
+      const submissionId = crypto.randomUUID();
+
       const submitData = {
         ...data,
         submissionMode: 'detailed' as const,
+        attribution: getFormAttribution((data as { serviceType?: string }).serviceType),
         ...(captchaToken ? { captchaToken } : {}),
         budgetEstimate: budgetEstimate ? {
           min: budgetEstimate.minBudget,
@@ -315,7 +319,7 @@ export default function ProjectRequestForm({
       clearDraft();
 
       // Fire conversions: high-intent project request = lead + quote request.
-      trackContactFormConversion('project_request');
+      trackContactFormConversion('project_request', submissionId);
       trackQuoteConversion(
         (data as { projectType?: string }).projectType || 'project_request',
         budgetEstimate?.maxBudget,

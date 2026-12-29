@@ -86,10 +86,20 @@ export const trackGoogleAdsConversion = (
   }
 };
 
+// Submission ids already counted in this page load. A lead is counted once,
+// however many times a form's success handler runs (re-render, retry, double click).
+const countedLeads = new Set<string>();
+
 /**
- * Track contact form submission as Google Ads conversion
+ * Count one form submission as one lead: a single GA4 `generate_lead`, a single
+ * Google Ads conversion, a single Meta Lead and a single LinkedIn conversion.
+ * Pass the same `submissionId` for the same submission to make repeat calls no-ops.
  */
-export const trackContactFormConversion = (source: string = 'contact_page') => {
+export const trackContactFormConversion = (source: string = 'contact_page', submissionId?: string) => {
+  if (submissionId) {
+    if (countedLeads.has(submissionId)) return;
+    countedLeads.add(submissionId);
+  }
   trackGoogleAdsConversion(GOOGLE_ADS_CONVERSION_ID);
   trackEvent('generate_lead', {
     event_category: 'conversion',
@@ -107,20 +117,17 @@ export const trackContactFormConversion = (source: string = 'contact_page') => {
 };
 
 /**
- * Track quote request as Google Ads conversion
+ * Extra GA4 detail for a project request. It is NOT a second conversion: the
+ * lead itself is counted by trackContactFormConversion, so this sends the GA4
+ * event only (no Google Ads conversion, no Meta Lead).
  */
 export const trackQuoteConversion = (service: string, value?: number) => {
-  trackGoogleAdsConversion(GOOGLE_ADS_CONVERSION_ID, value);
   trackEvent('request_quote', {
-    event_category: 'conversion',
+    event_category: 'engagement',
     event_label: 'quote_request',
     service: service,
     value: value,
   });
-  // Facebook Pixel
-  if (typeof window !== 'undefined' && (window as any).fbq) {
-    (window as any).fbq('track', 'Lead', { content_name: service, value: value });
-  }
 };
 
 /**

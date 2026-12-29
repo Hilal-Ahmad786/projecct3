@@ -7,6 +7,7 @@ import Button from '@/components/Button'
 import ReCaptcha, { useReCaptcha } from '@/components/ReCaptcha'
 import { useTranslations, useSectionTranslations } from '@/hooks/useTranslations'
 import { trackContactFormConversion } from '@/lib/analytics'
+import { getFormAttribution } from '@/lib/attribution'
 
 // WhatsApp business number
 const WHATSAPP_NUMBER = '905525677164'
@@ -93,10 +94,11 @@ ${form.message}
       // or failed to load, so it never blocks the submission.
       const captchaToken = await executeReCaptcha('contact_form')
 
+      const submissionId = crypto.randomUUID()
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(captchaToken ? { ...form, captchaToken } : form)
+        body: JSON.stringify({ ...form, attribution: getFormAttribution(), ...(captchaToken ? { captchaToken } : {}) })
       })
 
       const result = await response.json()
@@ -115,7 +117,7 @@ ${form.message}
       }
 
       // Fire lead conversion (GA4 generate_lead + Google Ads + FB/LinkedIn)
-      trackContactFormConversion('contact_page')
+      trackContactFormConversion('contact_page', submissionId)
 
       // Send to WhatsApp if option is checked
       if (sendToWhatsApp) {

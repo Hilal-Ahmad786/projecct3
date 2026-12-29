@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { verifyCaptchaToken } from '@/lib/captcha';
+import { parseAttribution } from '@/lib/attribution-server';
 
 // Force dynamic rendering to avoid build-time Prisma issues
 export const dynamic = 'force-dynamic';
@@ -12,6 +13,7 @@ const contactFormSchema = z.object({
   phone: z.string().optional(),
   subject: z.string().min(1, 'Please select a subject'),
   message: z.string().min(10, 'Message must be at least 10 characters'),
+  attribution: z.unknown().optional(),
 });
 
 export async function POST(request: NextRequest) {
@@ -51,7 +53,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { name, email, phone, subject, message } = validationResult.data;
+    const { name, email, phone, subject, message, attribution } = validationResult.data;
 
     // Check if lead already exists, if not create one
     let lead = await getLeadByEmail(email);
@@ -74,6 +76,7 @@ export async function POST(request: NextRequest) {
       subject,
       message,
       leadId: lead.id,
+      attribution: parseAttribution(attribution),
     });
 
     // Alert the admin (bell notification + email) and confirm to the user.

@@ -5,6 +5,8 @@ import { z } from 'zod';
 import { SERVICE_LABELS } from '@/components/forms/ProjectRequestForm';
 import ReCaptcha, { useReCaptcha } from '@/components/ReCaptcha';
 import { useTranslations } from '@/hooks/useTranslations';
+import { trackContactFormConversion } from '@/lib/analytics';
+import { getFormAttribution } from '@/lib/attribution';
 
 const copy: Record<string, Record<string, string>> = {
   name: { tr: 'Adınız', en: 'Your name', de: 'Ihr Name', ar: 'اسمك', ur: 'آپ کا نام' },
@@ -44,6 +46,8 @@ export default function ShortProjectRequestForm({ prefilledService = '' }: { pre
     }
     try {
       const captchaToken = await executeReCaptcha('project_request');
+      const submissionId = crypto.randomUUID();
+      const selectedService = String(formData.get('serviceType') || initialService);
       const response = await fetch('/api/project-request', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -53,8 +57,9 @@ export default function ShortProjectRequestForm({ prefilledService = '' }: { pre
           email,
           company: String(formData.get('company') || '').trim() || undefined,
           website: website || undefined,
-          serviceType: String(formData.get('serviceType') || initialService),
+          serviceType: selectedService,
           description,
+          attribution: getFormAttribution(selectedService),
           ...(captchaToken ? { captchaToken } : {}),
         }),
       });
@@ -62,6 +67,7 @@ export default function ShortProjectRequestForm({ prefilledService = '' }: { pre
         const result = await response.json().catch(() => ({}));
         throw new Error(result.message || 'Request failed');
       }
+      trackContactFormConversion('project_request_short', submissionId);
       setSubmitted(true);
     } catch {
       setError(t('error'));

@@ -60,6 +60,16 @@ model ProjectRequest {
 
   // Project Details
   serviceType       String          // web-development, ai-solutions, etc.
+
+  // Form attribution (all optional; see src/lib/attribution.ts for consent rules)
+  landingPage    String?
+  submissionPage String?
+  service        String?
+  language       String?
+  utmSource      String?
+  utmMedium      String?
+  utmCampaign    String?
+  gclid          String?
   projectTitle      String?
   description       String          @db.Text
   goals             String?         @db.Text
@@ -141,6 +151,16 @@ model ContactMessage {
   phone       String?
   subject     String
   message     String        @db.Text
+
+  // Form attribution (all optional; see src/lib/attribution.ts for consent rules)
+  landingPage    String?
+  submissionPage String?
+  service        String?
+  language       String?
+  utmSource      String?
+  utmMedium      String?
+  utmCampaign    String?
+  gclid          String?
 
   status      MessageStatus @default(UNREAD)
   repliedAt   DateTime?
