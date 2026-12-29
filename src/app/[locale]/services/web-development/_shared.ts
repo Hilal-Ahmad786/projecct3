@@ -1,4 +1,5 @@
 import { Locale, locales, defaultLocale } from '@/lib/i18n';
+import { visibleCaseStudies } from '@/lib/portfolio-visibility';
 import { getTranslations } from '@/lib/server-i18n';
 import { getServicePageContent } from '@/lib/service-content';
 import type { ServiceDetailData } from '@/app/[locale]/services/[slug]/ServiceDetailClient';
@@ -36,7 +37,7 @@ export async function getWebDevData(locale: string) {
   const process = content.process?.length ? content.process : jsonContent?.process?.steps ?? [];
   const faqItems = content.faq?.length ? content.faq : jsonContent?.faq?.items ?? [];
   const technologies = content.technologies?.length ? content.technologies : jsonContent?.technologies?.items ?? [];
-  const portfolio = content.portfolio?.length ? content.portfolio : [];
+  const portfolio = visibleCaseStudies(content.portfolio?.length ? content.portfolio : []);
 
   const subServices = subs.map((s: any) => ({
     slug: s.slug,
