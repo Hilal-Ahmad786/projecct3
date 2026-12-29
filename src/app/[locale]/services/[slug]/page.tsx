@@ -326,6 +326,11 @@ export default async function ServicePage({ params }: PageProps) {
   );
 
   const isTurkishEcommerce = slug === 'e-commerce' && locale === 'tr';
+  // These pages render their own bodies and do not show the FAQ section, so FAQ structured data
+  // here would describe content visitors cannot see. Emit it only where the questions are visible.
+  const FAQ_NOT_SHOWN_ON_PAGE =
+    (locale === 'tr' && (slug === 'seo' || slug === 'google-search-ads' || slug === 'e-commerce')) ||
+    (slug === 'corporate-website-design' && (locale === 'tr' || locale === 'en'));
   // Turkish custom overviews publish localized URLs (/tr/hizmetler/...) in JSON-LD, matching the canonical.
   const localizedServiceUrl = `${baseUrl}/${locale}${localizeFullPath(`/services/${slug}`, locale)}`;
   const breadcrumbItems = [
@@ -374,7 +379,7 @@ export default async function ServicePage({ params }: PageProps) {
         url={isTurkishEcommerce || isTurkishEcommerceSeo || isTurkishIkas || isTurkishShopify || isTurkishMdService || isTurkishGoogleAds || isTurkishGoogleSearchAds || isTurkishGoogleShopping || isTurkishMetaAds || isTurkishFacebookAds || isTurkishEngine || isTurkishPerformanceMax ? localizedServiceUrl : `${baseUrl}/${locale}/services/${slug}`}
       />
       <BreadcrumbJsonLd items={breadcrumbItems} />
-      {isTurkishIkas ? <FAQJsonLd faqs={IKAS_TR_FAQ} /> : isTurkishShopify ? <FAQJsonLd faqs={SHOPIFY_TR_FAQ.map(([question, answer]) => ({ question, answer }))} /> : !isTurkishMdService && !isTurkishTechnicalSeo && !isTurkishEcommerceSeo && !isTurkishGoogleAds && !isTurkishGoogleShopping && !isTurkishMetaAds && !isTurkishFacebookAds && !isTurkishEngine && !isTurkishPerformanceMax && faq.length > 0 && <FAQJsonLd faqs={faq} />}
+      {isTurkishIkas ? <FAQJsonLd faqs={IKAS_TR_FAQ} /> : isTurkishShopify ? <FAQJsonLd faqs={SHOPIFY_TR_FAQ.map(([question, answer]) => ({ question, answer }))} /> : !isTurkishMdService && !isTurkishTechnicalSeo && !isTurkishEcommerceSeo && !isTurkishGoogleAds && !isTurkishGoogleShopping && !isTurkishMetaAds && !isTurkishFacebookAds && !isTurkishEngine && !isTurkishPerformanceMax && !FAQ_NOT_SHOWN_ON_PAGE && faq.length > 0 && <FAQJsonLd faqs={faq} />}
 
       {/* Rich animated client component */}
       <ServiceDetailClient engineHero={engine?.hero} service={serviceData} showSections={isTurkishShopify || isTurkishMdService || isTurkishSeo || isTurkishTechnicalSeo || isTurkishEcommerceSeo || isTurkishGoogleAds || isTurkishGoogleSearchAds || isTurkishGoogleShopping || isTurkishMetaAds || isTurkishFacebookAds || isTurkishEngine || isTurkishPerformanceMax ? ['hero'] : undefined} heroArt={isTurkishEngine ? engine!.heroArt : isTurkishFacebookAds ? <FacebookAdsScene /> : isTurkishMetaAds ? <MetaAdsScene /> : isTurkishPerformanceMax ? <PerformanceMaxScene /> : isTurkishGoogleShopping ? <GoogleShoppingScene /> : isTurkishGoogleSearchAds ? <TargetBullseyeScene badge="Hedef sorgu" /> : isTurkishGoogleAds ? <GoogleAdsHubScene /> : isTurkishTechnicalSeo ? <TechnicalSeoScene /> : isTurkishEcommerceSeo ? <EcommerceSeoScene /> : isTurkishShopify ? <ShopifyScene /> : isTurkishMarketplace ? <MarketplaceScene /> : isTurkishMdService ? <CustomEcommerceScene /> : undefined} />
