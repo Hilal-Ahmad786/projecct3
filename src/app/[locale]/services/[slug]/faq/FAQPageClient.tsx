@@ -184,7 +184,7 @@ export default function FAQPageClient({
                     <button
                       onClick={() => setOpenIndex(openIndex === index ? null : index)}
                       aria-expanded={openIndex === index}
-                      aria-controls={isIkasTurkish ? `ikas-faq-answer-${index}` : undefined}
+                      aria-controls={isIkasTurkish ? `ikas-faq-answer-${index}` : `faq-answer-${index}`}
                       className={`${isIkasTurkish ? 'w-full flex min-w-0 items-start gap-4 p-4 text-left group hover:bg-gray-50 transition-colors sm:gap-6 sm:p-8' : 'w-full flex items-start gap-6 p-8 text-left group hover:bg-gray-50 transition-colors'} ${isIkasTurkish ? 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-heritage-turquoise focus-visible:outline-offset-2' : ''}`}
                     >
                       {/* Question Number with Bounce Animation */}
@@ -243,39 +243,21 @@ export default function FAQPageClient({
                           </div>
                         </div>
                       </div>
-                    ) : <AnimatePresence>
-                      {openIndex === index && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
-                          className="overflow-hidden"
-                        >
+                    ) : (
+                      // Every answer is always in the HTML (so crawlers and no-JS readers get all of
+                      // them); a closed answer is only collapsed to zero height and hidden from
+                      // assistive tech.
+                      <div id={`faq-answer-${index}`} aria-hidden={openIndex !== index} className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${openIndex === index ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
+                        <div className="min-h-0 overflow-hidden">
                           <div className="px-8 pb-8">
-                            <motion.div
-                              initial={{ y: -20, opacity: 0 }}
-                              animate={{ y: 0, opacity: 1 }}
-                              exit={{ y: -20, opacity: 0 }}
-                              transition={{ duration: 0.3, delay: 0.1 }}
-                              className="relative pl-14"
-                            >
-                              {/* Accent Line */}
-                              <motion.div
-                                initial={{ height: 0 }}
-                                animate={{ height: '100%' }}
-                                transition={{ duration: 0.4, delay: 0.2 }}
-                                className="absolute left-0 top-0 w-px"
-                                style={{ backgroundColor: accentColor }}
-                              />
-                              <p className="text-gray-500 leading-relaxed pl-6">
-                                {item.answer}
-                              </p>
-                            </motion.div>
+                            <div className="relative pl-14">
+                              <div aria-hidden="true" className="absolute left-0 top-0 h-full w-px" style={{ backgroundColor: accentColor }} />
+                              <p className="text-gray-500 leading-relaxed pl-6">{item.answer}</p>
+                            </div>
                           </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>}
+                        </div>
+                      </div>
+                    )}
                   </motion.div>
                 ))}
               </div>
