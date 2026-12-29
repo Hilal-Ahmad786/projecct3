@@ -30,7 +30,10 @@ for (const slug of SLUGS) {
     translations: { create: (f.translations || []).map((t) => ({
       locale: t.locale, name: t.name, shortDescription: t.shortDescription, fullDescription: t.fullDescription,
       features: t.features, benefits: t.benefits, content: t.content ?? null,
-      metaTitle: t.metaTitle ?? null, metaDescription: t.metaDescription ?? null,
+      // English is served from the base row today, with the file's top-level meta text, so the
+      // English translation row carries that same text. Other languages use their own meta text.
+      metaTitle: (t.locale === 'en' ? f.metaTitle : null) ?? t.metaTitle ?? null,
+      metaDescription: (t.locale === 'en' ? f.metaDescription : null) ?? t.metaDescription ?? null,
     })) },
   };
   if (!apply) { console.log(`${slug}: would create 1 service + ${data.translations.create.length} translations (${data.translations.create.map((t) => t.locale).join(',')})`); continue; }
