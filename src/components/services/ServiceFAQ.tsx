@@ -26,6 +26,8 @@ export default function ServiceFAQ({ faq }: { faq: ServiceData['faq'] }) {
                         >
                             <button
                                 onClick={() => setOpenIndex(openIndex === index ? null : index)}
+                                aria-expanded={openIndex === index}
+                                aria-controls={`faq-answer-${index}`}
                                 className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-gray-50 transition-colors"
                             >
                                 <span className="font-medium text-gray-900">{item.question}</span>
@@ -34,20 +36,17 @@ export default function ServiceFAQ({ faq }: { faq: ServiceData['faq'] }) {
                                         }`}
                                 />
                             </button>
-                            <AnimatePresence>
-                                {openIndex === index && (
-                                    <motion.div
-                                        initial={{ height: 0, opacity: 0 }}
-                                        animate={{ height: 'auto', opacity: 1 }}
-                                        exit={{ height: 0, opacity: 0 }}
-                                        transition={{ duration: 0.3 }}
-                                    >
-                                        <div className="px-6 pb-4 text-gray-600 leading-relaxed border-t border-gray-100 pt-4">
-                                            {item.answer}
-                                        </div>
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
+                            <div
+                                id={`faq-answer-${index}`}
+                                aria-hidden={openIndex !== index}
+                                className={`grid transition-[grid-template-rows] duration-300 ${openIndex === index ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+                            >
+                                <div className="min-h-0 overflow-hidden">
+                                    <div className="px-6 pb-4 text-gray-600 leading-relaxed border-t border-gray-100 pt-4">
+                                        {item.answer}
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     ))}
                 </div>

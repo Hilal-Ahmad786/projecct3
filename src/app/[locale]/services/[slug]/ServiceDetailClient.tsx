@@ -1235,6 +1235,7 @@ function FAQSection({ faq }: { faq: FAQItem[] }) {
                 <button
                   onClick={() => setOpenIndex(isOpen ? null : index)}
                   aria-expanded={isOpen}
+                  aria-controls={`faq-answer-${index}`}
                   className="w-full flex items-center justify-between gap-4 p-4 sm:p-5 text-start hover:bg-gray-50/60 transition-colors"
                 >
                   <span className={`font-medium text-base sm:text-lg transition-colors ${
@@ -1248,20 +1249,19 @@ function FAQSection({ faq }: { faq: FAQItem[] }) {
                     <PlusIcon className="w-5 h-5 text-gray-400 flex-shrink-0" />
                   )}
                 </button>
-                <AnimatePresence>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      <div className="px-4 sm:px-5 pb-5 text-sm sm:text-base text-gray-600 leading-relaxed border-t border-heritage-turquoise/10 pt-4">
-                        {item.answer}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {/* Answers stay in the HTML when closed (collapsed with a grid-rows
+                    transition) so search engines and screen readers can read them. */}
+                <div
+                  id={`faq-answer-${index}`}
+                  aria-hidden={!isOpen}
+                  className={`grid transition-[grid-template-rows] duration-300 ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+                >
+                  <div className="min-h-0 overflow-hidden">
+                    <div className="px-4 sm:px-5 pb-5 text-sm sm:text-base text-gray-600 leading-relaxed border-t border-heritage-turquoise/10 pt-4">
+                      {item.answer}
+                    </div>
+                  </div>
+                </div>
               </div>
             );
           })}
