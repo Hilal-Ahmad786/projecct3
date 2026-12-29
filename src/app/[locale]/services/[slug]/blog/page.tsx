@@ -6,7 +6,6 @@ import { FacebookAdsTurkishPage, getFacebookAdsMeta, getFacebookAdsSocialMeta } 
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { Locale, locales, defaultLocale } from '@/lib/i18n';
-import { generateAlternateLinks } from '@/lib/seo';
 import { localizeFullPath } from '@/lib/routes';
 import BlogPageClient from './BlogPageClient';
 import { getServiceData, baseUrl } from '../_shared';
@@ -19,6 +18,7 @@ import MarketplaceTurkishPage, { getMarketplaceMeta } from '@/components/e-comme
 import TechnicalSeoTurkishPage, { getTechnicalSeoMeta, getTechnicalSeoSocialMeta } from '@/components/services/TechnicalSeoTurkishPage';
 import SeoTurkishPage, { getSeoTurkishMeta, getSeoTurkishSocialMeta } from '@/components/services/SeoTurkishPage';
 import EcommerceSeoTurkishPage, { getEcommerceSeoTurkishMeta, getEcommerceSeoTurkishSocialMeta } from '@/components/services/EcommerceSeoTurkishPage';
+import { isNoindexServiceBlog, serviceBlogAlternates } from '@/data/noindexServiceBlogs';
 import { GoogleAdsTurkishPage, getGoogleAdsMeta, getGoogleAdsSocialMeta } from '@/components/services/GoogleAdsTurkishPage';
 import { GoogleSearchAdsTurkishPage, getGoogleSearchAdsMeta, getGoogleSearchAdsSocialMeta } from '@/components/services/GoogleSearchAdsTurkishPage';
 import { GoogleShoppingTurkishPage, getGoogleShoppingMeta, getGoogleShoppingSocialMeta } from '@/components/services/GoogleShoppingTurkishPage';
@@ -71,9 +71,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     ...(slug === 'e-commerce' && validLocale === 'tr' ? getEcommerceTurkishSocialMeta('blog', `${baseUrl}/${validLocale}${localizedPath}`) : {}),
     ...(slug === 'ikas-development' && validLocale === 'tr' ? { openGraph: { type: 'website', title: customMeta?.title, description: customMeta?.description, url: `${baseUrl}/${validLocale}${localizedPath}`, siteName: 'PakSoft', locale: 'tr_TR' }, twitter: { card: 'summary', title: customMeta?.title, description: customMeta?.description } } : {}),
     ...(slug === 'shopify-development' && validLocale === 'tr' ? { openGraph: { type: 'website' as const, title: customMeta?.title, description: customMeta?.description, url: `${baseUrl}/${validLocale}${localizedPath}`, siteName: 'PakSoft', locale: 'tr_TR', images: ['/images/blog/shopify/shopify-magaza-kurulumu-hazirlik-kapak.webp'] }, twitter: { card: 'summary_large_image' as const, title: customMeta?.title, description: customMeta?.description, images: ['/images/blog/shopify/shopify-magaza-kurulumu-hazirlik-kapak.webp'] } } : {}),
+    ...(isNoindexServiceBlog(slug, validLocale) ? { robots: { index: false, follow: true } } : {}),
     alternates: slug === 'ikas-development' && validLocale === 'tr'
       ? { canonical: `${baseUrl}/${validLocale}${localizedPath}` }
-      : { canonical: `${baseUrl}/${validLocale}${localizedPath}`, languages: generateAlternateLinks(path) },
+      : {
+          canonical: `${baseUrl}/${validLocale}${localizedPath}`,
+          // Noindex blog pages get no hreflang and are never listed as alternates.
+          languages: serviceBlogAlternates(
+            slug,
+            validLocale,
+            (l) => `${baseUrl}/${l}${localizeFullPath(path, l)}`,
+            () => `${baseUrl}/${defaultLocale}${localizeFullPath(path, defaultLocale)}`,
+          ),
+        },
   };
 }
 
