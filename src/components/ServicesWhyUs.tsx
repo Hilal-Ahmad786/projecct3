@@ -21,7 +21,7 @@ type Copy = {
 };
 
 // Plain statements about how we work. No invented figures, scores or guarantees.
-const COPY: Record<'tr' | 'en' | 'de', Copy> = {
+const COPY: Record<'tr' | 'en' | 'de' | 'ar' | 'ur', Copy> = {
   en: {
     eyebrow: 'How we work',
     title: 'How We Work with',
@@ -70,12 +70,44 @@ const COPY: Record<'tr' | 'en' | 'de', Copy> = {
       { title: 'Ein Team, viele Bereiche', description: 'Web, Mobile, KI, DevOps und Marketing in einem Team, mit weniger Übergaben und Lücken.' },
     ],
   },
+  ar: {
+    eyebrow: 'كيف نعمل',
+    title: 'كيف نعمل مع',
+    accent: 'PakSoft',
+    subtitle: 'ثمانية مبادئ عمل نطبقها في كل مشروع.',
+    items: [
+      { title: 'نطاق واضح', description: 'نتفق معًا على النطاق والمخرجات والمراحل قبل بدء العمل.' },
+      { title: 'تسليم مخطط', description: 'دورات عمل قصيرة وتسليمات منتظمة تُبقي التقدم ظاهرًا في كل مرحلة.' },
+      { title: 'الأمان في التصميم', description: 'المصادقة والتفويض وحماية البيانات جزء من التصميم منذ البداية، ويُناقش الالتزام باللائحة الأوروبية لحماية البيانات (GDPR) ومتطلبات حماية البيانات المحلية ضمن النطاق.' },
+      { title: 'تواصل مفتوح', description: 'نشارككم التقدم والأسئلة المفتوحة بانتظام، وتعرفون دائمًا مع من تتحدثون وعبر أي قناة.' },
+      { title: 'بنية تقنية مناسبة', description: 'نختار البنية التقنية بحسب النمو الذي تحتاجونه فعلًا، ونتجنب إضافة تعقيد لن تستخدموه.' },
+      { title: 'دعم بعد الإطلاق', description: 'يُحدَّد نطاق الصيانة والدعم بعد الإطلاق بشكل منفصل وكتابيًا.' },
+      { title: 'أهداف قابلة للقياس', description: 'نحدد مسبقًا ما الذي سيُقاس. لا نعد بنتائج، بل نتفق معًا على كيفية تقييم التقدم.' },
+      { title: 'فريق واحد ومجالات متعددة', description: 'الويب والجوال والذكاء الاصطناعي وDevOps والتسويق في فريق واحد، مما يقلل التسليمات المتبادلة والفجوات.' },
+    ],
+  },
+  ur: {
+    eyebrow: 'ہم کیسے کام کرتے ہیں',
+    title: 'PakSoft میں ہم',
+    accent: 'کیسے کام کرتے ہیں',
+    subtitle: 'آٹھ اصولِ کار جو ہم ہر پروجیکٹ میں اپناتے ہیں۔',
+    items: [
+      { title: 'واضح دائرہ کار', description: 'کام شروع کرنے سے پہلے ہم دائرہ کار، ڈیلیوریبلز اور مراحل آپ کے ساتھ مل کر طے کرتے ہیں۔' },
+      { title: 'منصوبہ بند ڈیلیوری', description: 'مختصر اسپرنٹس اور باقاعدہ ڈیلیوریز سے ہر مرحلے پر پیش رفت نظر آتی رہتی ہے۔' },
+      { title: 'ڈیزائن میں سیکیورٹی', description: 'تصدیق، اجازت اور ڈیٹا کا تحفظ شروع ہی سے ڈیزائن کا حصہ ہوتے ہیں؛ GDPR اور مقامی ڈیٹا تحفظ کے تقاضے دائرہ کار میں زیرِ بحث آتے ہیں۔' },
+      { title: 'کھلی بات چیت', description: 'ہم پیش رفت اور زیرِ غور سوالات باقاعدگی سے شیئر کرتے ہیں، اور آپ کو ہمیشہ معلوم ہوتا ہے کہ کس سے اور کس ذریعے سے بات کرنی ہے۔' },
+      { title: 'موزوں فن تعمیر', description: 'ہم فن تعمیر اس ترقی کے مطابق چنتے ہیں جس کی آپ کو واقعی ضرورت ہے، اور ایسی پیچیدگی نہیں بڑھاتے جو آپ استعمال نہیں کریں گے۔' },
+      { title: 'لانچ کے بعد سپورٹ', description: 'لانچ کے بعد دیکھ بھال اور سپورٹ کا دائرہ الگ اور تحریری طور پر طے کیا جاتا ہے۔' },
+      { title: 'قابلِ پیمائش اہداف', description: 'کیا ناپا جائے گا، یہ ہم پہلے سے طے کرتے ہیں۔ ہم نتائج کا وعدہ نہیں کرتے؛ پیش رفت کو پرکھنے کا طریقہ مل کر طے کرتے ہیں۔' },
+      { title: 'ایک ٹیم، کئی شعبے', description: 'ویب، موبائل، اے آئی، DevOps اور مارکیٹنگ ایک ہی ٹیم میں، تاکہ ہینڈ آف اور خلا کم ہوں۔' },
+    ],
+  },
 };
 
 const ICONS = [TrophyIcon, BoltIcon, ShieldCheckIcon, ChatBubbleLeftRightIcon, ArrowTrendingUpIcon, ClockIcon, StarIcon, UserGroupIcon];
 
 export default function ServicesWhyUs({ locale = 'en' }: { locale?: string }) {
-  const copy = COPY[(locale === 'tr' || locale === 'de') ? locale : 'en'];
+  const copy = COPY[(locale === 'tr' || locale === 'de' || locale === 'ar' || locale === 'ur') ? locale : 'en'];
   return (
     <section className="py-24 bg-gray-950 text-white">
       <div className="container mx-auto px-4">
