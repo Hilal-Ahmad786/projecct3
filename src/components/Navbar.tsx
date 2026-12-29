@@ -3,6 +3,7 @@ import { engineHasBlog, isEngineSlug } from '@/lib/engine-services';
 
 import Link from '@/components/IntentLink';
 import { servicesByCategory, type ServiceEntry } from '@/data/serviceHierarchy';
+import { MAIN_MENU, MENU_GROUP_NAMES, MENU_ITEM_LABELS, ALL_SERVICES_LABEL, type MenuLocale } from '@/data/mainMenu';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import {
@@ -890,7 +891,7 @@ export default function Navbar() {
   const [languageOpen, setLanguageOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
-  const [mobileActiveCat, setMobileActiveCat] = useState('webSoftware');
+  const [mobileActiveCat, setMobileActiveCat] = useState('');
   const [mobileSearchQuery, setMobileSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState<string>('webSoftware');
   const [searchQuery, setSearchQuery] = useState('');
@@ -971,6 +972,19 @@ export default function Navbar() {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  // Escape closes the services menu (desktop) and returns focus to its button
+  useEffect(() => {
+    if (!servicesOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setServicesOpen(false);
+        servicesRef.current?.querySelector<HTMLElement>('button[aria-controls="services-menu"]')?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [servicesOpen]);
 
   // Standard Links (without services - it's handled separately)
   // Uses localizeFullPath for URL path localization
@@ -1081,6 +1095,8 @@ export default function Navbar() {
                 <li className="relative" ref={servicesRef}>
                   <button
                     onClick={() => { setServicesOpen(!servicesOpen); setSearchQuery(''); }}
+                    aria-expanded={servicesOpen}
+                    aria-controls="services-menu"
                     className={`
                       flex items-center gap-1 text-sm font-medium tracking-wide transition-colors duration-250
                       ${inServices
@@ -1096,137 +1112,50 @@ export default function Navbar() {
                     <div className="absolute -bottom-1 left-0 w-full h-0.5 bg-gray-900" />
                   )}
 
-                  {/* Mega Menu — Bento Grid Layout */}
-                  {servicesOpen && (
-                    <div className="fixed top-20 left-1/2 -translate-x-1/2 w-[95vw] md:w-[90vw] lg:w-[1080px] xl:w-[1260px] bg-white border border-gray-200/70 rounded-2xl shadow-2xl z-50 flex flex-col overflow-hidden" style={{ maxHeight: 'calc(100vh - 6rem)' }}>
-
-                      {/* Header & Search */}
-                      <div className={`flex items-end justify-between gap-6 px-8 pt-6 pb-5 border-b border-gray-100 bg-gray-50/60 flex-shrink-0 ${dir === 'rtl' ? 'flex-row-reverse' : ''}`}>
-                        <div>
-                          <h2 className="text-lg font-semibold text-gray-900">{t('services')}</h2>
-                          <p className="text-sm text-gray-500 mt-0.5">{tServices('subtitle') as string}</p>
+                  {/* Simplified services menu: 4 groups, 16 items. Always rendered
+                      (hidden with CSS when closed) so the links exist in the
+                      server-rendered HTML. */}
+                  <div
+                    id="services-menu"
+                    hidden={!servicesOpen}
+                    className="fixed top-20 left-1/2 -translate-x-1/2 w-[95vw] lg:w-[960px] bg-white border border-gray-200/70 rounded-xl shadow-2xl z-50 overflow-hidden"
+                    dir={dir}
+                  >
+                    <div className="grid grid-cols-4 gap-x-8 px-8 pt-7 pb-6">
+                      {MAIN_MENU.map(group => (
+                        <div key={group.key}>
+                          <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-heritage-turquoise mb-3">
+                            {MENU_GROUP_NAMES[group.key][locale as MenuLocale]}
+                          </h3>
+                          <ul className="flex flex-col">
+                            {group.items.map(slug => (
+                              <li key={slug}>
+                                <Link
+                                  href={getServicePath(slug)}
+                                  prefetch={false}
+                                  {...intent(getServicePath(slug))}
+                                  onClick={handleLinkClick}
+                                  className="block py-2 text-[14px] text-gray-700 hover:text-heritage-turquoise focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-turquoise rounded-sm transition-colors"
+                                >
+                                  {MENU_ITEM_LABELS[slug][locale as MenuLocale]}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
                         </div>
-                        <div className="relative flex-shrink-0 w-64 xl:w-72">
-                          <MagnifyingGlassIcon className={`absolute ${dir === 'rtl' ? 'right-3.5' : 'left-3.5'} top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none`} />
-                          <input
-                            type="text"
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            placeholder={tServices('searchPlaceholder') as string}
-                            className={`w-full bg-white rounded-full py-2.5 ${dir === 'rtl' ? 'pr-10 pl-4' : 'pl-10 pr-4'} border border-gray-200 focus:border-accent-emerald focus:ring-1 focus:ring-accent-emerald outline-none transition-all text-sm placeholder:text-gray-400`}
-                          />
-                        </div>
-                      </div>
-
-                      {/* Category tabs */}
-                      <div className={`flex gap-1.5 px-5 pt-4 pb-3 overflow-x-auto flex-shrink-0 border-b border-gray-100 bg-white ${dir === 'rtl' ? 'flex-row-reverse' : ''}`}>
-                        {Object.entries(serviceCategories).map(([catKey, cat]) => {
-                          const CatIcon = cat.icon;
-                          const isActive = activeMegaCat === catKey && !searchQuery.trim();
-                          const count = cat.services.reduce((n, s) => n + 1 + (s.children?.length || 0), 0);
-                          return (
-                            <button
-                              key={catKey}
-                              onClick={() => { setActiveMegaCat(catKey); setSearchQuery(''); }}
-                              className={`flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all border ${isActive ? 'bg-heritage-turquoise text-white border-heritage-turquoise shadow-sm' : 'bg-white text-gray-600 border-gray-200 hover:border-heritage-turquoise hover:text-heritage-turquoise'}`}
-                            >
-                              <CatIcon className="w-4 h-4" />
-                              {tServices(cat.key)}
-                              <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-gray-100 text-gray-500'}`}>{count}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-
-                      {/* Full catalog — all groups, all services */}
-                      <div className="overflow-y-auto flex-1 p-6 scrollbar-thin">
-                        {(() => {
-                          const q = searchQuery.trim().toLowerCase();
-                          const svcLabel = (slug: string) => String(tServices(`services.${slug}`)).toLowerCase();
-                          const matches = (slug: string) => slug.replace(/-/g, ' ').includes(q) || svcLabel(slug).includes(q);
-                          const cats = q
-                            ? Object.entries(serviceCategories)
-                            : Object.entries(serviceCategories).filter(([k]) => k === activeMegaCat);
-                          const rendered = cats.map(([catKey, cat]) => {
-                            const groups = (q
-                              ? cat.services
-                                  .map(s => {
-                                    const kids = (s.children || []).filter(matches);
-                                    const self = matches(s.slug);
-                                    if (!self && kids.length === 0) return null;
-                                    return { slug: s.slug, children: self && kids.length === 0 ? (s.children || []) : kids };
-                                  })
-                                  .filter(Boolean) as { slug: string; children: string[] }[]
-                              : cat.services.map(s => ({ slug: s.slug, children: s.children || [] })));
-                            if (groups.length === 0) return null;
-                            return (
-                              <div key={catKey} className="mb-8 last:mb-0">
-                                {q && (
-                                  <div className={`flex items-center gap-2 mb-3 ${dir === 'rtl' ? 'flex-row-reverse' : ''}`}>
-                                    <span className="text-[11px] font-bold uppercase tracking-widest text-heritage-turquoise">{tServices(cat.key)}</span>
-                                    <span className="h-px flex-1 bg-gray-100" />
-                                  </div>
-                                )}
-                                <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-6">
-                                  {/* prefetch={false}: the mega menu renders ~270 service links at once;
-                                     prefetching them all on open is pure server load. */}
-                                  {groups.map(group => (
-                                    <div key={group.slug}>
-                                      <Link
-                                        href={getServicePath(group.slug)}
-                                        prefetch={false}
-                                        {...intent(getServicePath(group.slug))}
-                                        onClick={handleLinkClick}
-                                        className={`block font-semibold text-[13px] text-gray-900 mb-2 ${dir === 'rtl' ? 'border-r-2 border-l-0 pr-2' : 'border-l-2 pl-2'} border-heritage-turquoise hover:text-heritage-turquoise transition-colors leading-tight`}
-                                      >
-                                        {tServices(`services.${group.slug}`)}
-                                      </Link>
-                                      {group.children.length > 0 && (
-                                        <ul className="flex flex-col gap-1">
-                                          {group.children.map(childSlug => (
-                                            <li key={childSlug}>
-                                              <Link
-                                                href={getServicePath(childSlug)}
-                                                prefetch={false}
-                                                {...intent(getServicePath(childSlug))}
-                                                onClick={handleLinkClick}
-                                                className="text-[12px] text-gray-500 hover:text-heritage-turquoise transition-colors leading-snug block"
-                                              >
-                                                {tServices(`services.${childSlug}`)}
-                                              </Link>
-                                            </li>
-                                          ))}
-                                        </ul>
-                                      )}
-                                    </div>
-                                  ))}
-                                </div>
-                              </div>
-                            );
-                          });
-                          const any = rendered.some(r => r !== null);
-                          return any ? rendered : (
-                            <div className="text-center py-10 text-sm text-gray-400">{tServices('noResults') as string}</div>
-                          );
-                        })()}
-                      </div>
-
-                      {/* Bottom bar */}
-                      <div className={`flex items-center justify-between px-8 py-3.5 border-t border-gray-100 bg-gray-50/50 flex-shrink-0 ${dir === 'rtl' ? 'flex-row-reverse' : ''}`}>
-                        <p className="text-xs text-gray-400 font-mono">{tServices('exploreAll') as string}</p>
-                        <Link
-                          href={`/${locale}/services`}
-                          onClick={handleLinkClick}
-                          className={`flex items-center gap-1 text-xs font-semibold text-accent-emerald hover:underline ${dir === 'rtl' ? 'flex-row-reverse' : ''}`}
-                        >
-                          {tServices('viewAll')}
-                          <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                          </svg>
-                        </Link>
-                      </div>
+                      ))}
                     </div>
-                  )}
+                    <div className="border-t border-gray-100 bg-gray-50/60 px-8 py-3">
+                      <Link
+                        href={`/${locale}${localizeFullPath('/services', locale)}`}
+                        onClick={handleLinkClick}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-900 hover:text-heritage-turquoise focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-turquoise rounded-sm"
+                      >
+                        {ALL_SERVICES_LABEL[locale as MenuLocale]}
+                        <span aria-hidden="true">{dir === 'rtl' ? '←' : '→'}</span>
+                      </Link>
+                    </div>
+                  </div>
                 </li>
               )}
 
@@ -1454,6 +1383,8 @@ export default function Navbar() {
                   <li>
                     <button
                       onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+                      aria-expanded={mobileServicesOpen}
+                      aria-controls="mobile-services-panel"
                       className={`
                         w-full flex items-center justify-between px-4 py-3 text-sm font-medium transition-colors border-l-2
                         ${inServices
@@ -1466,122 +1397,47 @@ export default function Navbar() {
                       <ChevronDownIcon className={`h-4 w-4 transition-transform ${mobileServicesOpen ? 'rotate-180' : ''}`} />
                     </button>
 
-                    {mobileServicesOpen && (
-                      <div className="mt-3 space-y-3 pb-4">
-                        {/* Search — same behavior as the desktop mega menu */}
-                        <div className="relative">
-                          <MagnifyingGlassIcon className={`absolute ${dir === 'rtl' ? 'right-3' : 'left-3'} top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none`} />
-                          <input
-                            type="text"
-                            value={mobileSearchQuery}
-                            onChange={(e) => setMobileSearchQuery(e.target.value)}
-                            placeholder={tServices('searchPlaceholder') as string}
-                            className={`w-full bg-white rounded-full py-2 ${dir === 'rtl' ? 'pr-9 pl-3' : 'pl-9 pr-3'} border border-gray-200 focus:border-accent-emerald focus:ring-1 focus:ring-accent-emerald outline-none transition-all text-sm placeholder:text-gray-400`}
-                          />
-                        </div>
-
-                        {/* Category pills */}
-                        {!mobileSearchQuery.trim() && (
-                          <div className="grid grid-cols-2 gap-1 pb-1">
-                            {Object.entries(serviceCategories).map(([catKey, cat]) => {
-                              const CatIcon = cat.icon;
-                              const isActive = mobileActiveCat === catKey;
-                              const count = cat.services.reduce((n, s) => n + 1 + (s.children?.length || 0), 0);
-                              return (
-                                <button
-                                  key={catKey}
-                                  onClick={() => setMobileActiveCat(catKey)}
-                                  className={`flex items-center justify-center gap-1 px-2 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all border ${isActive ? 'bg-heritage-turquoise text-white border-heritage-turquoise shadow-sm' : 'bg-white text-gray-600 border-gray-200'}`}
-                                >
-                                  <CatIcon className="w-3.5 h-3.5" />
-                                  {tServices(cat.key)}
-                                  <span className={`text-[10px] font-bold px-1 py-0.5 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-gray-100 text-gray-500'}`}>{count}</span>
-                                </button>
-                              );
-                            })}
+                    <div id="mobile-services-panel" hidden={!mobileServicesOpen} className="mt-2 pb-3">
+                      {MAIN_MENU.map(group => {
+                        const isOpen = mobileActiveCat === group.key;
+                        return (
+                          <div key={group.key} className="border-b border-gray-100 last:border-b-0">
+                            <button
+                              type="button"
+                              onClick={() => setMobileActiveCat(isOpen ? '' : group.key)}
+                              aria-expanded={isOpen}
+                              aria-controls={`mobile-group-${group.key}`}
+                              className="w-full flex items-center justify-between min-h-[44px] px-4 text-sm font-semibold text-gray-800"
+                            >
+                              {MENU_GROUP_NAMES[group.key][locale as MenuLocale]}
+                              <ChevronDownIcon className={`h-4 w-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                            </button>
+                            <ul id={`mobile-group-${group.key}`} hidden={!isOpen} className="pb-2">
+                              {group.items.map(slug => (
+                                <li key={slug}>
+                                  <Link
+                                    href={getServicePath(slug)}
+                                    prefetch={false}
+                                    onClick={handleLinkClick}
+                                    className="flex items-center min-h-[44px] px-8 text-sm text-gray-600 hover:text-gray-900"
+                                  >
+                                    {MENU_ITEM_LABELS[slug][locale as MenuLocale]}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
                           </div>
-                        )}
-
-                        {/* Catalog — parents with children, desktop mega-menu styling */}
-                        {(() => {
-                          const q = mobileSearchQuery.trim().toLowerCase();
-                          const svcLabel = (slug: string) => String(tServices(`services.${slug}`)).toLowerCase();
-                          const matchesQ = (slug: string) => slug.replace(/-/g, ' ').includes(q) || svcLabel(slug).includes(q);
-                          const cats = q
-                            ? Object.entries(serviceCategories)
-                            : Object.entries(serviceCategories).filter(([k]) => k === mobileActiveCat);
-                          return cats.map(([catKey, cat]) => {
-                            const groups = (q
-                              ? cat.services
-                                  .map(s => {
-                                    const kids = (s.children || []).filter(matchesQ);
-                                    const self = matchesQ(s.slug);
-                                    if (!self && kids.length === 0) return null;
-                                    return { slug: s.slug, children: self && kids.length === 0 ? (s.children || []) : kids };
-                                  })
-                                  .filter(Boolean) as { slug: string; children: string[] }[]
-                              : cat.services.map(s => ({ slug: s.slug, children: s.children || [] })));
-                            if (groups.length === 0) return null;
-                            return (
-                              <div key={catKey}>
-                                {q && (
-                                  <div className={`flex items-center gap-2 mb-3 ${dir === 'rtl' ? 'flex-row-reverse' : ''}`}>
-                                    <span className="text-[11px] font-bold uppercase tracking-widest text-heritage-turquoise">{tServices(cat.key)}</span>
-                                    <span className="h-px flex-1 bg-gray-100" />
-                                  </div>
-                                )}
-                                <div className="columns-2 gap-x-4">
-                                {/* prefetch={false}: the mega menu renders ~270 service links at once;
-                                   prefetching them all on open is pure server load. */}
-                                {groups.map(group => (
-                                  <div key={group.slug} className="break-inside-avoid mb-4">
-                                    <Link
-                                      href={getServicePath(group.slug)}
-                                      prefetch={false}
-                                      {...intent(getServicePath(group.slug))}
-                                      onClick={handleLinkClick}
-                                      className={`block py-1 font-semibold text-[13px] text-gray-900 mb-1 ${dir === 'rtl' ? 'border-r-2 border-l-0 pr-2' : 'border-l-2 pl-2'} border-heritage-turquoise hover:text-heritage-turquoise transition-colors leading-tight`}
-                                    >
-                                      {tServices(`services.${group.slug}`)}
-                                    </Link>
-                                    {group.children.length > 0 && (
-                                      <ul className={`flex flex-col gap-1 ${dir === 'rtl' ? 'pr-2.5' : 'pl-2.5'}`}>
-                                        {group.children.map(childSlug => (
-                                          <li key={childSlug}>
-                                            <Link
-                                              href={getServicePath(childSlug)}
-                                              prefetch={false}
-                                              {...intent(getServicePath(childSlug))}
-                                              onClick={handleLinkClick}
-                                              className="text-[13px] text-gray-500 hover:text-heritage-turquoise transition-colors leading-snug block py-1.5"
-                                            >
-                                              {tServices(`services.${childSlug}`)}
-                                            </Link>
-                                          </li>
-                                        ))}
-                                      </ul>
-                                    )}
-                                  </div>
-                                ))}
-                                </div>
-                              </div>
-                            );
-                          });
-                        })()}
-
-                        {/* View All */}
-                        <Link
-                          href={`/${locale}/services`}
-                          onClick={() => setOpen(false)}
-                          className="flex items-center gap-2 text-sm font-medium text-white bg-gray-900 px-4 py-2.5 mt-3 rounded-lg hover:bg-gray-800 transition-colors"
-                        >
-                          {tServices('viewAll')}
-                          <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                          </svg>
-                        </Link>
-                      </div>
-                    )}
+                        );
+                      })}
+                      <Link
+                        href={`/${locale}${localizeFullPath('/services', locale)}`}
+                        onClick={() => setOpen(false)}
+                        className="flex items-center min-h-[44px] px-4 text-sm font-semibold text-gray-900"
+                      >
+                        {ALL_SERVICES_LABEL[locale as MenuLocale]}
+                        <span aria-hidden="true" className="ms-2">{dir === 'rtl' ? '←' : '→'}</span>
+                      </Link>
+                    </div>
                   </li>
 
                   {/* Other Links */}
