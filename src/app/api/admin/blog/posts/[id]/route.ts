@@ -108,7 +108,10 @@ export async function PATCH(
 
     revalidateTag('blog');
 
-    return NextResponse.json({ success: true, data: post });
+    const { noindexWarningsForPost } = await import('@/lib/blog-noindex-check');
+    const noindexWarnings = await noindexWarningsForPost(post);
+
+    return NextResponse.json({ success: true, data: post, ...(noindexWarnings.length ? { noindexWarnings } : {}) });
   } catch (error) {
     console.error('Error updating blog post:', error);
     return NextResponse.json(

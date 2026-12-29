@@ -108,8 +108,11 @@ export async function POST(request: NextRequest) {
 
     revalidateTag('blog');
 
+    const { noindexWarningsForPost } = await import('@/lib/blog-noindex-check');
+    const noindexWarnings = await noindexWarningsForPost(post);
+
     return NextResponse.json(
-      { success: true, data: post },
+      { success: true, data: post, ...(noindexWarnings.length ? { noindexWarnings } : {}) },
       { status: 201 }
     );
   } catch (error) {
