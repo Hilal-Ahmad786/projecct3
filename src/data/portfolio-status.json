@@ -1,0 +1,10 @@
+{
+  "_help": "Set the status of each case study here. Only 'verified' entries are shown as client work. Anything not listed is 'unverified' and hidden. Statuses: verified | confidential | internal | illustrative | unverified. Key = the project's live link (https, lower case, no trailing slash) or 'service-slug|title' when it has no link. Entries with a status other than verified stay stored and can be switched on by changing the status.",
+  "statuses": {
+    "https://ankarapert.com.tr": { "status": "verified", "note": "Set from the owner's instruction 'keep the 5 real linked entries' (29 Dec 2026). Change if wrong." },
+    "https://arabannakit.com": { "status": "verified", "note": "Same as above." },
+    "https://www.hasarliaracnoktasi.com": { "status": "verified", "note": "Same as above." },
+    "https://myterracecaferestaurant.com/en": { "status": "verified", "note": "Same as above." },
+    "https://724dijital.com": { "status": "verified", "note": "Same as above." }
+  }
+}

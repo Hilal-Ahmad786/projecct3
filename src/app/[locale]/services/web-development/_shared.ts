@@ -37,7 +37,7 @@ export async function getWebDevData(locale: string) {
   const process = content.process?.length ? content.process : jsonContent?.process?.steps ?? [];
   const faqItems = content.faq?.length ? content.faq : jsonContent?.faq?.items ?? [];
   const technologies = content.technologies?.length ? content.technologies : jsonContent?.technologies?.items ?? [];
-  const portfolio = visibleCaseStudies(content.portfolio?.length ? content.portfolio : []);
+  const portfolio = visibleCaseStudies('web-development', content.portfolio?.length ? content.portfolio : []);
 
   const subServices = subs.map((s: any) => ({
     slug: s.slug,

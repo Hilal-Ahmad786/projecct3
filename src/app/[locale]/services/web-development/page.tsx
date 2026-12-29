@@ -148,7 +148,7 @@ export default async function WebDevelopmentPage({ params }: PageProps) {
         image: item.image || '',
       }))
     : [];
-  const portfolio = visibleCaseStudies(portfolioFromSubpages.length ? portfolioFromSubpages : (content.portfolio?.length ? content.portfolio : []));
+  const portfolio = visibleCaseStudies('web-development', portfolioFromSubpages.length ? portfolioFromSubpages : (content.portfolio?.length ? content.portfolio : []));
 
   const subServices = subs.map((s: any) => ({
     slug: s.slug,

@@ -316,6 +316,7 @@ export default async function ServicePage({ params }: PageProps) {
 
   // Portfolio: database content first, then JSON fallback
   const portfolio = visibleCaseStudies(
+    slug,
     (content.portfolio && content.portfolio.length > 0)
       ? content.portfolio
       : jsonContent?.portfolio?.items?.map(item => ({

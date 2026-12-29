@@ -144,7 +144,7 @@ export default async function ServicePortfolioPage({ params }: PageProps) {
   if (slug === 'shopify-development' && locale === 'tr') return <ShopifyTurkishPortfolio />;
 
   const content = service.content as any || {};
-  let portfolio: any[] = visibleCaseStudies(content.portfolio || []);
+  let portfolio: any[] = visibleCaseStudies(slug, content.portfolio || []);
 
   // Do not present unrelated company projects as ikas case studies when we
   // have no verified project content for this service yet.
