@@ -2,13 +2,20 @@
 // submitted from, and (only with consent) the campaign tags they came with.
 //
 // Stored fields, and nothing else:
-//   landingPage, submissionPage, service, language,
+//   landingPage, submissionPage, inferredService, language,
 //   utmSource, utmMedium, utmCampaign, gclid
 //
+// Two different "services" exist and are kept apart:
+//   - SELECTED service: what the visitor picks in the form. Stored with the
+//     enquiry itself (ProjectRequest.serviceType / the contact subject). Not part of tracking.
+//   - INFERRED service (`inferredService`): worked out from page addresses.
+//       1. the service page the form is on (always: it describes the form being submitted);
+//       2. otherwise the service page the visit started on (only with "analytics" consent).
+//
 // Consent rules (the existing banner, key `paksoft_cookie_consent`):
-//   - submissionPage, service, language: always sent. They describe the form
-//     being submitted, not the visitor's browsing.
-//   - landingPage, utm_*: only when the visitor accepted "analytics".
+//   - submissionPage, language, and inferredService from the form's own page: always sent.
+//   - landingPage, utm_*, and inferredService from the landing page: only when the
+//     visitor accepted "analytics".
 //   - gclid (ad click id): only when the visitor accepted "marketing".
 // Nothing is stored in the browser unless the matching consent is granted, and
 // stored values are dropped when consent is withdrawn.
@@ -16,7 +23,7 @@
 export type FormAttribution = {
   landingPage?: string;
   submissionPage?: string;
-  service?: string;
+  inferredService?: string;
   language?: string;
   utmSource?: string;
   utmMedium?: string;
@@ -95,17 +102,18 @@ export function captureAttribution(): void {
 }
 
 /**
- * Attribution to send with a form. `service` is the service the form is about
- * (the quote form's selected service) and wins over the page's own service.
+ * Attribution to send with a form. The service the visitor SELECTS in the form is not
+ * part of this; it is stored with the enquiry itself. `inferredService` comes only from
+ * page addresses (see the rules at the top of this file).
  */
-export function getFormAttribution(service?: string, language?: string): FormAttribution {
+export function getFormAttribution(language?: string): FormAttribution {
   if (typeof window === 'undefined') return {};
   const { analytics, marketing } = readConsent();
   const stored = load();
   const pathname = window.location.pathname;
   const out: FormAttribution = {
     submissionPage: clean(pathname, 300),
-    service: clean(service, 100) || serviceFromPath(pathname),
+    inferredService: serviceFromPath(pathname),
     language: clean(language || pathname.split('/')[1], 5),
   };
   if (analytics) {
@@ -115,7 +123,7 @@ export function getFormAttribution(service?: string, language?: string): FormAtt
     out.utmCampaign = stored.utmCampaign;
     // Submitting from a non-service page (e.g. the contact page): fall back to
     // the service page the visitor first landed on.
-    if (!out.service && stored.landingPage) out.service = serviceFromPath(stored.landingPage);
+    if (!out.inferredService && stored.landingPage) out.inferredService = serviceFromPath(stored.landingPage);
   }
   if (marketing) out.gclid = stored.gclid;
   return out;

@@ -9,7 +9,7 @@ const tag = (max: number) => z.string().trim().max(max).regex(/^[A-Za-z0-9\-._~+
 export const attributionSchema = z.object({
   landingPage: path.optional().catch(undefined),
   submissionPage: path.optional().catch(undefined),
-  service: z.string().trim().max(100).regex(/^[a-z0-9\-_]+$/i).optional().catch(undefined),
+  inferredService: z.string().trim().max(100).regex(/^[a-z0-9\-_]+$/i).optional().catch(undefined),
   language: z.enum(['tr', 'en', 'de', 'ar', 'ur']).optional().catch(undefined),
   utmSource: tag(100).optional().catch(undefined),
   utmMedium: tag(100).optional().catch(undefined),

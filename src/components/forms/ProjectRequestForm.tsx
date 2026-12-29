@@ -295,7 +295,7 @@ export default function ProjectRequestForm({
       const submitData = {
         ...data,
         submissionMode: 'detailed' as const,
-        attribution: getFormAttribution((data as { serviceType?: string }).serviceType),
+        attribution: getFormAttribution(),
         ...(captchaToken ? { captchaToken } : {}),
         budgetEstimate: budgetEstimate ? {
           min: budgetEstimate.minBudget,

@@ -59,7 +59,7 @@ export default function ShortProjectRequestForm({ prefilledService = '' }: { pre
           website: website || undefined,
           serviceType: selectedService,
           description,
-          attribution: getFormAttribution(selectedService),
+          attribution: getFormAttribution(),
           ...(captchaToken ? { captchaToken } : {}),
         }),
       });

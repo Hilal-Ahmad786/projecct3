@@ -6,6 +6,10 @@
     {
       "path": "/api/cron/cleanup-analytics",
       "schedule": "0 3 * * 1"
+    },
+    {
+      "path": "/api/cron/clear-gclid",
+      "schedule": "30 3 * * *"
     }
   ]
 }

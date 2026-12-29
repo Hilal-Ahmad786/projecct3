@@ -64,7 +64,7 @@ model ProjectRequest {
   // Form attribution (all optional; see src/lib/attribution.ts for consent rules)
   landingPage    String?
   submissionPage String?
-  service        String?
+  inferredService String?
   language       String?
   utmSource      String?
   utmMedium      String?
@@ -155,7 +155,7 @@ model ContactMessage {
   // Form attribution (all optional; see src/lib/attribution.ts for consent rules)
   landingPage    String?
   submissionPage String?
-  service        String?
+  inferredService String?
   language       String?
   utmSource      String?
   utmMedium      String?

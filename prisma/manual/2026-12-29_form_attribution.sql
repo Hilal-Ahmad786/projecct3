@@ -14,7 +14,7 @@ SET LOCAL statement_timeout = '30s';
 ALTER TABLE "ProjectRequest"
   ADD COLUMN IF NOT EXISTS "landingPage"    TEXT,
   ADD COLUMN IF NOT EXISTS "submissionPage" TEXT,
-  ADD COLUMN IF NOT EXISTS "service"        TEXT,
+  ADD COLUMN IF NOT EXISTS "inferredService" TEXT,
   ADD COLUMN IF NOT EXISTS "language"       TEXT,
   ADD COLUMN IF NOT EXISTS "utmSource"      TEXT,
   ADD COLUMN IF NOT EXISTS "utmMedium"      TEXT,
@@ -24,7 +24,7 @@ ALTER TABLE "ProjectRequest"
 ALTER TABLE "ContactMessage"
   ADD COLUMN IF NOT EXISTS "landingPage"    TEXT,
   ADD COLUMN IF NOT EXISTS "submissionPage" TEXT,
-  ADD COLUMN IF NOT EXISTS "service"        TEXT,
+  ADD COLUMN IF NOT EXISTS "inferredService" TEXT,
   ADD COLUMN IF NOT EXISTS "language"       TEXT,
   ADD COLUMN IF NOT EXISTS "utmSource"      TEXT,
   ADD COLUMN IF NOT EXISTS "utmMedium"      TEXT,
