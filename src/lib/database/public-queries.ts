@@ -176,10 +176,19 @@ export const getPublishedServiceBySlug = unstable_cache(
   CACHE_OPTS,
 );
 
+// English is the base row, so English pages normally ignore the translation row. These two services
+// were seeded from repository files whose English meta title and description exist only in the
+// English translation row (the Service table has no meta columns), so for them English reads those
+// two fields from it. Other services are untouched on purpose.
+const EN_META_FROM_TRANSLATION = new Set(['ikas-development', 'ecommerce-meta-ads']);
+
 function mergeServiceTranslation(service: any, locale?: string) {
   const translation = service.translations?.[0];
   if (!translation || !locale || locale === 'en') {
     const { translations, ...rest } = service;
+    if (locale === 'en' && translation && EN_META_FROM_TRANSLATION.has(service.slug)) {
+      return { ...rest, metaTitle: translation.metaTitle ?? rest.metaTitle, metaDescription: translation.metaDescription ?? rest.metaDescription };
+    }
     return rest;
   }
 
