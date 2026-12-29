@@ -1,5 +1,6 @@
 import { getPrisma } from '@/lib/db/prisma';
 import { unstable_cache } from 'next/cache';
+import digitalMarketingOverride from '@/data/service-overrides/digital-marketing.json';
 import {
   fallbackServices,
   fallbackServicesLocalized,
@@ -176,6 +177,35 @@ export const getPublishedServiceBySlug = unstable_cache(
   CACHE_OPTS,
 );
 
+// Hand-written replacements for machine-mixed translations (see src/data/service-overrides/).
+// Applied on top of the merged database row; the database itself is not changed. The portfolio is
+// always the base row's, so every language shows the same real, linked projects.
+type ServiceOverride = { locales: Record<string, { shortDescription: string; fullDescription: string; features: string[]; benefits: string[]; faq: unknown[]; process: unknown[]; portfolioCategories?: Record<string, string> }> };
+const SERVICE_OVERRIDES: Record<string, ServiceOverride> = {
+  'digital-marketing': digitalMarketingOverride as ServiceOverride,
+};
+
+function applyServiceOverride(base: any, merged: any, locale: string) {
+  const o = SERVICE_OVERRIDES[base.slug]?.locales[locale];
+  if (!o) return merged;
+  return {
+    ...merged,
+    shortDescription: o.shortDescription,
+    fullDescription: o.fullDescription,
+    features: o.features,
+    benefits: o.benefits,
+    content: {
+      ...(merged.content as Record<string, unknown> || {}),
+      faq: o.faq,
+      process: o.process,
+      portfolio: (((base.content as Record<string, unknown> | null)?.portfolio ?? []) as Array<{ category?: string }>).map((item) => ({
+        ...item,
+        category: (item.category && o.portfolioCategories?.[item.category]) || item.category,
+      })),
+    },
+  };
+}
+
 function mergeServiceTranslation(service: any, locale?: string) {
   const translation = service.translations?.[0];
   if (!translation || !locale || locale === 'en') {
@@ -184,7 +214,7 @@ function mergeServiceTranslation(service: any, locale?: string) {
   }
 
   const { translations, ...base } = service;
-  return {
+  return applyServiceOverride(base, {
     ...base,
     name: translation.name || base.name,
     shortDescription: translation.shortDescription || base.shortDescription,
@@ -200,7 +230,7 @@ function mergeServiceTranslation(service: any, locale?: string) {
       : base.content,
     metaTitle: translation.metaTitle,
     metaDescription: translation.metaDescription,
-  };
+  }, locale);
 }
 
 // ==================== SUB-SERVICE QUERIES ====================
