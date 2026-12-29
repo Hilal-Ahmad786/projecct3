@@ -112,6 +112,8 @@ export default function FloatingButtons() {
         className={`fixed bottom-24 ${dir === 'rtl' ? 'left-6' : 'right-6'} w-80 bg-white rounded-lg shadow-lg z-50 border border-gray-200 origin-bottom transition-all duration-200 ${showChatDialog ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-5 pointer-events-none'}`}
         dir={dir}
         aria-hidden={!showChatDialog}
+        // inert: while closed, the panel's buttons must not take keyboard focus or be read out.
+        inert={!showChatDialog}
       >
         {/* Dialog Header */}
         <div className="flex items-center justify-between p-4 border-b border-gray-200">
