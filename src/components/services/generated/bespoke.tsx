@@ -9,6 +9,8 @@ import { ServiceReel } from '@/components/reels/ReelsSections';
 import { getReelsForService } from '@/lib/reels';
 import * as WF from '@/components/services/workflow-demos/WorkflowDemos';
 import * as API from '@/components/services/api-demos/ApiDemos';
+import * as ASc from '@/components/services/api-demos/ApiScenes';
+import { apiHero } from '@/components/services/api-demos/ApiHeroArt';
 import * as WSc from '@/components/services/workflow-demos/WfScenes';
 import { wfHero } from '@/components/services/workflow-demos/WfHeroArt';
 import * as WS from '@/components/services/whatsapp-demos/WaScenes';
@@ -110,12 +112,41 @@ const bespoke: Record<string, Bespoke> = {
   'api-development': {
     overviewArt: <API.ApiOrderToErp />,
     demos: { 'api-faq-access': <API.ApiFaqAccess />, 'api-faq-duplicate': <API.ApiFaqDuplicate />, 'api-faq-cutover': <API.ApiFaqCutover /> },
+    heroArt: {
+      features: () => stage('API entegrasyonu özellikleri: sipariş, stok, CRM ve kargo aktarımı', apiHero.features(), ['Sipariş', 'Stok', 'CRM', 'Kargo'], 'Temsili'),
+      technologies: () => stage('API entegrasyonu teknolojileri: erişim, yöntem ve izleme', apiHero.technologies(), ['Erişim', 'Yöntem', 'Olay', 'İzleme'], 'Temsili'),
+      process: () => stage('API entegrasyonu süreci: beş adım', apiHero.process(), ['Erişim', 'Eşleme', 'Test', 'Devir']),
+      portfolio: () => stage('API entegrasyonu örneği: bir sipariş, iki paket', apiHero.portfolio(), ['Sipariş', 'Paket', 'Takip', 'Müşteri'], 'Temsili senaryo'),
+      pricing: () => stage('API entegrasyonu giderleri: kime ödenir', apiHero.pricing(), ['Kapsam', 'Gider', 'Teklif', 'Onay'], 'Kalemler ayrı'),
+      faq: () => stage('API entegrasyonu hakkında sık sorulan sorular', apiHero.faq(), ['Soru', 'Yanıt', 'Kontrol', 'Teklif']),
+    },
     visuals: {
-      features: [ ['Sipariş ve stok aktarımında', after(<API.ApiInventory />)] ],
-      technologies: [ ['Webhook mu', after(<API.ApiWebhookRecovery />)] ],
-      process: [ ['Kabul testlerini', after(<API.ApiAcceptance />)] ],
-      portfolio: [ ['Örnek 1', after(<API.ApiSplitShipment />)] ],
-      pricing: [ ['İlk kurulum ve', after(<API.ApiScopeChoice />)] ],
+      overview: [
+        ['Mevcut API yeterli', after(<ASc.ApiNeedScene />)],
+        ['Aktarım başarısız olursa', after(<ASc.ApiFailureScene />)],
+      ],
+      features: [
+        ['Sipariş ve stok aktarımında', after(<API.ApiInventory />)],
+        ['CRM entegrasyonunda', after(<ASc.ApiCrmMatchScene />)],
+        ['Kargo ve fatura durumları', after(<ASc.ApiShipmentStatusScene />)],
+      ],
+      technologies: [
+        ['Webhook mu', after(<API.ApiWebhookRecovery />)],
+        ['Erişim izinleri', after(<><ASc.ApiAccessScene /><ASc.ApiVersionScene /></>)],
+      ],
+      process: [
+        ['İki sistemdeki alanları', after(<ASc.ApiMappingScene />)],
+        ['Kabul testlerini', after(<API.ApiAcceptance />)],
+        ['Canlıya geçişi', after(<ASc.ApiCutoverScene />)],
+      ],
+      portfolio: [
+        ['Örnek 1', after(<API.ApiSplitShipment />)],
+        ['Örnek 2', after(<ASc.ApiMobileScene />)],
+      ],
+      pricing: [
+        ['İlk kurulum ve', after(<API.ApiScopeChoice />)],
+        ['Üçüncü taraf ücretlerini', after(<ASc.ApiThirdPartyScene />)],
+      ],
     },
   },
   'whatsapp-bots': {
