@@ -11,7 +11,7 @@ import { Chat, Msg, Ico, Chip, Typing, type IconName } from './wa-ui';
 function Scene({ title, note, children }: { title: string; note: string; children: ReactNode }) {
   const [ref, seen] = useInViewOnce<HTMLElement>();
   useEffect(() => { ref.current?.setAttribute('data-js', '1'); }, [ref]);
-  return <figure ref={ref} data-in={seen ? '1' : '0'} className="wa-scene not-prose my-8 rounded-2xl border border-heritage-sand bg-heritage-ivory p-4 sm:p-5">
+  return <figure ref={ref} data-in={seen ? '1' : '0'} className="wa-scene not-prose my-8 rounded-2xl border border-heritage-sand bg-heritage-ivory p-4 @lg:p-5">
     <figcaption className="mb-4 flex flex-wrap items-center gap-2"><span className="rounded-full border border-[#0E7C7B]/40 bg-white px-3 py-1 text-xs font-semibold text-[#095D5C]">Temsili akış</span><span className="text-sm font-semibold text-gray-900">{title}</span></figcaption>
     {children}
     <p className="mt-4 text-xs text-gray-600">{note}</p>
@@ -37,7 +37,7 @@ export function LayersScene() {
 }
 export function PermissionsScene() {
   return <Scene title="Okumak, göstermek ve değiştirmek ayrı yetkilerdir" note="Mağazanızın sunduğu erişime göre belirlenir; her platformda aynı olmayabilir.">
-    <div className="grid gap-2 sm:grid-cols-3">
+    <div className="grid gap-2 @lg:grid-cols-3">
       <S i={0}><Card icon="book" title="Ürün bilgisini oku" sub="Ayrı erişim ister" tone="ok" /></S>
       <S i={1}><Card icon="lock" title="Siparişi göster" sub="Müşteri doğrulaması ister" tone="lock" /></S>
       <S i={2}><Card icon="cross" title="Kaydı değiştir" sub="Ekip onayı olmadan yapılmaz" tone="no" /></S>
@@ -46,7 +46,7 @@ export function PermissionsScene() {
 }
 export function HandoffStory() {
   return <Scene title="Aktarımda müşteri ne görür, ekip ne alır?" note="Aktarılan bilgiler başlangıçta birlikte belirlenir.">
-    <div className="grid items-start gap-3 sm:grid-cols-2">
+    <div className="grid items-start gap-3 @lg:grid-cols-2">
       <Chat sub="Müşteri tarafı">
         <S i={0}><Msg side="out" ticks>Bir kişiyle görüşmek istiyorum.</Msg></S>
         <S i={1}><Msg side="in" icon="user">Sizi destek ekibine aktarıyorum.</Msg></S>
@@ -59,7 +59,7 @@ export function HandoffStory() {
 }
 export function ChecklistScene() {
   return <Scene title="Kurulumda birlikte netleşen çıktılar" note="Liste sırayla belirlenir; her kalem onayınızla kesinleşir.">
-    <ul className="mx-auto grid max-w-xl gap-2 sm:grid-cols-2">{['Öncelikli konuşma senaryoları', 'Kullanılacak kaynaklar', 'Sistem bağlantıları', 'Temsilciye aktarım düzeni'].map((t, k) => <li key={t}><S i={k}><div className="flex items-center gap-2 rounded-xl border border-heritage-sand bg-white px-3 py-2.5 text-sm font-medium text-gray-900"><span className="text-[#0E7C7B]"><Ico name="check" className="h-4 w-4" /></span>{t}</div></S></li>)}</ul>
+    <ul className="mx-auto grid max-w-xl gap-2 @lg:grid-cols-2">{['Öncelikli konuşma senaryoları', 'Kullanılacak kaynaklar', 'Sistem bağlantıları', 'Temsilciye aktarım düzeni'].map((t, k) => <li key={t}><S i={k}><div className="flex items-center gap-2 rounded-xl border border-heritage-sand bg-white px-3 py-2.5 text-sm font-medium text-gray-900"><span className="text-[#0E7C7B]"><Ico name="check" className="h-4 w-4" /></span>{t}</div></S></li>)}</ul>
   </Scene>;
 }
 export function CostFactorsScene() {
@@ -82,9 +82,9 @@ export function VerifyOrderScene() {
 }
 export function RoutingScene() {
   return <Scene title="Konuya göre doğru ekibe" note="Konular ve ekipler işletmenize göre belirlenir.">
-    <div className="grid items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
+    <div className="grid items-center gap-3 @lg:grid-cols-[1fr_auto_1fr]">
       <S i={0}><Msg side="out">Siparişim hasarlı geldi.</Msg></S>
-      <S i={1} className="hidden text-[#0E7C7B] sm:block"><Ico name="link" className="h-6 w-6" /></S>
+      <S i={1} className="hidden text-[#0E7C7B] @lg:block"><Ico name="link" className="h-6 w-6" /></S>
       <div className="grid gap-2">{[['tag', 'Ürün sorusu', 'n'], ['truck', 'Teslimat sorunu', 'ok'], ['box', 'Değişim talebi', 'n']].map(([ic, t, tone], k) => <S key={t} i={2 + k}><Card icon={ic as IconName} title={t} tone={tone as 'n' | 'ok'} /></S>)}</div>
     </div>
   </Scene>;
@@ -108,7 +108,7 @@ export function MeasureScene() {
 /* ---- technologies ---- */
 export function SplitLogicScene() {
   return <Scene title="Bağlantı mesajı taşır, mantık kararı verir" note="İkisi birbirinden ayrı tasarlanır ve ayrı test edilir.">
-    <div className="grid gap-3 sm:grid-cols-2">
+    <div className="grid gap-3 @lg:grid-cols-2">
       <S i={0}><Card icon="link" title="Bağlantı katmanı" sub="Mesajı alır · yanıtı gönderir" /></S>
       <S i={1}><Card icon="flag" title="Konuşma mantığı" sub="Ne istenir · hangi kaynak · ne zaman ekibe" tone="ok" /></S>
     </div>
@@ -126,9 +126,9 @@ export function OutageScene() {
 }
 export function SourcesScene() {
   return <Scene title="Çelişen açıklamalar yerine tek onaylı kaynak" note="Hangi kaynağın esas alınacağını ve kimin güncelleyeceğini birlikte belirleriz.">
-    <div className="grid items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
+    <div className="grid items-center gap-3 @lg:grid-cols-[1fr_auto_1fr]">
       <div className="grid gap-2">{['Ürün açıklaması', 'Kullanım bilgisi', 'Destek yanıtı'].map((t, k) => <S key={t} i={k}><Card icon="book" title={t} /></S>)}</div>
-      <S i={3} className="hidden text-[#0E7C7B] sm:block"><Ico name="link" className="h-6 w-6" /></S>
+      <S i={3} className="hidden text-[#0E7C7B] @lg:block"><Ico name="link" className="h-6 w-6" /></S>
       <S i={4}><Card icon="check" title="Botun esas aldığı kaynak" sub="Sahibi ve güncelleme düzeni belli" tone="ok" /></S>
     </div>
   </Scene>;
@@ -138,12 +138,12 @@ export function SourcesScene() {
 export function ProcessRailScene() {
   const steps = ['İlk soru', 'Sınır', 'Hesap ve bağlantı', 'Ekiple test', 'Sınırlı yayın'];
   return <Scene title="Beş adımda ilk sürüm" note="Süre ve sıra işletmenize göre değişir.">
-    <ol className="grid gap-2 sm:grid-cols-5">{steps.map((t, k) => <li key={t}><S i={k}><div className="rounded-xl border border-heritage-sand bg-white p-3 text-center"><span className="mx-auto mb-1 flex h-7 w-7 items-center justify-center rounded-full bg-[#095D5C] text-xs font-bold text-white">{k + 1}</span><span className="text-sm font-semibold text-gray-900">{t}</span></div></S></li>)}</ol>
+    <ol className="grid gap-2 @lg:grid-cols-5">{steps.map((t, k) => <li key={t}><S i={k}><div className="rounded-xl border border-heritage-sand bg-white p-3 text-center"><span className="mx-auto mb-1 flex h-7 w-7 items-center justify-center rounded-full bg-[#095D5C] text-xs font-bold text-white">{k + 1}</span><span className="text-sm font-semibold text-gray-900">{t}</span></div></S></li>)}</ol>
   </Scene>;
 }
 export function LimitedLaunchScene() {
   return <Scene title="İlk gün hangi talepleri bot karşılar?" note="Örnek bir paylaşımdır; hangi talebin hangi tarafta kalacağı birlikte kararlaştırılır.">
-    <div className="grid gap-3 sm:grid-cols-2">
+    <div className="grid gap-3 @lg:grid-cols-2">
       <S i={0}><div className="rounded-xl border border-[#0E7C7B]/50 bg-white p-3"><p className="mb-2 text-xs font-bold uppercase tracking-wide text-[#095D5C]">Botta</p><Chip icon="truck">Sipariş durumu</Chip></div></S>
       <S i={1}><div className="rounded-xl border border-heritage-sand bg-white p-3"><p className="mb-2 text-xs font-bold uppercase tracking-wide text-gray-600">Mevcut ekipte</p><div className="flex flex-wrap gap-2"><Chip icon="user">Adres değişikliği</Chip><Chip icon="user">İptal</Chip></div></div></S>
     </div>
@@ -153,7 +153,7 @@ export function LimitedLaunchScene() {
 /* ---- portfolio ---- */
 export function MissingItemScene() {
   return <Scene title="Eksik ürün bildirimi depoya nasıl gider?" note="Temsili satış sonrası senaryosu; yeniden gönderim veya iade kararını mağaza ekibi verir.">
-    <div className="grid items-start gap-3 sm:grid-cols-2">
+    <div className="grid items-start gap-3 @lg:grid-cols-2">
       <Chat title="Mağaza asistanı">
         <S i={0}><Msg side="out" ticks>Siparişimde bir kavanoz eksik.</Msg></S>
         <S i={1}><Msg side="in" icon="lock">Siparişinizi doğruladık. Hangi üründen kaç adet teslim aldınız?</Msg></S>
@@ -165,7 +165,7 @@ export function MissingItemScene() {
 }
 export function TwoStageScene() {
   return <Scene title="Ekibe iletmek ile sorunu çözmek aynı şey değildir" note="Her görev için tamamlanma koşulu baştan yazılır.">
-    <div className="grid items-center gap-2 sm:grid-cols-[1fr_auto_1fr]">
+    <div className="grid items-center gap-2 @lg:grid-cols-[1fr_auto_1fr]">
       <S i={0}><Card icon="flag" title="Bildirim ekibe ulaştı" sub="Botun tamamlayabildiği aşama" tone="ok" /></S>
       <S i={1} className="text-center text-[#0E7C7B]"><Ico name="link" className="mx-auto h-6 w-6" /></S>
       <S i={2}><Card icon="check" title="Müşteri sonuca kavuştu" sub="Ekibin ve mağazanın kararına bağlı" /></S>
@@ -176,7 +176,7 @@ export function TwoStageScene() {
 /* ---- pricing ---- */
 export function WorkModesScene() {
   return <Scene title="Çalışma biçimleri" note="Kapsam ve fiyat görüşmede, işinizin ihtiyacına göre netleşir.">
-    <div className="grid gap-2 sm:grid-cols-3">
+    <div className="grid gap-2 @lg:grid-cols-3">
       <S i={0}><Card icon="book" title="Danışmanlık" sub="Önce kapsamı birlikte çıkarırız" /></S>
       <S i={1}><Card icon="link" title="Uygulama" sub="Kapsamı kurup test ederiz" tone="ok" /></S>
       <S i={2}><Card icon="clock" title="Uygulama ve sürekli destek" sub="Yayın sonrası bakım dahil" /></S>

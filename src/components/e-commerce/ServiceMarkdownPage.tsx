@@ -101,7 +101,7 @@ export const SECTION_TONES = ['gray', 'white', 'ivory'] as const;
 export type SectionTone = (typeof SECTION_TONES)[number];
 const toneClass = { gray: 'bg-background-gray', white: 'bg-white', ivory: 'bg-heritage-ivory' } as const;
 
-export type SectionVisual = { place: 'aside' | 'before' | 'below' | 'after'; node: ReactNode };
+export type SectionVisual = { place: 'aside' | 'side' | 'before' | 'below' | 'after'; node: ReactNode };
 
 export interface ServiceMdConfig<P extends string> {
   enquiry: string;
@@ -150,6 +150,28 @@ function ChunkSection<P extends string>({ chunk, page, index, config }: { chunk:
   if (visual?.place === 'aside') {
     const [first, ...others] = chunk.intro.split(/\n\s*\n/);
     if (first && !/^(\||-|\d+\.|::cta|>)/.test(first.trim())) { lead = first; rest = others.join('\n\n'); }
+  }
+  if (visual?.place === 'side') {
+    // Tables stay full width (they are too wide for a half column): text before the first table sits beside the animation.
+    const cut = chunk.intro.search(/^\|/m);
+    const sideText = cut === -1 ? chunk.intro : chunk.intro.slice(0, cut).trim();
+    const sideRest = cut === -1 ? '' : chunk.intro.slice(cut);
+    // Text on one side, the animation on the other (stacked on phones); cards/steps still run full width underneath.
+    return (
+      <section id={config.sectionId?.(page, chunk.title) ?? sectionId(chunk.title)} className={`${toneClass[tone]} scroll-mt-[calc(var(--navbar-h,88px)+3.5rem)]`}>
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 cw-section">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-x-12">
+            <div className="min-w-0">
+              <SectionHead title={trTitleCase(chunk.title)} />
+              {sideText && <div className="mt-5"><Blocks text={sideText} enquiry={config.enquiry} demo={config.demo} /></div>}
+            </div>
+            <div className="min-w-0 [&_figure]:!my-0">{visual.node}</div>
+          </div>
+          {sideRest && <div className="mt-8"><Blocks text={sideRest} enquiry={config.enquiry} demo={config.demo} /></div>}
+          <SubGroup chunk={chunk} page={page} config={config} />
+        </div>
+      </section>
+    );
   }
   return (
     <section id={config.sectionId?.(page, chunk.title) ?? sectionId(chunk.title)} className={`${toneClass[tone]} scroll-mt-[calc(var(--navbar-h,88px)+3.5rem)]`}>

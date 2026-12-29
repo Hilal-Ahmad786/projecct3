@@ -2503,7 +2503,7 @@ textarea.form-input {
 .wf-pipe::after { content: ''; position: absolute; left: 50%; top: 0; width: 8px; height: 8px; margin-left: -4px; border-radius: 9999px; background: #0F7C7B; opacity: 0; }
 @keyframes wf-pulse-v { 0% { top: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: calc(100% - 8px); opacity: 0; } }
 @keyframes wf-pulse-h { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 8px); opacity: 0; } }
-@media (min-width: 768px) {
+@container (min-width: 42rem) {
   .wf-pipe { width: 32px; height: 2px; align-self: center; }
   .wf-pipe::before { left: auto; right: -3px; bottom: 50%; transform: translateY(50%) rotate(-45deg); }
   .wf-pipe::after { left: 0; top: 50%; margin: -4px 0 0 0; }
@@ -2511,7 +2511,9 @@ textarea.form-input {
 @media (prefers-reduced-motion: no-preference) {
   .wa-scene[data-in="1"] .wf-pipe::after { animation: wf-pulse-v 1.9s ease-in-out infinite; }
 }
-@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
-  .wa-scene[data-in="1"] .wf-pipe::after { animation: wf-pulse-h 1.9s ease-in-out infinite; }
+@container (min-width: 42rem) {
+  @media (prefers-reduced-motion: no-preference) {
+    .wa-scene[data-in="1"] .wf-pipe::after { animation: wf-pulse-h 1.9s ease-in-out infinite; }
+  }
 }
 @media (prefers-reduced-motion: reduce) { .wf-pipe::after { display: none; } }

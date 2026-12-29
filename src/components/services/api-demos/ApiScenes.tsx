@@ -12,7 +12,7 @@ const Lane = ({ title, children }: { title: string; children: ReactNode }) => <d
 
 export function ApiNeedScene() {
   return <Scene title="Mevcut bağlantı yeterli mi, yeni bir API mi gerekir?" note="Karar, yazılımlarınızın hangi işlemlere izin verdiğine bakılarak verilir.">
-    <div className="grid gap-3 md:grid-cols-3">
+    <div className="grid gap-3 @2xl:grid-cols-3">
       <Lane title="Yazılımlar API sunuyor"><Node icon="link" title="Hazır bağlantı" sub="Kurulum ve test kapsamı buna göre belirlenir" tone="ok" /><Node icon="api" title="Eksik işlem varsa" sub="İki sistem arasında veri dönüştüren bağlantı" /></Lane>
       <Lane title="Yazılımınızı açmak istiyorsunuz"><Node icon="lock" title="Özel API" sub="Bayi yalnızca kendi siparişlerini görür" tone="ok" /><Node icon="doc" title="Kullanım kılavuzu" sub="Örnek istek, yanıt ve hata açıklamaları" /></Lane>
       <Lane title="API yok"><Node icon="doc" title="Dosya aktarımı" sub="Örneğin günlük XML ile ürün güncellemesi" /><Node icon="clock" title="Anlık stok gerekiyorsa" sub="Yöntemin uygunluğu ayrıca değerlendirilir" tone="warn" /></Lane>
@@ -27,7 +27,7 @@ export function ApiFailureScene() {
       <Node key="2" icon="search" title="Kayıt var mı?" sub="ERP’de aynı sipariş kodu sorgulanır" tone="ok" />,
       <Node key="3" icon="retry" title="Kayıt yoksa" sub="Yalnızca eksik aktarım yeniden denenir" />,
     ]} />
-    <div className="mt-3 grid gap-2 sm:grid-cols-2">
+    <div className="mt-3 grid gap-2 @lg:grid-cols-2">
       <Node icon="check" title="Kayıt varsa" sub="İkinci kayıt açılmaz, durum eşitlenir" tone="ok" />
       <Node icon="flag" title="Sonuç belirsizse" sub="Sorumlu kişiye kontrol işi düşer" tone="human" />
     </div>
@@ -57,7 +57,7 @@ export function ApiShipmentStatusScene() {
 
 export function ApiAccessScene() {
   return <Scene title="Aynı bağlantıda okuma ve yazma izni ayrı tanımlanır" note="Yöntem (API anahtarı, OAuth vb.) sağlayıcının desteklediği seçeneklere bağlıdır.">
-    <div className="grid gap-3 md:grid-cols-2">
+    <div className="grid gap-3 @2xl:grid-cols-2">
       <Lane title="Okuma bağlantısı"><Node icon="order" title="Siparişleri okur" sub="Değişiklik yapamaz" tone="ok" /></Lane>
       <Lane title="Yazma bağlantısı"><Node icon="box" title="Stok miktarını günceller" sub="Yalnızca bu işleme yetkili" tone="human" /><Node icon="retry" title="Erişim yenilenirken" sub="Kimin yapacağı ve nasıl sınanacağı belgelenir" /></Lane>
     </div>
@@ -114,7 +114,7 @@ export function ApiMobileScene() {
 
 export function ApiThirdPartyScene() {
   return <Scene title="Üçüncü taraf ücretleri kime ödenir?" note="Geçerli bedeli sağlayıcınızın hesabınıza ait teklifinden doğrulayabilirsiniz.">
-    <div className="grid gap-3 md:grid-cols-3">
+    <div className="grid gap-3 @2xl:grid-cols-3">
       <Lane title="PakSoft"><Node icon="api" title="Geliştirme ve test" sub="Teklifte ayrı kalem" tone="human" /></Lane>
       <Lane title="Mağaza, ERP, kargo sağlayıcısı"><Node icon="layers" title="Ek modül, limit, abonelik" sub="Gerekirse doğrudan sağlayıcıya" /></Lane>
       <Lane title="Altyapı"><Node icon="server" title="Ayrı sunucu gerekiyorsa" sub="Barındırma gideri belirtilir" /></Lane>
@@ -127,7 +127,7 @@ export function ApiThirdPartyScene() {
 
 export function ApiManualDataScene() {
   return <Scene title="Elle taşınan her bilgi için esas alınan sistem seçilir" note="Örnekler temsilidir; hangi sistemin esas alınacağı sizin yazılımlarınıza göre belirlenir.">
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-3 @lg:grid-cols-2 @4xl:grid-cols-4">
       <Lane title="Sipariş ve muhasebe"><Node icon="order" title="Ödemesi onaylanan sipariş" sub="Ürün kodu, adet, indirim, teslimat bedeli" /><Node icon="doc" title="Muhasebe alanları" sub="Kısmi iptalde düzeltme kuralı baştan belirlenir" tone="ok" /></Lane>
       <Lane title="Stok ve ürün"><Node icon="box" title="Depoda ayrı renk kodları" sub="Her kod doğru seçenekle eşlenir" /><Node icon="check" title="Yalnızca ilgili seçenek" sub="Mavi ürünün miktarı güncellenir" tone="ok" /></Lane>
       <Lane title="Kargo takibi"><Node icon="truck" title="İki paket" sub="Her takip numarası kendi paketine bağlanır" /><Node icon="bell" title="Sipariş ekranı" sub="İkinci paketin yolda olduğu görünür" tone="ok" /></Lane>
@@ -150,7 +150,7 @@ export function ApiQuoteInfoScene() {
 
 export function ApiDeliverablesScene() {
   return <Scene title="Proje sonunda ekibinize teslim edilenler" note="Teklifte belirlenen bağlantılar için hazırlanır; özel API geliştirilirse ek olarak belgelenir.">
-    <div className="grid gap-3 md:grid-cols-2">
+    <div className="grid gap-3 @2xl:grid-cols-2">
       <Lane title="Her bağlantı için"><Node icon="merge" title="Alan eşleştirme tablosu" sub="Hangi alan hangi alana yazılır" /><Node icon="check" title="Örnek test sonuçları" sub="Beklenen ve gözlenen sonuç" tone="ok" /><Node icon="search" title="Bekleyen işlem kontrolü" sub="Takılan kaydı bulma adımları" /></Lane>
       <Lane title="Özel API geliştirildiyse"><Node icon="doc" title="Örnek istekler ve yanıtlar" sub="Teknik ekibiniz için" tone="human" /><Node icon="flag" title="Hata açıklamaları" sub="Hangi hatada ne yapılacağı" tone="human" /></Lane>
     </div>
@@ -159,7 +159,7 @@ export function ApiDeliverablesScene() {
 
 export function ApiExtraScopeScene() {
   return <Scene title="Ayrıca planlanan işler" note="Bunlar ilk bağlantı kapsamına otomatik girmez; ihtiyaç varsa teklifte ayrı gösterilir.">
-    <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-2 @lg:grid-cols-2 @4xl:grid-cols-4">
       <Node icon="clock" title="Geçmiş kayıtların taşınması" sub="Önceki yılların siparişleri" />
       <Node icon="tag" title="Eksik ürün kodları" sub="Tek tek düzeltme çalışması" />
       <Node icon="order" title="Yeni mağaza kurulumu" sub="Ayrı bağlantı olarak ele alınır" />
@@ -182,7 +182,7 @@ export function ApiPermissionDataScene() {
 export function ApiMonitorScene() {
   const rows: [WIconName, string, string][] = [['clock', 'Son başarılı stok güncellemesi', 'Mağazadaki miktar ne kadar güncel?'], ['tag', 'Eşleşmeyen ürün kodları', 'Hangi depo kartı kontrol edilmeli?'], ['order', 'Bekleyen en eski sipariş', 'Sevkiyat saatine yetişmeyen kayıt var mı?'], ['merge', 'Kaynak ve hedef farkı', 'Mağazada olup ERP’de olmayan sipariş hangisi?']];
   return <Scene title="Yanıt almak yetmez: sonuç ekibin sorusuna göre izlenir" note="İzlenecek bilgiler işlemin türüne göre seçilir; uyarı kuralları teklifte yazılır.">
-    <div className="grid gap-2 sm:grid-cols-2">{rows.map(([icon, title, sub], i) => <Node key={title} icon={icon} title={title} sub={sub} tone={i === 3 ? 'human' : 'n'} />)}</div>
+    <div className="grid gap-2 @lg:grid-cols-2">{rows.map(([icon, title, sub], i) => <Node key={title} icon={icon} title={title} sub={sub} tone={i === 3 ? 'human' : 'n'} />)}</div>
   </Scene>;
 }
 
@@ -210,12 +210,12 @@ export function ApiHandoverScene() {
 
 export function ApiHandoffTestScene() {
   return <Scene title="Aynı test siparişi üç yerde açılır" note="Fark çıkarsa kayıtlar üzerinden hangi sistemde ortaya çıktığı izlenir.">
-    <div className="grid gap-2 sm:grid-cols-3">
+    <div className="grid gap-2 @lg:grid-cols-3">
       <Node icon="order" title="Mağaza" sub="Ürün miktarları ve paket durumları" />
       <Node icon="db" title="ERP" sub="Aynı sipariş, aynı miktarlar" />
       <Node icon="user" title="Mobil uygulama" sub="Müşterinin gördüğü ekran" />
     </div>
-    <div className="mt-2 grid gap-2 sm:grid-cols-2">
+    <div className="mt-2 grid gap-2 @lg:grid-cols-2">
       <Node icon="check" title="Teslim raporu" sub="Başlangıç verisi, beklenen davranış, gözlenen sonuç" tone="ok" />
       <Node icon="retry" title="Yeniden test adımları" sub="Sonraki güncellemede aynı senaryo denenebilir" tone="human" />
     </div>
@@ -224,7 +224,7 @@ export function ApiHandoffTestScene() {
 
 export function ApiMaintenanceScene() {
   return <Scene title="Bakım için üç durumu ayrı sorun" note="Aylık ödeme, canlıya geçişten sonra hangi sorumlulukları PakSoft’tan istediğinize bağlıdır.">
-    <div className="grid gap-2 sm:grid-cols-3">
+    <div className="grid gap-2 @lg:grid-cols-3">
       <Node icon="stop" title="Teslim edilen işte hata" sub="Onaylı test senaryosu çalışmıyorsa hangi koşulda düzeltilir?" tone="warn" />
       <Node icon="api" title="Sağlayıcı değişikliği" sub="Yeni API sürümüne uyarlama bakım bedeline dahil mi?" tone="warn" />
       <Node icon="order" title="Yeni talep" sub="İkinci mağaza veya kargo firması yeniden fiyatlandırılır mı?" tone="warn" />
@@ -235,7 +235,7 @@ export function ApiMaintenanceScene() {
 
 export function ApiScopeCompareScene() {
   return <Scene title="İki temsili kapsam: aynı mağaza ve ERP, farklı veri yönü" note="İkinci projede mağazadan ERP’ye de veri gittiği için iki ekibin doğrulayacağı işlem sayısı artar.">
-    <div className="grid gap-3 md:grid-cols-2">
+    <div className="grid gap-3 @2xl:grid-cols-2">
       <Lane title="A · Takip numarası aktarımı"><Node icon="db" title="ERP" sub="Takip numarası" /><Node icon="truck" title="Mağaza" sub="İki paketin numaraları ayrı görünür" tone="ok" /></Lane>
       <Lane title="B · Sipariş, stok ve iade"><Node icon="order" title="Mağaza → ERP" sub="Sipariş ve iade talebi" /><Node icon="box" title="ERP → mağaza" sub="Stok ve gönderi bilgisi" /><Node icon="check" title="Kısmi iade" sub="Yalnızca ilgili ürünün stoğunu değiştirir" tone="ok" /></Lane>
     </div>

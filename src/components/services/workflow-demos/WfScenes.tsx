@@ -47,9 +47,9 @@ const S = ({ i, children, className = '' }: { i: number; children: ReactNode; cl
 export function Scene({ title, note, children }: { title: string; note: string; children: ReactNode }) {
   const [ref, seen] = useInViewOnce<HTMLElement>();
   useEffect(() => { ref.current?.setAttribute('data-js', '1'); }, [ref]);
-  return <figure ref={ref} data-in={seen ? '1' : '0'} data-wf-scene className="wa-scene not-prose my-8 rounded-2xl border border-heritage-sand bg-[#F9FAFB] p-4 sm:p-6">
+  return <figure ref={ref} data-in={seen ? '1' : '0'} data-wf-scene className="wa-scene not-prose my-8 rounded-2xl border border-heritage-sand bg-[#F9FAFB] p-4 @lg:p-6">
     <figcaption className="mb-4 flex flex-wrap items-center gap-2"><span className="rounded-full border border-[#0F7C7B]/40 bg-white px-3 py-1 text-xs font-semibold text-[#095D5C]">Temsili akış</span><span className="text-sm font-semibold text-[#101828]">{title}</span></figcaption>
-    {children}
+    <div className="@container">{children}</div>
     <p className="mt-4 text-xs leading-5 text-gray-600">{note}</p>
   </figure>;
 }
@@ -65,14 +65,14 @@ export function Node({ icon, title, sub, tone = 'n', tag }: { icon: WIconName; t
   </div>;
 }
 /** A connector with a pulse that travels along it (vertical on phones, horizontal from md up). */
-export const Pipe = ({ label }: { label?: string }) => <div aria-hidden="true" className="wf-pipe relative mx-auto my-1 md:my-0 md:mx-1">{label && <span className="wf-pipe-label">{label}</span>}</div>;
+export const Pipe = ({ label }: { label?: string }) => <div aria-hidden="true" className="wf-pipe relative mx-auto my-1 @2xl:my-0 @2xl:mx-1">{label && <span className="wf-pipe-label">{label}</span>}</div>;
 
 /** Nodes joined by pipes. `cols` = horizontal on md. */
 export function Flow({ nodes, start = 0 }: { nodes: ReactNode[]; start?: number }) {
-  return <div className="flex flex-col items-stretch md:flex-row md:items-stretch">
+  return <div className="flex flex-col items-stretch @2xl:flex-row @2xl:items-stretch">
     {nodes.map((n, k) => <div key={k} className="contents">
-      {k > 0 && <S i={start + k * 2 - 1} className="flex items-center justify-center md:flex-none"><Pipe /></S>}
-      <S i={start + k * 2} className="md:min-w-0 md:flex-1">{n}</S>
+      {k > 0 && <S i={start + k * 2 - 1} className="flex items-center justify-center @2xl:flex-none"><Pipe /></S>}
+      <S i={start + k * 2} className="@2xl:min-w-0 @2xl:flex-1">{n}</S>
     </div>)}
   </div>;
 }
@@ -90,13 +90,13 @@ export function OrderFlowScene() {
       <Node key="c" icon="truck" title="Kargo kaydı" sub="Takip numarası mağazaya yazılır" />,
       <Node key="d" icon="bell" title="Müşteri bildirimi" sub="Takip bağlantısı seçtiğiniz kanaldan gider" />,
     ]} />
-    <S i={9} className="mt-3"><div className="grid gap-2 sm:grid-cols-2"><Node icon="clock" title="Adres eksikse" sub="Sorumlu kişiye hangi alanın tamamlanacağı bildirilir" tone="warn" /><Node icon="user" title="Kargo sistemi yanıt vermezse" sub="Yeni gönderi açılmaz; mevcut kayıt araştırılır, doğrulanamazsa kontrol listesine alınır" tone="human" /></div></S>
+    <S i={9} className="mt-3"><div className="grid gap-2 @lg:grid-cols-2"><Node icon="clock" title="Adres eksikse" sub="Sorumlu kişiye hangi alanın tamamlanacağı bildirilir" tone="warn" /><Node icon="user" title="Kargo sistemi yanıt vermezse" sub="Yeni gönderi açılmaz; mevcut kayıt araştırılır, doğrulanamazsa kontrol listesine alınır" tone="human" /></div></S>
   </Scene>;
 }
 
 export function TeamStepsScene() {
   return <Scene title="Ekibiniz hangi adımlarda devreye girer?" note="İndirim sınırı ve atama kuralları sizin işleyişinize göre belirlenir.">
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid gap-4 @2xl:grid-cols-2">
       <div><Cap>Satış talebi</Cap><Flow nodes={[<Node key="1" icon="mail" title="Web formu" sub="Yeni teklif talebi" />, <Node key="2" icon="merge" title="CRM eşleşmesi" sub="Aynı müşteriyse mevcut karta eklenir" tone="ok" />, <Node key="3" icon="user" title="Satış temsilcisi" sub="Görev açılır" tone="human" />]} start={0} /></div>
       <div><Cap>Teklif onayı</Cap><Flow nodes={[<Node key="1" icon="doc" title="Teklif hazır" sub="İndirim sınırı kontrol edilir" />, <Node key="2" icon="shield" title="Yönetici onayı" sub="Sınırı aşan teklifler buraya gelir" tone="human" />, <Node key="3" icon="retry" title="Düzeltme" sub="Gerekçesiyle hazırlayana döner" tone="warn" />]} start={4} /></div>
     </div>
@@ -115,7 +115,7 @@ export function TransformScene() {
 
 export function TestPairScene() {
   return <Scene title="İlk denemede bir normal işlem, bir istisna" note="Örnek sipariş verileri kurgusaldır.">
-    <div className="grid gap-3 md:grid-cols-2">
+    <div className="grid gap-3 @2xl:grid-cols-2">
       <S i={0}><Lane title="Normal işlem"><Node icon="order" title="Eksiksiz adresli sipariş" sub="Kargo kaydı açılır" tone="ok" /><Node icon="check" title="Beklenen sonuç" sub="Takip numarası siparişe yazılır" /></Lane></S>
       <S i={2}><Lane title="İstisna"><Node icon="order" title="Aynı sipariş ikinci kez bildirilir" sub="Mağaza aynı bildirimi tekrar gönderir" tone="warn" /><Node icon="stop" title="Beklenen sonuç" sub="İkinci kargo kaydı açılmaz" tone="stop" /></Lane></S>
     </div>
@@ -125,7 +125,7 @@ export function TestPairScene() {
 export function CostLayersScene() {
   const rows: [string, string, WIconName][] = [['Mevcut bağlantıyla takip numarasını aktarmak', 'Daha az bağlantı ve test', 'link'], ['Birden fazla taşıyıcı arasından seçim yapmak', 'Karar kuralları ve ek senaryolar', 'branch'], ['Platform aboneliği ve bakım', 'Varsa ayrıca açıklanır', 'coin']];
   return <Scene title="Maliyeti ne belirler?" note="Teklifte bağlantılar, karar kuralları ve test senaryoları ayrı ayrı ele alınır.">
-    <div className="space-y-2">{rows.map(([a, b, ic], i) => <S key={a} i={i}><div className="grid items-center gap-2 rounded-xl border border-heritage-sand bg-white p-3 sm:grid-cols-[auto_1fr_1fr]"><span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#E6F2F2] text-[#095D5C]"><WIco name={ic} /></span><span className="text-sm font-semibold text-[#101828]">{a}</span><span className="text-xs text-gray-600">{b}</span></div></S>)}</div>
+    <div className="space-y-2">{rows.map(([a, b, ic], i) => <S key={a} i={i}><div className="grid items-center gap-2 rounded-xl border border-heritage-sand bg-white p-3 @lg:grid-cols-[auto_1fr_1fr]"><span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#E6F2F2] text-[#095D5C]"><WIco name={ic} /></span><span className="text-sm font-semibold text-[#101828]">{a}</span><span className="text-xs text-gray-600">{b}</span></div></S>)}</div>
   </Scene>;
 }
 
@@ -134,7 +134,7 @@ export function CostLayersScene() {
 export function CapabilityScene() {
   const caps: [WIconName, string, string][] = [['user', 'Satış ve müşteri takibi', 'Talep CRM’e, temsilciye görev'], ['box', 'Sipariş ve stok', 'Ürün kodları depo kaydıyla eşleşir'], ['truck', 'Kargo ve teslimat', 'Paket başına ayrı takip'], ['shield', 'Onaylar', 'Tutara veya orana göre yetkili kişi'], ['doc', 'Günlük rapor', 'Bekleyen işler tek listede']];
   return <Scene title="Beş alanda otomatikleşen işler" note="Her alanın kapsamı kullandığınız uygulamaların sağladığı verilere göre belirlenir.">
-    <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">{caps.map(([ic, t, s], i) => <S key={t} i={i}><Node icon={ic} title={t} sub={s} tone={i === 3 ? 'human' : 'n'} /></S>)}</div>
+    <div className="grid gap-2 @lg:grid-cols-2 @4xl:grid-cols-5">{caps.map(([ic, t, s], i) => <S key={t} i={i}><Node icon={ic} title={t} sub={s} tone={i === 3 ? 'human' : 'n'} /></S>)}</div>
   </Scene>;
 }
 
@@ -154,7 +154,7 @@ export function RetryScene() {
 export function ToolMatchScene() {
   const t: [string, string, string][] = [['n8n', 'Sipariş durumuna göre farklı ekipler devreye giriyorsa', 'Kayıtları okuyup her aşamanın sonucunu sisteme yazabiliyor muyuz?'], ['Make', 'Siparişteki ürünleri ayrı işleyip tek raporda toplamak istiyorsanız', 'Kısmi iadede rapor toplamı doğru mu?'], ['Zapier', 'Formdan CRM’de görev açmak gibi tek bir işi bağlıyorsanız', 'Bağlantı özel form alanlarını aktarabiliyor mu?'], ['Python', 'Depo dosyalarındaki ürün kodlarını size özgü kurallarla eşleştiriyorsanız', 'Eşleşmeyen kodlar stoktan ayrılıyor mu?']];
   return <Scene title="Hangi durumda hangi araç denenir?" note="Aynı iş birden fazla araçla yapılabilir; işlem sayısı, abonelik gideri ve akışı sonradan kimin güncelleyeceği birlikte değerlendirilir.">
-    <div className="grid gap-3 sm:grid-cols-2">{t.map(([n, w, q], i) => <S key={n} i={i}><div className="h-full rounded-xl border border-heritage-sand bg-white p-3"><span className="inline-block rounded-md bg-[#095D5C] px-2 py-0.5 text-xs font-semibold text-white">{n}</span><p className="mt-2 text-sm text-[#101828]">{w}</p><p className="mt-2 border-t border-heritage-sand pt-2 text-xs text-gray-600"><span className="font-semibold text-[#095D5C]">İlk kontrol: </span>{q}</p></div></S>)}</div>
+    <div className="grid gap-3 @lg:grid-cols-2">{t.map(([n, w, q], i) => <S key={n} i={i}><div className="h-full rounded-xl border border-heritage-sand bg-white p-3"><span className="inline-block rounded-md bg-[#095D5C] px-2 py-0.5 text-xs font-semibold text-white">{n}</span><p className="mt-2 text-sm text-[#101828]">{w}</p><p className="mt-2 border-t border-heritage-sand pt-2 text-xs text-gray-600"><span className="font-semibold text-[#095D5C]">İlk kontrol: </span>{q}</p></div></S>)}</div>
   </Scene>;
 }
 
@@ -181,14 +181,14 @@ export function ReconcileScene() {
 export function ProcessRailScene() {
   const steps: [WIconName, string, string][] = [['search', '1. Akışı çıkarırız', 'Adım, sorumlu ve uygulama tek şemada'], ['flag', '2. Sınırı yazarız', 'İlk teslimata girenler ve sonraya kalanlar'], ['link', '3. Bağlantıları deneriz', 'Örnek verilerle okuma ve yazma'], ['check', '4. Kabul testi', 'Beklenen sonuç ile gerçekleşen karşılaştırılır'], ['server', '5. Sınırlı kullanım', 'Önce seçtiğiniz bir ekipte; sonra devir']];
   return <Scene title="İlk görüşmeden teslimata beş adım" note="Süre; bağlantı izinlerine, onay kurallarına ve test için ayrılacak zamana bağlıdır.">
-    <ol className="grid gap-2 md:grid-cols-5">{steps.map(([ic, t, s], i) => <li key={t}><S i={i} className="h-full"><Node icon={ic} title={t} sub={s} tone={i === 3 ? 'ok' : 'n'} /></S></li>)}</ol>
+    <ol className="grid gap-2 @2xl:grid-cols-5">{steps.map(([ic, t, s], i) => <li key={t}><S i={i} className="h-full"><Node icon={ic} title={t} sub={s} tone={i === 3 ? 'ok' : 'n'} /></S></li>)}</ol>
   </Scene>;
 }
 
 export function DeliverablesScene() {
   const d: [WIconName, string, string][] = [['branch', 'İş akışı şeması', 'Hangi kararı kimin verdiğini gösterir'], ['check', 'Test sonuçları', 'Denenen senaryolar ve açık konular'], ['doc', 'Kullanım kılavuzu', 'Bekleyeni bulma, durdurma, kaldığı yerden sürdürme']];
   return <Scene title="Teslimde ekibinizin elinde ne olur?" note="Teslim sonrası bakım ve yeni kural talepleri teklif aşamasında ayrıca belirlenir.">
-    <div className="grid gap-2 sm:grid-cols-3">{d.map(([ic, t, s], i) => <S key={t} i={i}><Node icon={ic} title={t} sub={s} /></S>)}</div>
+    <div className="grid gap-2 @lg:grid-cols-3">{d.map(([ic, t, s], i) => <S key={t} i={i}><Node icon={ic} title={t} sub={s} /></S>)}</div>
   </Scene>;
 }
 
@@ -196,9 +196,9 @@ export function DeliverablesScene() {
 
 export function CancelScene() {
   return <Scene title="Paket hazırlandıktan sonra gelen iptal" note="Paket yola çıktıysa ekip, taşıyıcının sunduğu seçeneklere göre karar verir.">
-    <div className="grid gap-3 md:grid-cols-[1fr_auto_1fr] md:items-stretch">
+    <div className="grid gap-3 @2xl:grid-cols-[1fr_auto_1fr] @2xl:items-stretch">
       <S i={0}><Node icon="order" title="İptal talebi geldi" sub="Paket hazırlanmış" tone="warn" /></S>
-      <S i={1} className="hidden items-center md:flex"><Pipe /></S>
+      <S i={1} className="hidden items-center @2xl:flex"><Pipe /></S>
       <S i={2}><div className="space-y-2"><Node icon="box" title="Paket depodaysa" sub="Depo görevi kapanır, kalan ürünün kaydı açık kalır" tone="ok" /><Node icon="truck" title="Paket yola çıktıysa" sub="Talep müşteri hizmetlerine yönlenir" tone="human" /></div></S>
     </div>
   </Scene>;
@@ -219,14 +219,14 @@ export function FirstReplyScene() {
 export function CostPayersScene() {
   const g: [WIconName, string, string, string][] = [['user', 'PakSoft’a', 'Analiz, kurulum, test; isteğe bağlı izleme ve bakım', 'Teklifteki ödeme planına göre'], ['layers', 'Platform sağlayıcısına', 'Otomasyon platformu aboneliği', 'Ücretli plan gerekiyorsa'], ['server', 'Altyapı ve servis sağlayıcılarına', 'Sunucu, yedekleme, API veya mesaj kullanımı', 'Sağlayıcının tarifesine göre']];
   return <Scene title="Hangi gider kime ödenir?" note="Tutarlar bu sayfada gösterilmez; kalemler teklifte ayrı ayrı yazılır.">
-    <div className="grid gap-3 md:grid-cols-3">{g.map(([ic, t, s, w], i) => <S key={t} i={i}><div className="h-full rounded-xl border border-heritage-sand bg-white p-3"><span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#E6F2F2] text-[#095D5C]"><WIco name={ic} /></span><p className="mt-2 text-sm font-semibold text-[#101828]">{t}</p><p className="mt-1 text-xs text-gray-700">{s}</p><p className="mt-2 border-t border-heritage-sand pt-2 text-xs text-gray-600">{w}</p></div></S>)}</div>
+    <div className="grid gap-3 @2xl:grid-cols-3">{g.map(([ic, t, s, w], i) => <S key={t} i={i}><div className="h-full rounded-xl border border-heritage-sand bg-white p-3"><span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#E6F2F2] text-[#095D5C]"><WIco name={ic} /></span><p className="mt-2 text-sm font-semibold text-[#101828]">{t}</p><p className="mt-1 text-xs text-gray-700">{s}</p><p className="mt-2 border-t border-heritage-sand pt-2 text-xs text-gray-600">{w}</p></div></S>)}</div>
   </Scene>;
 }
 
 export function WorkModelsScene() {
   const m: [string, string, string][] = [['Danışmanlık', 'Süreci inceler, bağlantı ve test planını önerir', 'Kurulumu ve günlük takibi siz üstlenirsiniz'], ['Uygulama', 'Akışı kurar, test eder, kullanımını gösterir', 'Test sonuçlarını onaylar, teslimden sonra yönetirsiniz'], ['Uygulama ve süreklilik', 'Anlaşılan kapsamda akışı izler ve günceller', 'İş kurallarındaki değişiklikleri bildirirsiniz']];
   return <Scene title="Üç çalışma modeli, üç farklı sorumluluk dağılımı" note="Kapsam; sabit ücret, başlangıç fiyatı veya ücretsiz destek süresi içermez.">
-    <div className="grid gap-3 md:grid-cols-3">{m.map(([n, a, b], i) => <S key={n} i={i}><div className="h-full rounded-xl border border-heritage-sand bg-white p-3"><p className="text-sm font-semibold text-[#095D5C]">{n}</p><p className="mt-2 text-xs text-gray-700"><span className="font-semibold">PakSoft: </span>{a}</p><p className="mt-2 text-xs text-gray-700"><span className="font-semibold">Ekibiniz: </span>{b}</p></div></S>)}</div>
+    <div className="grid gap-3 @2xl:grid-cols-3">{m.map(([n, a, b], i) => <S key={n} i={i}><div className="h-full rounded-xl border border-heritage-sand bg-white p-3"><p className="text-sm font-semibold text-[#095D5C]">{n}</p><p className="mt-2 text-xs text-gray-700"><span className="font-semibold">PakSoft: </span>{a}</p><p className="mt-2 text-xs text-gray-700"><span className="font-semibold">Ekibiniz: </span>{b}</p></div></S>)}</div>
   </Scene>;
 }
 
@@ -234,7 +234,7 @@ export function WorkModelsScene() {
 
 export function HubScene() {
   return <Scene title="Mağaza, kargo ve CRM tek akışta buluşur" note="Hangi sistemle hangi yönde veri alışverişi yapılabileceği, uygulamanın sunduğu bağlantılara bağlıdır.">
-    <div className="grid items-center gap-3 md:grid-cols-[1fr_auto_1fr]">
+    <div className="grid items-center gap-3 @2xl:grid-cols-[1fr_auto_1fr]">
       <div className="space-y-2"><S i={0}><Node icon="order" title="Mağaza" sub="ikas, Shopify, WooCommerce" /></S><S i={1}><Node icon="user" title="CRM" sub="Müşteri ve teklif kayıtları" /></S></div>
       <S i={2} className="flex justify-center"><div className="rounded-2xl border border-[#0F7C7B] bg-[#095D5C] px-4 py-5 text-center text-white"><WIco name="webhook" className="mx-auto h-7 w-7" /><p className="mt-1 text-sm font-semibold">İş akışı</p><p className="text-[11px] text-white/80">Kurallar · onay · kayıt</p></div></S>
       <div className="space-y-2"><S i={3}><Node icon="truck" title="Kargo firması" sub="Etiket ve takip" /></S><S i={4}><Node icon="bell" title="Bildirim" sub="E-posta veya mesajlaşma" /></S></div>
