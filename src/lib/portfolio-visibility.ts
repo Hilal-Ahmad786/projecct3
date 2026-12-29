@@ -17,13 +17,16 @@ export const PORTFOLIO_STATUSES: readonly PortfolioStatus[] = ['verified', 'conf
 type StatusEntry = { status: PortfolioStatus; note?: string };
 const STATUSES = (statusFile as { statuses: Record<string, StatusEntry> }).statuses;
 
-type Entry = { url?: string | null; link?: string | null; title?: string | null };
+type Entry = { url?: string | null; link?: string | null; title?: string | null; name?: string | null };
 
-/** The key used in portfolio-status.json: the live link when there is one, else "service|title". */
-export function portfolioKey(slug: string, item: Entry): string {
+/**
+ * The key used in portfolio-status.json: the live link, normalised (no scheme, no "www.", no
+ * trailing slash, lower case), else "scope|name" when there is no link.
+ */
+export function portfolioKey(scope: string, item: Entry): string {
   const link = (item.url || item.link || '').trim();
-  if (/^https?:\/\//i.test(link)) return link.toLowerCase().replace(/\/+$/, '');
-  return `${slug}|${(item.title || '').trim()}`;
+  if (/^https?:\/\//i.test(link)) return link.toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/+$/, '');
+  return `${scope}|${(item.title || item.name || '').trim()}`;
 }
 
 export function portfolioStatus(slug: string, item: Entry): PortfolioStatus {
@@ -35,4 +38,17 @@ export function portfolioStatus(slug: string, item: Entry): PortfolioStatus {
 export function visibleCaseStudies<T extends object = any>(slug: string, items: T[] | null | undefined): T[] {
   if (!items) return [];
   return items.filter((item) => portfolioStatus(slug, item as Entry) === 'verified');
+}
+
+/**
+ * Project table (the /projects gallery, featured lists, fallback list): only "verified" projects are
+ * listed as client work. A project's key is its link (projectUrl), else "projects|slug".
+ * Detail pages are not affected by this filter.
+ */
+export function clientWorkOnly<T extends object>(projects: T[] | null | undefined): T[] {
+  if (!projects) return [];
+  return projects.filter((p) => {
+    const x = p as { projectUrl?: string | null; slug?: string };
+    return portfolioStatus('projects', { url: x.projectUrl, title: x.slug }) === 'verified';
+  });
 }

@@ -1,5 +1,6 @@
 import { getPrisma } from '@/lib/db/prisma';
 import { unstable_cache } from 'next/cache';
+import { clientWorkOnly } from '@/lib/portfolio-visibility';
 import {
   fallbackServices,
   fallbackServicesLocalized,
@@ -323,7 +324,7 @@ export const getServicesIndex = unstable_cache(
 
 // ==================== PROJECT QUERIES ====================
 
-export const getPublishedProjects = unstable_cache(
+const getPublishedProjectsCached = unstable_cache(
   async (locale?: string, category?: string) => {
     if (forceBaked()) return fallbackProjectList(locale, category);
     const where: Record<string, unknown> = { status: { in: ['published', 'PUBLISHED', 'active'] } };
@@ -349,6 +350,9 @@ export const getPublishedProjects = unstable_cache(
   { revalidate: 604800, tags: ['projects'] },
 );
 
+// Status filter is applied outside the cache so a change in portfolio-status.json takes effect on deploy.
+export const getPublishedProjects = async (locale?: string, category?: string) => clientWorkOnly(await getPublishedProjectsCached(locale, category));
+
 // Merge a baked fallback project down to a single locale, reusing the same
 // translation-merge logic the DB path uses.
 function fallbackProjectList(locale?: string, category?: string) {
@@ -370,7 +374,7 @@ function fallbackForLocale(p: any, locale?: string) {
 // project row and its 5 translations. The previous path (admin getProjects with
 // `include: { translations: true }`) pulled full localized content for every card,
 // which was the main data-transfer drain. Cached for 1h like the other public reads.
-export const getProjectsForGallery = unstable_cache(
+const getProjectsForGalleryCached = unstable_cache(
   async (limit = 50) => {
     if (forceBaked()) return fallbackProjects.slice(0, limit);
     try {
@@ -405,7 +409,10 @@ export const getProjectsForGallery = unstable_cache(
   { revalidate: 604800, tags: ['projects'] },
 );
 
-export const getFeaturedProjects = unstable_cache(
+// Status filter is applied outside the cache so a change in portfolio-status.json takes effect on deploy.
+export const getProjectsForGallery = async (limit = 50) => clientWorkOnly(await getProjectsForGalleryCached(limit));
+
+const getFeaturedProjectsCached = unstable_cache(
   async (locale?: string) => {
     if (forceBaked()) {
       return fallbackProjects.filter((p) => p.featured).map((p) => mergeProjectTranslation(fallbackForLocale(p, locale), locale));
@@ -431,6 +438,9 @@ export const getFeaturedProjects = unstable_cache(
   ['public:projects-featured'],
   { revalidate: 604800, tags: ['projects'] },
 );
+
+// Status filter is applied outside the cache so a change in portfolio-status.json takes effect on deploy.
+export const getFeaturedProjects = async (locale?: string) => clientWorkOnly(await getFeaturedProjectsCached(locale));
 
 export const getPublishedProjectBySlug = unstable_cache(
   async (slug: string, locale?: string) => {

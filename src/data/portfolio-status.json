@@ -1,10 +1,29 @@
 {
-  "_help": "Set the status of each case study here. Only 'verified' entries are shown as client work. Anything not listed is 'unverified' and hidden. Statuses: verified | confidential | internal | illustrative | unverified. Key = the project's live link (https, lower case, no trailing slash) or 'service-slug|title' when it has no link. Entries with a status other than verified stay stored and can be switched on by changing the status.",
+  "_help": "Set the status of each case study or project here. Only 'verified' entries are shown as client work. Anything not listed is 'unverified' and hidden. Statuses: verified | confidential | internal | illustrative | unverified. Key = the project's link without https://, www. and trailing slash, in lower case; or 'scope|name' when it has no link (scope = service slug, or 'projects' with the project slug). Entries are never deleted; change the status to show or hide one. Project detail pages are not affected.",
   "statuses": {
-    "https://ankarapert.com.tr": { "status": "verified", "note": "Set from the owner's instruction 'keep the 5 real linked entries' (29 Dec 2026). Change if wrong." },
-    "https://arabannakit.com": { "status": "verified", "note": "Same as above." },
-    "https://www.hasarliaracnoktasi.com": { "status": "verified", "note": "Same as above." },
-    "https://myterracecaferestaurant.com/en": { "status": "verified", "note": "Same as above." },
-    "https://724dijital.com": { "status": "verified", "note": "Same as above." }
+    "ankarapert.com.tr": {
+      "status": "verified",
+      "note": "Ankara PERT: pre-set because the owner said to keep the 5 real linked entries (29 Dec 2026). Applies to the service case studies and to the Project table entry with the same link. Change if wrong."
+    },
+    "arabannakit.com": {
+      "status": "verified",
+      "note": "Araban Nakit: pre-set because the owner said to keep the 5 real linked entries (29 Dec 2026). Applies to the service case studies and to the Project table entry with the same link. Change if wrong."
+    },
+    "hasarliaracnoktasi.com": {
+      "status": "verified",
+      "note": "Hasarlı Araç Noktası: pre-set because the owner said to keep the 5 real linked entries (29 Dec 2026). Applies to the service case studies and to the Project table entry with the same link. Change if wrong."
+    },
+    "myterracecaferestaurant.com/en": {
+      "status": "verified",
+      "note": "My Terrace Cafe: pre-set because the owner said to keep the 5 real linked entries (29 Dec 2026). Applies to the service case studies and to the Project table entry with the same link. Change if wrong."
+    },
+    "724dijital.com": {
+      "status": "verified",
+      "note": "724 Dijital: pre-set because the owner said to keep the 5 real linked entries (29 Dec 2026). Applies to the service case studies and to the Project table entry with the same link. Change if wrong."
+    },
+    "projects|job-hunter-bot": {
+      "status": "internal",
+      "note": "Own tool, no client. Owner instruction 29 Dec 2026. Not shown as client work."
+    }
   }
 }
