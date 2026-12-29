@@ -6,116 +6,10 @@ import LocalizedLink from '@/components/LocalizedLink';
 import { EnvelopeIcon, PhoneIcon, MapPinIcon } from '@heroicons/react/24/outline';
 import { FaLinkedin, FaXTwitter, FaGithub, FaInstagram, FaYoutube, FaFacebook } from 'react-icons/fa6';
 import { useTranslations, useSectionTranslations } from '@/hooks/useTranslations';
+import { MAIN_MENU, MENU_GROUP_NAMES, MENU_ITEM_LABELS, ALL_SERVICES_LABEL, type MenuLocale } from '@/data/mainMenu';
 import { SOCIAL_PROFILES, type SocialKey } from '@/config/site';
 import type { IconType } from 'react-icons';
 
-// ── Service columns ─────────────────────────────────────────────────────
-const SERVICE_COLS = [
-  {
-    colKey: 'webDev',
-    heading: 'Web Development',
-    href: '/services/web-development',
-    links: [
-      { linkKey: 'frontendDevelopment',   label: 'Frontend Development',    href: '/services/frontend-development'    },
-      { linkKey: 'backendDevelopment',    label: 'Backend Development',     href: '/services/backend-development'     },
-      { linkKey: 'fullStackDevelopment',  label: 'Full-Stack Development',  href: '/services/full-stack-development'  },
-      { linkKey: 'eCommerceSolutions',    label: 'E-Commerce Solutions',    href: '/services/e-commerce'              },
-      { linkKey: 'saasDevelopment',       label: 'SaaS Development',        href: '/services/saas-development'        },
-      { linkKey: 'apiDevelopment',        label: 'API Development',         href: '/services/api-development'         },
-      { linkKey: 'wordPressDevelopment',  label: 'WordPress Development',   href: '/services/wordpress-development'   },
-      { linkKey: 'progressiveWebApps',    label: 'Progressive Web Apps',    href: '/services/progressive-web-apps'    },
-      { linkKey: 'web3Blockchain',        label: 'Web3 & Blockchain',       href: '/services/web3-blockchain'         },
-      { linkKey: 'enterpriseSoftware',    label: 'Enterprise Software',     href: '/services/enterprise-software'     },
-    ],
-  },
-  {
-    colKey: 'mobile',
-    heading: 'Mobile & Apps',
-    href: '/services/mobile-development',
-    links: [
-      { linkKey: 'iosDevelopment',        label: 'iOS Development',         href: '/services/ios-development'         },
-      { linkKey: 'androidDevelopment',    label: 'Android Development',     href: '/services/android-development'     },
-      { linkKey: 'flutterDevelopment',    label: 'Flutter Development',     href: '/services/flutter-development'     },
-      { linkKey: 'reactNativeApps',       label: 'React Native Apps',       href: '/services/react-native-development'},
-      { linkKey: 'crossPlatformApps',     label: 'Cross-Platform Apps',     href: '/services/cross-platform-apps'     },
-      { linkKey: 'mvpDevelopment',        label: 'MVP Development',         href: '/services/mvp-development'         },
-      { linkKey: 'noCodeLowCode',         label: 'No-Code / Low-Code',      href: '/services/no-code-low-code'        },
-    ],
-  },
-  {
-    colKey: 'ai',
-    heading: 'AI & Machine Learning',
-    href: '/services/ai-solutions',
-    links: [
-      { linkKey: 'aiConsultingStrategy',  label: 'AI Consulting & Strategy',href: '/services/ai-consulting-strategy'  },
-      { linkKey: 'machineLearning',       label: 'Machine Learning',        href: '/services/machine-learning'        },
-      { linkKey: 'chatbotDevelopment',    label: 'Chatbot Development',     href: '/services/chatbot-development'     },
-      { linkKey: 'llmFineTuning',         label: 'LLM Fine-Tuning',         href: '/services/llm-finetuning'          },
-      { linkKey: 'promptEngineering',     label: 'Prompt Engineering',      href: '/services/prompt-engineering'      },
-      { linkKey: 'ragSolutions',          label: 'RAG Solutions',           href: '/services/rag-solutions'           },
-      { linkKey: 'aiAgents',              label: 'AI Agents',               href: '/services/ai-agents'               },
-      { linkKey: 'computerVision',        label: 'Computer Vision',         href: '/services/computer-vision'         },
-      { linkKey: 'pythonAutomation',      label: 'Python Automation',       href: '/services/python-automation'       },
-      { linkKey: 'mlopsDeployment',       label: 'MLOps Deployment',        href: '/services/mlops-deployment'        },
-      { linkKey: 'conversationalAi', label: 'Conversational AI', href: '/services/conversational-ai' },
-      { linkKey: 'llmServices', label: 'LLM Services', href: '/services/llm-services' },
-    ],
-  },
-  {
-    colKey: 'marketing',
-    heading: 'Digital Marketing',
-    href: '/services/seo',
-    links: [
-      { linkKey: 'seoServices',           label: 'SEO Services',            href: '/services/seo'                     },
-      { linkKey: 'googleAds',             label: 'Google Ads',              href: '/services/google-ads'              },
-      { linkKey: 'metaAds',               label: 'Meta Ads',                href: '/services/meta-ads'                },
-      { linkKey: 'socialMediaMarketing',  label: 'Social Media Marketing',  href: '/services/social-media-marketing'  },
-      { linkKey: 'tikTokMarketing',       label: 'TikTok Marketing',        href: '/services/tiktok-marketing'        },
-      { linkKey: 'linkedInMarketing',     label: 'LinkedIn Marketing',      href: '/services/linkedin-marketing'      },
-      { linkKey: 'whatsAppMarketing',     label: 'WhatsApp Marketing',      href: '/services/whatsapp-marketing'      },
-      { linkKey: 'emailMarketing',        label: 'Email Marketing',         href: '/services/email-marketing'         },
-      { linkKey: 'contentMarketing',      label: 'Content Marketing',       href: '/services/content-marketing'       },
-      { linkKey: 'marketingAutomation',   label: 'Marketing Automation',    href: '/services/marketing-automation'    },
-      { linkKey: 'digitalMarketing', label: 'Digital Marketing', href: '/services/digital-marketing' },
-      { linkKey: 'marketplaceAds', label: 'Marketplace Ads', href: '/services/marketplace-ads' },
-    ],
-  },
-  {
-    colKey: 'design',
-    heading: 'Design & Creative',
-    href: '/services/ui-ux-design',
-    links: [
-      { linkKey: 'uiUxDesign',            label: 'UI/UX Design',            href: '/services/ui-ux-design'            },
-      { linkKey: 'webDesign',             label: 'Web Design',              href: '/services/web-design'              },
-      { linkKey: 'graphicDesign',         label: 'Graphic Design',          href: '/services/graphic-design'          },
-      { linkKey: 'logoBrandIdentity',     label: 'Logo & Brand Identity',   href: '/services/logo-brand-identity'     },
-      { linkKey: 'brandStrategy',         label: 'Brand Strategy',          href: '/services/brand-strategy'          },
-      { linkKey: 'motionGraphics',        label: 'Motion Graphics',         href: '/services/motion-graphics'         },
-      { linkKey: '3dArVr',               label: 'AR / VR Development',     href: '/services/ar-development'          },
-      { linkKey: 'croAbTesting',          label: 'CRO & A/B Testing',       href: '/services/cro'                     },
-    ],
-  },
-  {
-    colKey: 'devops',
-    heading: 'DevOps & Infrastructure',
-    href: '/services/devops-cloud',
-    links: [
-      { linkKey: 'devOpsCiCd',            label: 'DevOps & CI/CD',          href: '/services/ci-cd-pipelines'         },
-      { linkKey: 'cloudMigration',        label: 'Cloud Migration',         href: '/services/cloud-migration'         },
-      { linkKey: 'dataAnalyticsBi',       label: 'Data Analytics & BI',     href: '/services/data-analytics'          },
-      { linkKey: 'cybersecurity',         label: 'Cybersecurity',           href: '/services/cybersecurity'           },
-      { linkKey: 'databaseServices',      label: 'Database Services',       href: '/services/database-services'       },
-      { linkKey: 'performanceOptimization',label:'Performance Optimization', href: '/services/performance-optimization'},
-      { linkKey: 'managedServices',       label: 'Managed Services',        href: '/services/managed-services'        },
-      { linkKey: 'techConsulting',        label: 'Tech Consulting',         href: '/services/technology-consulting'   },
-      { linkKey: 'digitalTransformation', label: 'Digital Transformation', href: '/services/digital-transformation' },
-      { linkKey: 'aiStrategy', label: 'AI Strategy', href: '/services/ai-strategy' },
-      { linkKey: 'growthStrategy', label: 'Growth Strategy', href: '/services/growth-strategy' },
-      { linkKey: 'startupServices', label: 'Startup Services', href: '/services/startup-services' },
-      { linkKey: 'staffAugmentation', label: 'Staff Augmentation', href: '/services/staff-augmentation' },
-    ],
-  },
-];
 
 // Built from SOCIAL_PROFILES in config/site.ts so the footer and the
 // Organization `sameAs` can never drift apart. Only profiles listed there are
@@ -159,7 +53,7 @@ function FooterWrap({ children, className = '' }: { children: React.ReactNode; c
 }
 
 export default function Footer() {
-  const { dir } = useTranslations();
+  const { dir, locale } = useTranslations();
   const t = useSectionTranslations('footer');
 
   // Newsletter signup state
@@ -376,47 +270,39 @@ export default function Footer() {
             </LocalizedLink>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-5">
-            {/* prefetch={false} on these ~60 service links: Next prefetches every
-               link that scrolls into view, so the footer alone fired dozens of
-               server renders per visit. Clicks still navigate normally. */}
-            {SERVICE_COLS.map(({ colKey, heading, href, links }) => {
-              const translatedHeading = (t(`servicesSection.cols.${colKey}`) as string) || heading;
-              return (
-                <nav
-                  key={colKey}
-                  className="bg-white/[0.03] border border-gray-800/70 rounded-lg p-5 hover:border-accent-emerald/25 transition-colors"
-                  aria-label={`${translatedHeading} services`}
-                >
-                  <LocalizedLink
-                    href={href}
-                    prefetch={false}
-                    className="block text-[11px] font-bold uppercase tracking-[0.14em] text-accent-emerald hover:text-emerald-400 mb-4 transition-colors leading-tight"
-                  >
-                    {translatedHeading}
-                  </LocalizedLink>
-                  <ul className="space-y-2.5">
-                    {links.map(({ linkKey, label, href: lhref }) => {
-                      const raw = t(`serviceLinks.${linkKey}`) as string;
-                      // translator returns the key path when missing — fall back to the hardcoded label
-                      const translatedLabel = raw && !raw.includes('serviceLinks.') ? raw : label;
-                      return (
-                        <li key={lhref}>
-                          <LocalizedLink
-                            href={lhref}
-                            prefetch={false}
-                            className="text-[13px] text-gray-400 hover:text-white transition-colors leading-snug block"
-                          >
-                            {translatedLabel}
-                          </LocalizedLink>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </nav>
-              );
-            })}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
+            {/* Same 16 items as the main menu. prefetch={false}: avoid a server
+               render per link as the footer scrolls into view. */}
+            {MAIN_MENU.map(({ key, items }) => (
+              <nav
+                key={key}
+                className="bg-white/[0.03] border border-gray-800/70 rounded-lg p-5 hover:border-accent-emerald/25 transition-colors"
+                aria-label={MENU_GROUP_NAMES[key][locale as MenuLocale]}
+              >
+                <p className="block text-[11px] font-bold uppercase tracking-[0.14em] text-accent-emerald mb-4 leading-tight">
+                  {MENU_GROUP_NAMES[key][locale as MenuLocale]}
+                </p>
+                <ul className="space-y-1">
+                  {items.map(slug => (
+                    <li key={slug}>
+                      <LocalizedLink
+                        href={`/services/${slug}`}
+                        prefetch={false}
+                        className="text-[13px] text-gray-300 hover:text-white transition-colors leading-snug flex items-center min-h-[36px]"
+                      >
+                        {MENU_ITEM_LABELS[slug][locale as MenuLocale]}
+                      </LocalizedLink>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
           </div>
+          <p className="mt-6 text-sm">
+            <LocalizedLink href="/services" className="text-gray-300 hover:text-accent-emerald transition-colors">
+              {ALL_SERVICES_LABEL[locale as MenuLocale]} →
+            </LocalizedLink>
+          </p>
         </FooterWrap>
       </div>
 
