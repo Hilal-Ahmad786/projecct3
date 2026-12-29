@@ -41,6 +41,7 @@ function AccordionItem({
       <button
         onClick={onToggle}
         aria-expanded={isOpen}
+        aria-controls={`faq-answer-${index}`}
         className="w-full flex items-center justify-between gap-4 p-5 md:p-6 text-start transition-colors"
       >
         <span className="font-semibold text-base md:text-lg text-gray-900 leading-snug">{item.question}</span>
@@ -57,21 +58,15 @@ function AccordionItem({
           </motion.svg>
         </span>
       </button>
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
-          >
-            <div className="px-5 md:px-6 pb-6">
-              <div className={`w-12 h-0.5 bg-gradient-to-r ${colors.gradient} mb-4`} />
-              <p className="text-gray-600 text-[15px] md:text-base leading-7 md:leading-8">{item.answer}</p>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* All answers stay in the HTML; a closed one is collapsed, not removed. */}
+      <div id={`faq-answer-${index}`} aria-hidden={!isOpen} className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
+        <div className="min-h-0 overflow-hidden">
+          <div className="px-5 md:px-6 pb-6">
+            <div className={`w-12 h-0.5 bg-gradient-to-r ${colors.gradient} mb-4`} />
+            <p className="text-gray-600 text-[15px] md:text-base leading-7 md:leading-8">{item.answer}</p>
+          </div>
+        </div>
+      </div>
     </motion.div>
   );
 }
@@ -204,6 +199,20 @@ export default function ServiceFAQPage({
               )}
             </motion.div>
           </AnimatePresence>
+
+          {/* Questions in the other tabs stay in the HTML too (hidden until their tab is chosen),
+              so crawlers and no-JS readers get every answer, not only the first tab's. */}
+          {faq.filter((f) => f.category !== activeCategory).map((f) => (
+            <div key={f.category} hidden>
+              <h2>{f.category}</h2>
+              {f.items.map((item, i) => (
+                <div key={i}>
+                  <h3>{item.question}</h3>
+                  <p>{item.answer}</p>
+                </div>
+              ))}
+            </div>
+          ))}
         </div>
 
         {/* Still have questions? */}
