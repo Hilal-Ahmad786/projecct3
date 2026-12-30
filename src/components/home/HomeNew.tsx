@@ -55,9 +55,9 @@ export function HomeNeeds({ locale }: { locale: Locale }) {
             {copy.needs.all} <Arrow className="h-4 w-4" />
           </Link>
         </div>
-        <div className="grid gap-0 md:grid-cols-3 md:divide-x rtl:md:divide-x-reverse divide-[#EAECF0]">
+        <div className="grid gap-0 md:grid-cols-3">
           {copy.needs.items.map((n, i) => (
-            <div key={i} className="py-6 md:py-2 md:px-8 first:md:ps-0 last:md:pe-0 border-t md:border-t-0 border-[#EAECF0] first:border-t-0">
+            <div key={i} className="py-6 md:py-2 md:px-8 md:first:ps-0 md:last:pe-0 border-t md:border-t-0 md:border-s border-[#EAECF0] first:border-t-0 md:first:border-s-0">
               <h3 className="text-[22px] md:text-[26px] leading-[1.24] tracking-[-0.02em] font-medium text-[#101828]">{n.title}</h3>
               <p className="mt-3 text-[16px] leading-[1.6] text-[#4A5565]">{n.description}</p>
               <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
