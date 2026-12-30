@@ -98,10 +98,10 @@ export default async function HomePage({ params }: PageProps) {
       <BusinessSolutionsSection locale={validLocale} />
       <MarketingJourneySection locale={validLocale} />
       <AutomationUseCasesSection locale={validLocale} />
-      <ProjectDetailSection />
       <HomeWhy locale={validLocale} />
+      <ProjectDetailSection merged />
       <HomeHow locale={validLocale} />
-      <ClientJourneyRoadmap />
+      <ClientJourneyRoadmap merged />
       <TestimonialsSection />
       <OngoingSupportSection locale={validLocale} />
       <FAQSection />

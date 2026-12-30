@@ -24,13 +24,16 @@ const NEED_LINKS: string[][] = [
 ]
 
 // Real projects with a screenshot already in /public. kind: client | own | demo
-const PROJECTS: { id: string; image: string; kind: 'client' | 'own' | 'demo' }[] = [
-  { id: 'canceviz-hurma', image: '/images/portfolio/canceviz-hurma.png', kind: 'client' },
-  { id: 'termopazar', image: '/images/portfolio/termopazar.png', kind: 'client' },
-  { id: 'sun-container', image: '/images/portfolio/sun-container.png', kind: 'client' },
-  { id: 'sivtechmakina', image: '/images/portfolio/sivtechmakina.png', kind: 'client' },
-  { id: 'primetaxi', image: '/images/portfolio/primetaxi.png', kind: 'client' },
-  { id: 'menuqr-lab', image: '/images/portfolio/menuqr-lab.png', kind: 'own' },
+const PROJECTS: { id: string; name: string; image: string; kind: 'client' | 'own' | 'demo' }[] = [
+  { id: 'canceviz-hurma', name: 'Canceviz Hurma', image: '/images/portfolio/home/canceviz-hurma.webp', kind: 'client' },
+  { id: 'termopazar', name: 'Termopazar', image: '/images/portfolio/home/termopazar.webp', kind: 'client' },
+  { id: 'sun-container', name: 'Sun Container', image: '/images/portfolio/home/sun-container.webp', kind: 'client' },
+  { id: 'sivtechmakina', name: 'SivTech Makina', image: '/images/portfolio/home/sivtechmakina.webp', kind: 'client' },
+  { id: 'primetaxi', name: 'PrimeTaxi', image: '/images/portfolio/home/primetaxi.webp', kind: 'client' },
+  { id: 'lamees', name: 'Lamees', image: '/images/portfolio/home/lamees.webp', kind: 'client' },
+  { id: 'psikologlar', name: 'psikologlar.online', image: '/images/portfolio/home/psikologlar.webp', kind: 'client' },
+  { id: 'menuqr-lab', name: 'MenuQR Lab', image: '/images/portfolio/home/menuqr-lab.webp', kind: 'own' },
+  { id: 'otograde', name: 'Oto Grade', image: '/images/portfolio/home/otograde.webp', kind: 'own' },
 ]
 
 const eyebrow = 'text-[13px] font-medium tracking-wide text-[#0F7C7B]'
@@ -93,7 +96,7 @@ export function HomeProjects({ locale }: { locale: Locale }) {
             const [category, description] = copy.projects.items[p.id]
             return (
               <Link key={p.id} href={href('/projects')} className="group block rounded-xl border border-[#EAECF0] bg-white overflow-hidden transition-colors hover:border-[#0F7C7B]">
-                <div className="relative aspect-[16/10] bg-[#F9FAFB] border-b border-[#EAECF0] overflow-hidden">
+                <div className="relative aspect-[2/1] bg-[#F9FAFB] border-b border-[#EAECF0] overflow-hidden">
                   <Image src={p.image} alt={description} fill sizes="(min-width:1024px) 400px, (min-width:640px) 50vw, 100vw" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]" />
                 </div>
                 <div className="p-5">
@@ -101,7 +104,7 @@ export function HomeProjects({ locale }: { locale: Locale }) {
                     <span className="text-[13px] font-medium text-[#0F7C7B]">{category}</span>
                     <span className="text-[12px] text-[#596579] border border-[#EAECF0] rounded px-2 py-0.5">{copy.projects.kind[p.kind]}</span>
                   </div>
-                  <h3 className="mt-2 text-[20px] font-medium tracking-[-0.02em] text-[#101828]">{({ 'canceviz-hurma': 'Canceviz Hurma', termopazar: 'Termopazar', 'sun-container': 'Sun Container', sivtechmakina: 'SivTech Makina', primetaxi: 'PrimeTaxi', 'menuqr-lab': 'MenuQR Lab' } as Record<string, string>)[p.id]}</h3>
+                  <h3 className="mt-2 text-[20px] font-medium tracking-[-0.02em] text-[#101828]">{p.name}</h3>
                   <p className="mt-1.5 text-[15px] leading-[1.55] text-[#4A5565]">{description}</p>
                 </div>
               </Link>
