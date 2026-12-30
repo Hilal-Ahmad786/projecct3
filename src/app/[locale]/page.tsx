@@ -85,6 +85,7 @@ export default async function HomePage({ params }: PageProps) {
   return (
     <>
       <Hero />
+      <div className="home-calm">
       <HomeNeeds locale={validLocale} />
       <HomeProjects locale={validLocale} />
       <FeaturedServices locale={validLocale} />
@@ -105,6 +106,7 @@ export default async function HomePage({ params }: PageProps) {
       <OngoingSupportSection locale={validLocale} />
       <FAQSection />
       <ContactSection />
+      </div>
     </>
   )
 }
