@@ -145,7 +145,7 @@
   },
   "featuredServices": {
     "title": "Featured Services",
-    "introduction": "Explore web, e-commerce, marketing, and automation solutions tailored to your business's digital needs.",
+    "introduction": "Web, e-commerce, marketing and automation solutions for your business.",
     "cardLinkLabel": "Explore Service",
     "allServicesLabel": "Explore All Services",
     "items": {
@@ -185,7 +185,7 @@
   },
   "businessSolutions": {
     "title": "Web and E-Commerce Solutions for Your Business",
-    "introduction": "From a website that introduces your business to an online store, we develop digital solutions tailored to your needs.",
+    "introduction": "From a business website to an online store, built around your needs.",
     "realProjectLabel": "Real project view",
     "contextualLabel": "Related service:",
     "corporateContextLink": "Corporate website design",
@@ -193,7 +193,7 @@
     "ikasLabel": "ikas",
     "corporate": {
       "title": "Corporate Website",
-      "description": "Websites that communicate your brand, present your products and services, and make it easy for visitors to contact you.",
+      "description": "Websites that present your brand and services and make contact easy.",
       "capabilities": [
         "Design tailored to your brand",
         "Mobile-friendly pages",
@@ -206,7 +206,7 @@
     },
     "ecommerce": {
       "title": "E-Commerce Store",
-      "description": "Online store setup, design, and development with ikas, Shopify, and custom platforms selected for your needs.",
+      "description": "Online stores on ikas, Shopify or custom platforms, chosen to fit you.",
       "capabilities": [
         "ikas store setup and theme customization",
         "Shopify store setup and development",
@@ -222,7 +222,7 @@
     "digitalMarketing": {
       "label": "Digital Marketing",
       "title": "Connect Your Brand with the Right Audience",
-      "description": "We plan Google, Instagram, and Facebook ads around your business goals, then track campaigns to identify ways to improve them.",
+      "description": "We plan Google, Instagram and Facebook ads around your goals and track the campaigns.",
       "capabilities": ["Google Ads campaign management", "Instagram and Facebook ads", "Conversion tracking and performance reporting"],
       "cta": "Explore Digital Marketing Services",
       "illustrativeLabel": "Illustrative example",
@@ -235,7 +235,7 @@
     "seo": {
       "label": "SEO Services",
       "title": "Help Customers Find You on Google",
-      "description": "We improve your website's technical structure and content to support the organic visibility of your products and services in search.",
+      "description": "We improve your site's structure and content to support organic visibility in search.",
       "capabilities": ["Technical SEO and site audits", "Keyword and content work", "Local SEO and e-commerce SEO"],
       "cta": "Explore SEO Services",
       "illustrativeLabel": "Illustrative example",
@@ -246,7 +246,7 @@
     "chatbots": {
       "label": "Chatbots and WhatsApp Bots",
       "title": "Handle Customer Questions More Easily",
-      "description": "We build chatbot solutions that answer questions from your website and WhatsApp, collect enquiries, and hand conversations to your team when needed.",
+      "description": "Chatbots for your website and WhatsApp that answer questions and pass conversations to your team.",
       "capabilities": ["Answers based on your business information", "Collect enquiry and appointment details", "Handoff to your team when needed"],
       "cta": "Explore Chatbot Solutions",
       "illustrativeLabel": "Example conversation",
@@ -261,7 +261,7 @@
     "agents": {
       "label": "AI Agents",
       "title": "Task-Focused AI for Your Workflows",
-      "description": "We build AI agents that review information, carry out defined steps, and prepare actions in connected systems. Your team stays in control of steps that require approval.",
+      "description": "AI agents that carry out defined steps in connected systems. Your team approves the important ones.",
       "capabilities": ["Review and classify incoming enquiries", "Summarize documents and prepare drafts", "Tasks connected to CRM and other systems"],
       "cta": "Explore AI Agents",
       "illustrativeLabel": "Example workflow",
@@ -270,7 +270,7 @@
   },
   "ongoingSupport": {
     "title": "We Stay with You After Launch",
-    "description": "We provide support services with an agreed scope for the maintenance and development needs of your website, software, and integrations.",
+    "description": "Maintenance and development support with a scope agreed for your project.",
     "items": [
       "Maintenance and updates",
       "Speed and performance improvements",
@@ -4034,7 +4034,7 @@
       "eyebrow": "Get In Touch",
       "title": "Start Your",
       "titleAccent": "Project",
-      "description": "Ready to transform your digital presence? We're here to listen, understand your needs, and create a solution that drives real results. Let's start the conversation today.",
+      "description": "Tell us what you need. We will listen and suggest a solution.",
       "sendMessage": "Send Message",
       "callNow": "Call Now",
       "contactMethods": {
@@ -4376,7 +4376,7 @@
   "faq": {
     "eyebrow": "Support",
     "title": "Frequently Asked Questions",
-    "subtitle": "Find answers to common questions about our services, process, and approach to digital solutions.",
+    "subtitle": "Short answers about our services and process.",
     "stillHaveQuestions": "Still have questions?",
     "stillHaveQuestionsDescription": "Can't find the answer you're looking for? We'd be happy to help.",
     "contactUs": "Contact Us",
@@ -4384,35 +4384,35 @@
     "list": [
       {
         "question": "What services do you offer?",
-        "answer": "We provide comprehensive digital solutions including web development, mobile applications, AI/ML solutions, automation, digital marketing, and DevOps services. Our team specializes in modern technologies and frameworks to deliver scalable, efficient solutions."
+        "answer": "Websites, e-commerce, mobile apps, AI and automation, digital marketing and DevOps."
       },
       {
         "question": "How long does a typical project take?",
-        "answer": "Project timelines vary based on scope and complexity. A simple website typically takes 2-4 weeks, while complex web applications or mobile apps can take 8-16 weeks. We provide detailed timelines during our initial consultation and keep you updated throughout the development process."
+        "answer": "It depends on scope. After the first conversation we give you a clear plan and timeline."
       },
       {
         "question": "What is your development process?",
-        "answer": "We follow an agile development methodology with regular sprints and client feedback cycles. Our process includes discovery, planning, design, development, testing, deployment, and ongoing support. We maintain transparent communication throughout each phase."
+        "answer": "We work in short cycles: discovery, planning, design, development, testing and launch, with your feedback along the way."
       },
       {
         "question": "Do you provide ongoing support and maintenance?",
-        "answer": "Yes. We provide maintenance and support services scoped around your needs. These may include regular updates, security patches, performance monitoring, bug fixes, and feature enhancements."
+        "answer": "Yes. Maintenance and support are scoped around your needs."
       },
       {
         "question": "Can you work with existing systems?",
-        "answer": "Absolutely. We have extensive experience integrating with existing systems, databases, and third-party services. We can modernize legacy systems, create APIs for integration, and ensure seamless data migration when needed."
+        "answer": "Yes. We connect to existing systems, databases and third-party services."
       },
       {
         "question": "What technologies do you specialize in?",
-        "answer": "Our expertise includes React, Next.js, Node.js, Python, React Native, MongoDB, PostgreSQL, AWS, Docker, Kubernetes, and various AI/ML frameworks. We stay current with emerging technologies and select the best tools for each project."
+        "answer": "We pick the stack that fits the project, for example React, Next.js, Node.js or Python."
       },
       {
         "question": "How do you ensure project quality?",
-        "answer": "We implement rigorous quality assurance processes including code reviews, automated testing, performance optimization, security audits, and user acceptance testing. All deliverables undergo thorough testing before deployment."
+        "answer": "We use code review, testing and a final check with you before launch."
       },
       {
         "question": "What are your pricing models?",
-        "answer": "We offer flexible pricing models including fixed-price projects, hourly rates, and retainer agreements. Pricing depends on project scope, complexity, and timeline. We provide detailed quotes after understanding your specific requirements."
+        "answer": "Pricing depends on scope and complexity. After the first conversation we send a clear quote."
       }
     ]
   },
@@ -5473,12 +5473,12 @@
   "demo": {
     "eyebrow": "Case Studies",
     "title": "Real-World Results",
-    "subtitle": "Explore how we've helped businesses transform their operations and achieve measurable success through innovative digital solutions.",
+    "subtitle": "Examples of the systems we have built for businesses.",
     "keyResult": "Key Result",
     "technology": "Technology",
     "viewCaseStudy": "View Case Study",
     "likeTheseResults": "Ready to See Results Like These?",
-    "likeTheseDescription": "Let's discuss how we can help you achieve similar success with a custom solution tailored to your business needs.",
+    "likeTheseDescription": "Tell us what you need and we will suggest a fitting solution.",
     "startYourProject": "Start Your Project",
     "viewAllProjects": "View All Projects",
     "projects": [
@@ -5526,7 +5526,7 @@
   "clientJourney": {
     "eyebrow": "Our Process",
     "title": "Your Journey With Us",
-    "subtitle": "A structured approach that ensures every project is delivered successfully, on time, and exceeds your expectations.",
+    "subtitle": "Four clear stages from first talk to launch.",
     "steps": [
       {
         "title": "Discovery & Planning",
@@ -5564,10 +5564,10 @@
   "projectDetail": {
     "eyebrow": "Our Approach",
     "title": "Why Choose PakSoft",
-    "subtitle": "We combine technical expertise with strategic thinking to deliver solutions that drive real business results.",
+    "subtitle": "Technical skill and clear planning for practical results.",
     "modernTechnology": {
       "title": "Modern Technology",
-      "description": "We use cutting-edge technologies and frameworks to build scalable, maintainable solutions that stand the test of time.",
+      "description": "Current, maintainable technologies chosen for your project.",
       "details": [
         "React/Next.js",
         "Node.js",
@@ -5577,7 +5577,7 @@
     },
     "efficientDelivery": {
       "title": "Efficient Delivery",
-      "description": "Our agile development process ensures timely delivery without compromising on quality or functionality.",
+      "description": "Work is delivered in clear steps that we review together.",
       "details": [
         "Agile Methodology",
         "Sprint Planning",
@@ -5587,7 +5587,7 @@
     },
     "qualityAssurance": {
       "title": "Quality Assurance",
-      "description": "Rigorous testing and quality control processes ensure your project meets the highest standards.",
+      "description": "Testing before every release.",
       "details": [
         "Code Reviews",
         "Automated Testing",
@@ -5608,7 +5608,7 @@
     "processOverview": {
       "eyebrow": "Our Process",
       "title": "From Concept to Completion",
-      "description": "We follow a structured approach that ensures every project is delivered on time, within budget, and exceeds expectations. Our process is designed to be transparent, collaborative, and results-driven.",
+      "description": "A clear process: we listen, build, test and hand over.",
       "readyToStart": "Ready to Start Your Project?",
       "readyDescription": "Let's discuss your requirements and explore how we can help bring your vision to life.",
       "getStarted": "Get Started",

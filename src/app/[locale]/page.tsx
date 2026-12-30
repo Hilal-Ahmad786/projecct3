@@ -19,7 +19,6 @@ import OngoingSupportSection from '@/components/OngoingSupportSection'
 import FAQSection from '@/components/FAQSection'
 import ContactSection from '@/components/ContactSection'
 import { HomeNeeds, HomeProjects, HomeWhy, HomeHow } from '@/components/home/HomeNew'
-import { PatternDivider } from '@/components/heritage'
 import { HomeReels } from '@/components/reels/ReelsSections'
 import { getLatestReels } from '@/lib/reels'
 
@@ -87,25 +86,23 @@ export default async function HomePage({ params }: PageProps) {
     <>
       <Hero />
       <HomeNeeds locale={validLocale} />
+      <HomeProjects locale={validLocale} />
       <FeaturedServices locale={validLocale} />
       <ServicesListTranslations locale={validLocale}>
         <ServicesSection heading={t('footer.servicesSection.heading')} />
       </ServicesListTranslations>
       <SocialProofBanner variant="stats" />
-      <PatternDivider className="py-8" />
       <DemoSection />
       <HomeReels reels={getLatestReels(4)} locale={validLocale} />
       <BusinessSolutionsSection locale={validLocale} />
       <MarketingJourneySection locale={validLocale} />
       <AutomationUseCasesSection locale={validLocale} />
-      <HomeProjects locale={validLocale} />
       <ProjectDetailSection />
       <HomeWhy locale={validLocale} />
       <HomeHow locale={validLocale} />
       <ClientJourneyRoadmap />
       <TestimonialsSection />
       <OngoingSupportSection locale={validLocale} />
-      <PatternDivider className="py-8" />
       <FAQSection />
       <ContactSection />
     </>
