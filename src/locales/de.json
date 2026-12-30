@@ -1,4 +1,109 @@
 {
+  "homeNew": {
+    "needs": {
+      "title": "Was brauchen Sie?",
+      "all": "Alle Leistungen",
+      "items": [
+        {
+          "title": "Ich möchte online sichtbar werden",
+          "description": "Wir bauen eine Website für Ihr Unternehmen oder einen verkaufsbereiten Shop.",
+          "links": [
+            "Unternehmenswebsite",
+            "E-Commerce",
+            "Individuelle Software"
+          ]
+        },
+        {
+          "title": "Ich möchte mehr Kunden erreichen",
+          "description": "Erreichen Sie die richtige Zielgruppe in Suchergebnissen und sozialen Medien.",
+          "links": [
+            "SEO",
+            "Google Ads",
+            "Meta Ads"
+          ]
+        },
+        {
+          "title": "Ich möchte weniger manuelle Arbeit",
+          "description": "Wir verbinden Bestellungen, Nachrichten und Kundenanfragen mit Ihren Systemen.",
+          "links": [
+            "KI-Workflow",
+            "Chatbot",
+            "WhatsApp"
+          ]
+        }
+      ]
+    },
+    "projects": {
+      "title": "Ausgewählte Projekte",
+      "all": "Alle Projekte",
+      "kind": {
+        "client": "Kundenprojekt",
+        "own": "Eigenes Produkt",
+        "demo": "Demo"
+      },
+      "items": {
+        "canceviz-hurma": [
+          "E-Commerce · ikas",
+          "Datteln- und Nussshop auf Basis von ikas"
+        ],
+        "termopazar": [
+          "E-Commerce · Shopify",
+          "Shop für Heiz- und Klimaprodukte"
+        ],
+        "sun-container": [
+          "Website · Auftragsverfolgung",
+          "Container-Website mit Kundenportal zur Auftragsverfolgung"
+        ],
+        "sivtechmakina": [
+          "E-Commerce · Admin-Panel",
+          "Shop für Industrieautomation mit Admin-Panel"
+        ],
+        "primetaxi": [
+          "Buchung · Admin-Panel",
+          "Transfer- und Tourbuchung mit Admin-Dashboard"
+        ],
+        "menuqr-lab": [
+          "Website · Digitale Speisekarte",
+          "Produktwebsite und digitale Speisekarten für Restaurants"
+        ]
+      }
+    },
+    "why": {
+      "title": "Warum PakSoft?",
+      "items": [
+        [
+          "Ein Team",
+          "Wir planen Website, Werbung und Integrationen gemeinsam."
+        ],
+        [
+          "Die passende Basis",
+          "Wir wählen fertige Plattformen oder individuelle Software passend zu Ihrem Ablauf."
+        ],
+        [
+          "Support nach dem Start",
+          "Wartung und Weiterentwicklung richten wir nach Ihrem Projekt aus."
+        ]
+      ]
+    },
+    "how": {
+      "title": "So arbeiten wir",
+      "step": "Schritt",
+      "items": [
+        [
+          "Wir hören zu",
+          "Wir prüfen Ihr Ziel und Ihren aktuellen Ablauf."
+        ],
+        [
+          "Wir gestalten und entwickeln",
+          "Wir bewerten gemeinsam einen ersten Entwurf und entwickeln Schritt für Schritt."
+        ],
+        [
+          "Wir testen und gehen live",
+          "Wir probieren reale Nutzungsszenarien aus und übergeben das System."
+        ]
+      ]
+    }
+  },
   "common": {
     "loading": "Wird geladen...",
     "error": "Ein Fehler ist aufgetreten",

@@ -1,4 +1,109 @@
 {
+  "homeNew": {
+    "needs": {
+      "title": "Neye ihtiyacınız var?",
+      "all": "Tüm hizmetler",
+      "items": [
+        {
+          "title": "İnternette yer almak istiyorum",
+          "description": "İşletmenizi tanıtan bir site veya satışa hazır bir mağaza kuralım.",
+          "links": [
+            "Kurumsal web tasarım",
+            "E-ticaret",
+            "Özel yazılım"
+          ]
+        },
+        {
+          "title": "Daha fazla müşteriye ulaşmak istiyorum",
+          "description": "Arama sonuçlarında ve sosyal medyada doğru kitleye ulaşın.",
+          "links": [
+            "SEO",
+            "Google Ads",
+            "Meta Ads"
+          ]
+        },
+        {
+          "title": "Tekrarlayan işleri azaltmak istiyorum",
+          "description": "Sipariş, mesaj ve müşteri taleplerini sistemlere bağlayalım.",
+          "links": [
+            "Yapay zeka ile iş akışı",
+            "Chatbot",
+            "WhatsApp"
+          ]
+        }
+      ]
+    },
+    "projects": {
+      "title": "Seçili projeler",
+      "all": "Tüm projeler",
+      "kind": {
+        "client": "Müşteri projesi",
+        "own": "Kendi ürünümüz",
+        "demo": "Demo"
+      },
+      "items": {
+        "canceviz-hurma": [
+          "E-ticaret · ikas",
+          "ikas ile kurulan hurma ve kuruyemiş mağazası"
+        ],
+        "termopazar": [
+          "E-ticaret · Shopify",
+          "Isıtma ve iklimlendirme ürünleri mağazası"
+        ],
+        "sun-container": [
+          "Web sitesi · Sipariş takibi",
+          "Konteyner çözümleri sitesi ve müşteri sipariş takip portalı"
+        ],
+        "sivtechmakina": [
+          "E-ticaret · Yönetim paneli",
+          "Endüstriyel otomasyon parçaları mağazası ve yönetim paneli"
+        ],
+        "primetaxi": [
+          "Rezervasyon · Yönetim paneli",
+          "Transfer ve tur rezervasyon sitesi, yönetim paneli ile"
+        ],
+        "menuqr-lab": [
+          "Web sitesi · Dijital menü",
+          "Restoranlar için ürün tanıtım sitesi ve dijital menü sayfaları"
+        ]
+      }
+    },
+    "why": {
+      "title": "Neden PakSoft?",
+      "items": [
+        [
+          "Tek ekip",
+          "Site, reklam ve entegrasyon ihtiyaçlarınızı birlikte planlıyoruz."
+        ],
+        [
+          "Size uygun altyapı",
+          "Hazır platformları ve özel yazılımı iş akışınıza göre seçiyoruz."
+        ],
+        [
+          "Yayın sonrası destek",
+          "Bakım ve geliştirme kapsamını projenize göre belirliyoruz."
+        ]
+      ]
+    },
+    "how": {
+      "title": "Nasıl çalışıyoruz?",
+      "step": "Adım",
+      "items": [
+        [
+          "Sizi dinliyoruz",
+          "Hedefinizi ve mevcut iş akışınızı inceliyoruz."
+        ],
+        [
+          "Tasarlıyor ve geliştiriyoruz",
+          "İlk taslağı birlikte değerlendirip çözümü adım adım geliştiriyoruz."
+        ],
+        [
+          "Test edip yayına alıyoruz",
+          "Gerçek kullanım senaryolarını deneyip sistemi teslim ediyoruz."
+        ]
+      ]
+    }
+  },
   "common": {
     "loading": "Yükleniyor...",
     "error": "Bir hata oluştu",

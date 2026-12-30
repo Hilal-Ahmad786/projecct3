@@ -1,4 +1,109 @@
 {
+  "homeNew": {
+    "needs": {
+      "title": "What do you need?",
+      "all": "All services",
+      "items": [
+        {
+          "title": "I want to get online",
+          "description": "We build a site that presents your business or a store ready to sell.",
+          "links": [
+            "Corporate website",
+            "E-commerce",
+            "Custom software"
+          ]
+        },
+        {
+          "title": "I want more customers",
+          "description": "Reach the right audience in search results and on social media.",
+          "links": [
+            "SEO",
+            "Google Ads",
+            "Meta Ads"
+          ]
+        },
+        {
+          "title": "I want less manual work",
+          "description": "We connect orders, messages and customer requests to your systems.",
+          "links": [
+            "AI workflow",
+            "Chatbot",
+            "WhatsApp"
+          ]
+        }
+      ]
+    },
+    "projects": {
+      "title": "Selected projects",
+      "all": "All projects",
+      "kind": {
+        "client": "Client project",
+        "own": "Our own product",
+        "demo": "Demo"
+      },
+      "items": {
+        "canceviz-hurma": [
+          "E-commerce · ikas",
+          "Dates and dried nuts store built on ikas"
+        ],
+        "termopazar": [
+          "E-commerce · Shopify",
+          "Heating and cooling products store"
+        ],
+        "sun-container": [
+          "Website · Order tracking",
+          "Container solutions website with a customer order tracking portal"
+        ],
+        "sivtechmakina": [
+          "E-commerce · Admin panel",
+          "Industrial automation parts store with an admin panel"
+        ],
+        "primetaxi": [
+          "Booking · Admin panel",
+          "Transfer and tour booking site with an admin dashboard"
+        ],
+        "menuqr-lab": [
+          "Website · Digital menu",
+          "Product website and digital menu pages for restaurants"
+        ]
+      }
+    },
+    "why": {
+      "title": "Why PakSoft?",
+      "items": [
+        [
+          "One team",
+          "We plan your website, advertising and integrations together."
+        ],
+        [
+          "The right foundation",
+          "We choose ready platforms or custom software to fit your workflow."
+        ],
+        [
+          "Support after launch",
+          "We set maintenance and development scope to match your project."
+        ]
+      ]
+    },
+    "how": {
+      "title": "How we work",
+      "step": "Step",
+      "items": [
+        [
+          "We listen",
+          "We review your goal and your current workflow."
+        ],
+        [
+          "We design and build",
+          "We review a first draft together and build the solution step by step."
+        ],
+        [
+          "We test and launch",
+          "We try real usage scenarios and then hand over the system."
+        ]
+      ]
+    }
+  },
   "common": {
     "loading": "Loading...",
     "error": "An error occurred",

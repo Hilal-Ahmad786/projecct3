@@ -18,6 +18,7 @@ import TestimonialsSection from '@/components/TestimonialsSection'
 import OngoingSupportSection from '@/components/OngoingSupportSection'
 import FAQSection from '@/components/FAQSection'
 import ContactSection from '@/components/ContactSection'
+import { HomeNeeds, HomeProjects, HomeWhy, HomeHow } from '@/components/home/HomeNew'
 import { PatternDivider } from '@/components/heritage'
 import { HomeReels } from '@/components/reels/ReelsSections'
 import { getLatestReels } from '@/lib/reels'
@@ -85,6 +86,7 @@ export default async function HomePage({ params }: PageProps) {
   return (
     <>
       <Hero />
+      <HomeNeeds locale={validLocale} />
       <FeaturedServices locale={validLocale} />
       <ServicesListTranslations locale={validLocale}>
         <ServicesSection heading={t('footer.servicesSection.heading')} />
@@ -96,8 +98,10 @@ export default async function HomePage({ params }: PageProps) {
       <BusinessSolutionsSection locale={validLocale} />
       <MarketingJourneySection locale={validLocale} />
       <AutomationUseCasesSection locale={validLocale} />
-      <PatternDivider className="py-8" color="var(--heritage-saffron)" />
+      <HomeProjects locale={validLocale} />
       <ProjectDetailSection />
+      <HomeWhy locale={validLocale} />
+      <HomeHow locale={validLocale} />
       <ClientJourneyRoadmap />
       <TestimonialsSection />
       <OngoingSupportSection locale={validLocale} />
