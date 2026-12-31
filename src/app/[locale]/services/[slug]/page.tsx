@@ -18,7 +18,7 @@ import { getServicePageContent, type ServicePageContent } from '@/lib/service-co
 import { EcommerceTurkishOverviewBody, getEcommerceTurkishMeta } from '@/components/e-commerce/EcommerceTurkishPage';
 import IkasTurkishOverviewBody from '@/components/ikas/IkasTurkishOverview';
 import ShopifyTurkishOverview, { SHOPIFY_TR_FAQ } from '@/components/e-commerce/ShopifyTurkishOverview';
-import { IKAS_TR_FAQ, IKAS_TR_HERO, IKAS_TR_META } from '@/components/ikas/ikasTurkishCopy';
+import { IKAS_TR_FAQ_SHORT, IKAS_TR_HERO, IKAS_TR_META } from '@/components/ikas/ikasTurkishCopy';
 import { CustomEcommerceOverviewBody, getCustomEcommerceMeta } from '@/components/e-commerce/CustomEcommerceTurkishPage';
 import { MarketplaceOverviewBody, getMarketplaceMeta } from '@/components/e-commerce/MarketplaceTurkishPage';
 import { SeoTurkishOverviewBody, getSeoTurkishMeta, getSeoTurkishSocialMeta } from '@/components/services/SeoTurkishPage';
@@ -375,7 +375,7 @@ export default async function ServicePage({ params }: PageProps) {
         url={isTurkishEcommerce || isTurkishEcommerceSeo || isTurkishIkas || isTurkishShopify || isTurkishMdService || isTurkishGoogleAds || isTurkishGoogleSearchAds || isTurkishGoogleShopping || isTurkishMetaAds || isTurkishFacebookAds || isTurkishEngine || isTurkishPerformanceMax ? localizedServiceUrl : `${baseUrl}/${locale}/services/${slug}`}
       />
       <BreadcrumbJsonLd items={breadcrumbItems} />
-      {isTurkishIkas ? <FAQJsonLd faqs={IKAS_TR_FAQ} /> : isTurkishShopify ? <FAQJsonLd faqs={SHOPIFY_TR_FAQ.map(([question, answer]) => ({ question, answer }))} /> : !isTurkishMdService && !isTurkishTechnicalSeo && !isTurkishEcommerceSeo && !isTurkishGoogleAds && !isTurkishGoogleShopping && !isTurkishMetaAds && !isTurkishFacebookAds && !isTurkishEngine && !isTurkishPerformanceMax && faq.length > 0 && <FAQJsonLd faqs={faq} />}
+      {isTurkishIkas ? <FAQJsonLd faqs={IKAS_TR_FAQ_SHORT} /> : isTurkishShopify ? <FAQJsonLd faqs={SHOPIFY_TR_FAQ.map(([question, answer]) => ({ question, answer }))} /> : !isTurkishMdService && !isTurkishTechnicalSeo && !isTurkishEcommerceSeo && !isTurkishGoogleAds && !isTurkishGoogleShopping && !isTurkishMetaAds && !isTurkishFacebookAds && !isTurkishEngine && !isTurkishPerformanceMax && faq.length > 0 && <FAQJsonLd faqs={faq} />}
 
       {/* Rich animated client component */}
       <ServiceDetailClient engineHero={engine?.hero} service={serviceData} showSections={isTurkishShopify || isTurkishMdService || isTurkishSeo || isTurkishTechnicalSeo || isTurkishEcommerceSeo || isTurkishGoogleAds || isTurkishGoogleSearchAds || isTurkishGoogleShopping || isTurkishMetaAds || isTurkishFacebookAds || isTurkishEngine || isTurkishPerformanceMax ? ['hero'] : undefined} heroArt={isTurkishEngine ? engine!.heroArt : isTurkishFacebookAds ? <FacebookAdsScene /> : isTurkishMetaAds ? <MetaAdsScene /> : isTurkishPerformanceMax ? <PerformanceMaxScene /> : isTurkishGoogleShopping ? <GoogleShoppingScene /> : isTurkishGoogleSearchAds ? <TargetBullseyeScene badge="Hedef sorgu" /> : isTurkishGoogleAds ? <GoogleAdsHubScene /> : isTurkishTechnicalSeo ? <TechnicalSeoScene /> : isTurkishEcommerceSeo ? <EcommerceSeoScene /> : isTurkishShopify ? <ShopifyScene /> : isTurkishMarketplace ? <MarketplaceScene /> : isTurkishMdService ? <CustomEcommerceScene /> : undefined} />
