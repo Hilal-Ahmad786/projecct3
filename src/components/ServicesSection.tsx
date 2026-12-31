@@ -269,7 +269,7 @@ export default function ServicesSection({ heading }: { heading?: string }) {
       <BackgroundBlobs className="opacity-30" />
 
       {/* Decorative crescent */}
-      <div className={`absolute top-32 w-28 h-28 pointer-events-none ${dir === 'rtl' ? 'left-16' : 'right-16'} z-0`}>
+      <div className={`services-crescent absolute top-32 w-28 h-28 pointer-events-none ${dir === 'rtl' ? 'left-16' : 'right-16'} z-0`}>
         <div className={`crescent ${dir === 'rtl' ? 'crescent-left' : 'crescent-right'} crescent-subtle text-gray-900`} />
       </div>
 
