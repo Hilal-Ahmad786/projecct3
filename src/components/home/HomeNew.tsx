@@ -24,20 +24,22 @@ const NEED_LINKS: string[][] = [
 ]
 
 // Real projects with a screenshot already in /public. kind: client | own | demo
+// The first HOME_PROJECT_COUNT entries are shown on the homepage; the rest live on /projects.
 const PROJECTS: { id: string; name: string; image: string; kind: 'client' | 'own' | 'demo' }[] = [
   { id: 'canceviz-hurma', name: 'Canceviz Hurma', image: '/images/portfolio/home/canceviz-hurma.webp', kind: 'client' },
   { id: 'termopazar', name: 'Termopazar', image: '/images/portfolio/home/termopazar.webp', kind: 'client' },
   { id: 'sun-container', name: 'Sun Container', image: '/images/portfolio/home/sun-container.webp', kind: 'client' },
-  { id: 'sivtechmakina', name: 'SivTech Makina', image: '/images/portfolio/home/sivtechmakina.webp', kind: 'client' },
+  { id: 'asmega', name: 'ASMEGA', image: '/images/portfolio/home/asmega.webp', kind: 'client' },
   { id: 'primetaxi', name: 'PrimeTaxi', image: '/images/portfolio/home/primetaxi.webp', kind: 'client' },
+  { id: 'keyfi-kapida', name: 'Keyfi Kapıda', image: '/images/portfolio/home/keyfi-kapida.webp', kind: 'client' },
+  { id: 'sivtechmakina', name: 'SivTech Makina', image: '/images/portfolio/home/sivtechmakina.webp', kind: 'client' },
   { id: 'lamees', name: 'Lamees', image: '/images/portfolio/home/lamees.webp', kind: 'client' },
   { id: 'psikologlar', name: 'psikologlar.online', image: '/images/portfolio/home/psikologlar.webp', kind: 'client' },
-  { id: 'asmega', name: 'ASMEGA', image: '/images/portfolio/home/asmega.webp', kind: 'client' },
-  { id: 'keyfi-kapida', name: 'Keyfi Kapıda', image: '/images/portfolio/home/keyfi-kapida.webp', kind: 'client' },
   { id: 'opencartkur', name: 'OpenCartKUR', image: '/images/portfolio/home/opencartkur.webp', kind: 'client' },
   { id: 'menuqr-lab', name: 'MenuQR Lab', image: '/images/portfolio/home/menuqr-lab.webp', kind: 'own' },
   { id: 'otograde', name: 'Oto Grade', image: '/images/portfolio/home/otograde.webp', kind: 'own' },
 ]
+const HOME_PROJECT_COUNT = 6
 
 const eyebrow = 'text-[13px] font-medium tracking-wide text-[#0F7C7B]'
 const h2 = 'text-[32px] md:text-[44px] leading-[1.14] tracking-[-0.035em] font-medium text-[#101828]'
@@ -95,7 +97,7 @@ export function HomeProjects({ locale }: { locale: Locale }) {
           </Link>
         </div>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {PROJECTS.map((p) => {
+          {PROJECTS.slice(0, HOME_PROJECT_COUNT).map((p) => {
             const [category, description] = copy.projects.items[p.id]
             return (
               <Link key={p.id} href={href('/projects')} className="group block rounded-xl border border-[#EAECF0] bg-white overflow-hidden transition-colors hover:border-[#0F7C7B]">
