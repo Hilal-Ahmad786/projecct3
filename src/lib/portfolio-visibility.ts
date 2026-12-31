@@ -15,7 +15,7 @@ export type PortfolioStatus = 'verified' | 'confidential' | 'internal' | 'illust
 export const PORTFOLIO_STATUSES: readonly PortfolioStatus[] = ['verified', 'confidential', 'internal', 'illustrative', 'unverified'];
 
 export type ProjectKind = 'client' | 'own';
-type StatusEntry = { status: PortfolioStatus; note?: string; kind?: ProjectKind; rank?: number };
+type StatusEntry = { status: PortfolioStatus; note?: string; kind?: ProjectKind; rank?: number; thumbnail?: string; hideLink?: boolean };
 const STATUSES = (statusFile as { statuses: Record<string, StatusEntry> }).statuses;
 
 type Entry = { url?: string | null; link?: string | null; title?: string | null; name?: string | null };
@@ -85,7 +85,11 @@ export function decorateProject<T extends object>(project: T): T & { kind?: Proj
   for (const field of ['description', 'fullDescription', 'challenge', 'solution']) {
     if (field in p) text[field] = stripFigureSentences(p[field]);
   }
-  return { ...project, ...text, results: safeResults(p.results), kind: projectKind('projects', asEntry(p)) };
+  // Optional "thumbnail" in portfolio-status.json replaces a wrong card image without touching the database.
+  const thumbnail = STATUSES[portfolioKey('projects', asEntry(p))]?.thumbnail;
+  // "hideLink": the live link does not work, so the card shows no link until the owner confirms the right one.
+  const hideLink = STATUSES[portfolioKey('projects', asEntry(p))]?.hideLink === true;
+  return { ...project, ...text, ...(thumbnail ? { thumbnail } : {}), ...(hideLink ? { projectUrl: null } : {}), results: safeResults(p.results), kind: projectKind('projects', asEntry(p)) };
 }
 
 /** A project page may be opened only for a verified project. */
