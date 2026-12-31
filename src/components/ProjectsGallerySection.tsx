@@ -332,14 +332,6 @@ export default function ProjectsGallerySection({ projects, locale }: ProjectsGal
         {/* Load More */}
         {filteredProjects.length > PAGE_SIZE && (
           <div className="flex flex-col items-center gap-4 mt-14">
-            <p className="text-sm text-gray-500">
-              {(t('showingCount') as string)?.startsWith('projects.')
-                ? `Showing ${visibleProjects.length} of ${filteredProjects.length}`
-                : (t('showingCount') as string)
-                    ?.replace('{shown}', String(visibleProjects.length))
-                    .replace('{total}', String(filteredProjects.length)) ||
-                  `Showing ${visibleProjects.length} of ${filteredProjects.length}`}
-            </p>
             {hasMore && (
               <button
                 onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
