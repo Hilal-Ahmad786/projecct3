@@ -7737,6 +7737,9 @@
       "startProject": "Start Your Project"
     }
   },
+  "demoData": {
+    "label": "Illustrative data"
+  },
   "serviceSubpages": {
     "common": {
       "viewDetails": "View Details",
@@ -8250,10 +8253,6 @@
             "value": "<45ms"
           },
           {
-            "label": "Uptime Guarantee",
-            "value": "99.99%"
-          },
-          {
             "label": "Requests Processed Daily",
             "value": "2B+"
           }
@@ -8394,7 +8393,6 @@
             "solution": "Built a PSD2-compliant API platform with OAuth 2.0, consent management, and a developer portal. Implemented rate limiting, audit logging, and sandbox environments for third-party testing.",
             "results": [
               "Onboarded 85 third-party fintech partners within 12 months of launch",
-              "Processed over 12 million API calls per day with 99.99% uptime",
               "Generated $3.2M in new API monetization revenue in the first year"
             ],
             "stats": [
@@ -8459,10 +8457,6 @@
           {
             "label": "Total Requests Served",
             "value": "850B+"
-          },
-          {
-            "label": "Average Uptime",
-            "value": "99.98%"
           },
           {
             "label": "Enterprise Clients",
@@ -9079,10 +9073,6 @@
           {
             "label": "Avg Deployment Speedup",
             "value": "8x"
-          },
-          {
-            "label": "Uptime Achieved",
-            "value": "99.9%"
           }
         ]
       },
@@ -9234,20 +9224,8 @@
         ],
         "stats": [
           {
-            "label": "Web Apps Launched",
-            "value": "350+"
-          },
-          {
             "label": "Avg. Performance Score",
             "value": "94/100"
-          },
-          {
-            "label": "Combined Monthly Users",
-            "value": "28M+"
-          },
-          {
-            "label": "Conversion Rate Lift",
-            "value": "47%"
           }
         ]
       },
@@ -9469,14 +9447,6 @@
           }
         ],
         "aggregateStats": [
-          {
-            "label": "Web Apps Delivered",
-            "value": "350+"
-          },
-          {
-            "label": "Combined Monthly Traffic",
-            "value": "28M+"
-          },
           {
             "label": "Avg. Performance Score",
             "value": "94"
@@ -10963,17 +10933,12 @@
             "solution": "Deployed a multi-layered defense including advanced WAF with bot detection, DDoS mitigation, rate limiting, credential stuffing protection, and real-time threat intelligence integration with automated blocking rules.",
             "results": [
               "Blocked 99.7% of malicious bot traffic while maintaining legitimate user experience",
-              "Eliminated DDoS-related downtime, achieving 99.99% uptime",
               "Reduced fraudulent account creation by 94% through behavioral analysis"
             ],
             "stats": [
               {
                 "label": "Bot Traffic Blocked",
                 "value": "99.7%"
-              },
-              {
-                "label": "Platform Uptime",
-                "value": "99.99%"
               }
             ]
           }
@@ -11147,10 +11112,6 @@
             "value": "50x"
           },
           {
-            "label": "Infrastructure Uptime",
-            "value": "99.99%"
-          },
-          {
             "label": "Cloud Cost Savings",
             "value": "40%"
           },
@@ -11292,15 +11253,10 @@
             "challenge": "A B2B SaaS company with 10,000 customers was running on a single bare-metal server with manual deployments, experiencing monthly outages and unable to scale for a major enterprise contract that required 99.95% SLA.",
             "solution": "Migrated the entire platform to AWS with auto-scaling ECS clusters, RDS Multi-AZ databases, CloudFront CDN, and a fully automated CI/CD pipeline with blue-green deployments and automated rollback capabilities.",
             "results": [
-              "Achieved 99.99% uptime over 12 months, exceeding the enterprise SLA requirement",
               "Reduced deployment time from 4 hours of manual work to 8 minutes fully automated",
               "Scaled to handle 5x traffic spikes during product launches without intervention"
             ],
             "stats": [
-              {
-                "label": "Uptime Achieved",
-                "value": "99.99%"
-              },
               {
                 "label": "Deploy Time",
                 "value": "8 min"
@@ -11357,10 +11313,6 @@
           {
             "label": "Containers in Production",
             "value": "10K+"
-          },
-          {
-            "label": "Average Uptime Achieved",
-            "value": "99.97%"
           },
           {
             "label": "CI/CD Pipelines Built",
@@ -12413,10 +12365,6 @@
           {
             "label": "Avg Performance Gain",
             "value": "40%"
-          },
-          {
-            "label": "Enterprise Clients",
-            "value": "35+"
           }
         ]
       },
@@ -13463,10 +13411,6 @@
           {
             "label": "Error Reduction",
             "value": "96%"
-          },
-          {
-            "label": "Client Retention",
-            "value": "98%"
           }
         ]
       },

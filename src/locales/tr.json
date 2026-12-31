@@ -7767,6 +7767,9 @@
     "cancel": "İptal",
     "savePreferences": "Tercihleri Kaydet"
   },
+  "demoData": {
+    "label": "Temsili Veriler"
+  },
   "serviceSubpages": {
     "common": {
       "viewDetails": "Detayları Gör",
@@ -8648,16 +8651,8 @@
         ],
         "stats": [
           {
-            "label": "Baslatilan Web Uygulamasi",
-            "value": "350+"
-          },
-          {
             "label": "Ort. Performans Puani",
             "value": "94/100"
-          },
-          {
-            "label": "Toplam Aylik Kullanici",
-            "value": "28M+"
           },
           {
             "label": "Donusum Orani Artisi",
@@ -8883,14 +8878,6 @@
           }
         ],
         "aggregateStats": [
-          {
-            "label": "Teslim Edilen Web Uygulamasi",
-            "value": "350+"
-          },
-          {
-            "label": "Toplam Aylik Trafik",
-            "value": "28M+"
-          },
           {
             "label": "Ort. Performans Puani",
             "value": "94"

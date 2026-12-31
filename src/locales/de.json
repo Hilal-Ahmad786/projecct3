@@ -7766,6 +7766,9 @@
     "cancel": "Abbrechen",
     "savePreferences": "Einstellungen speichern"
   },
+  "demoData": {
+    "label": "Symbolische Daten"
+  },
   "serviceSubpages": {
     "common": {
       "viewDetails": "Details ansehen",
@@ -8279,10 +8282,6 @@
             "value": "<45ms"
           },
           {
-            "label": "Verfügbarkeitsgarantie",
-            "value": "99.99%"
-          },
-          {
             "label": "Täglich verarbeitete Anfragen",
             "value": "2B+"
           }
@@ -8423,7 +8422,6 @@
             "solution": "Aufbau einer PSD2-konformen API-Plattform mit OAuth 2.0, Einwilligungsmanagement und einem Entwicklerportal. Implementierung von Rate Limiting, Audit-Logging und Sandbox-Umgebungen für Drittanbieter-Tests.",
             "results": [
               "85 Fintech-Partner innerhalb von 12 Monaten nach dem Launch angebunden",
-              "Über 12 Millionen API-Aufrufe pro Tag mit 99,99 % Verfügbarkeit verarbeitet",
               "3,2 Mio. $ an neuen API-Monetarisierungserlösen im ersten Jahr generiert"
             ],
             "stats": [
@@ -8488,10 +8486,6 @@
           {
             "label": "Gesamte verarbeitete Anfragen",
             "value": "850B+"
-          },
-          {
-            "label": "Durchschnittliche Verfügbarkeit",
-            "value": "99.98%"
           },
           {
             "label": "Enterprise-Kunden",
@@ -8647,20 +8641,8 @@
         ],
         "stats": [
           {
-            "label": "Gestartete Web-Apps",
-            "value": "350+"
-          },
-          {
             "label": "Durchschn. Performance-Score",
             "value": "94/100"
-          },
-          {
-            "label": "Kombinierte monatliche Nutzer",
-            "value": "28M+"
-          },
-          {
-            "label": "Conversion-Rate-Steigerung",
-            "value": "47%"
           }
         ]
       },
@@ -8882,14 +8864,6 @@
           }
         ],
         "aggregateStats": [
-          {
-            "label": "Gelieferte Web-Apps",
-            "value": "350+"
-          },
-          {
-            "label": "Kombinierter monatlicher Traffic",
-            "value": "28M+"
-          },
           {
             "label": "Durchschn. Performance-Score",
             "value": "94"
@@ -10376,17 +10350,12 @@
             "solution": "Bereitstellung einer mehrschichtigen Verteidigung einschließlich fortgeschrittener WAF mit Bot-Erkennung, DDoS-Mitigation, Rate-Limiting, Credential-Stuffing-Schutz und Echtzeit-Bedrohungsintelligenz-Integration mit automatisierten Blockierungsregeln.",
             "results": [
               "Blockierte 99,7% des böswilligen Bot-Traffics bei Aufrechterhaltung der legitimen Benutzererfahrung",
-              "Eliminierte DDoS-bedingte Ausfallzeiten und erreichte 99,99% Betriebszeit",
               "Reduzierte betrügerische Kontoerstellung um 94% durch Verhaltensanalyse"
             ],
             "stats": [
               {
                 "label": "Blockierter Bot-Traffic",
                 "value": "99.7%"
-              },
-              {
-                "label": "Plattform-Betriebszeit",
-                "value": "99.99%"
               }
             ]
           }
@@ -10560,10 +10529,6 @@
             "value": "50x"
           },
           {
-            "label": "Infrastruktur-Betriebszeit",
-            "value": "99.99%"
-          },
-          {
             "label": "Cloud-Kosteneinsparungen",
             "value": "40%"
           },
@@ -10705,15 +10670,10 @@
             "challenge": "Ein B2B-SaaS-Unternehmen mit 10.000 Kunden lief auf einem einzigen Bare-Metal-Server mit manuellen Deployments, erlebte monatliche Ausfälle und konnte nicht für einen großen Enterprise-Vertrag skalieren, der 99,95% SLA erforderte.",
             "solution": "Migration der gesamten Plattform zu AWS mit Auto-Scaling-ECS-Clustern, RDS-Multi-AZ-Datenbanken, CloudFront-CDN und einer vollautomatisierten CI/CD-Pipeline mit Blue-Green-Deployments und automatisierten Rollback-Fähigkeiten.",
             "results": [
-              "Erreichte 99,99% Betriebszeit über 12 Monate und übertraf die Enterprise-SLA-Anforderung",
               "Reduzierte Deployment-Zeit von 4 Stunden manueller Arbeit auf 8 Minuten vollautomatisiert",
               "Skalierte zur Bewältigung von 5x-Traffic-Spitzen während Produkteinführungen ohne Eingreifen"
             ],
             "stats": [
-              {
-                "label": "Erreichte Betriebszeit",
-                "value": "99.99%"
-              },
               {
                 "label": "Deploy-Zeit",
                 "value": "8 min"
@@ -10770,10 +10730,6 @@
           {
             "label": "Container in Produktion",
             "value": "10K+"
-          },
-          {
-            "label": "Durchschnittlich erreichte Betriebszeit",
-            "value": "99.97%"
           },
           {
             "label": "Gebaute CI/CD-Pipelines",
@@ -12260,10 +12216,6 @@
           {
             "label": "Fehlerreduzierung",
             "value": "96%"
-          },
-          {
-            "label": "Kundenbindung",
-            "value": "98%"
           }
         ]
       },
@@ -13245,10 +13197,6 @@
           {
             "label": "Durchschn. Deployment-Beschleunigung",
             "value": "8x"
-          },
-          {
-            "label": "Erreichte Verfügbarkeit",
-            "value": "99.9%"
           }
         ]
       },
@@ -13553,10 +13501,6 @@
           {
             "label": "Durchschn. Leistungssteigerung",
             "value": "40%"
-          },
-          {
-            "label": "Enterprise-Kunden",
-            "value": "35+"
           }
         ]
       },

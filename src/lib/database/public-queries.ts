@@ -205,7 +205,10 @@ function applyClaimEdits(slug: string, locale: string, merged: any) {
       if (node == null) break;
       node = clone(node, keys[i]);
     }
-    if (node == null) continue;
+    if (node == null) {
+      console.warn(`[claim-edits] path no longer resolves: ${slug}/${locale}/${path} (run scripts/check-claim-edits.mjs)`);
+      continue;
+    }
     const last = keys[keys.length - 1];
     if (after === null) {
       // list item (benefits.N / features.N) or a FAQ item (content.faq.N.answer): remove the whole item

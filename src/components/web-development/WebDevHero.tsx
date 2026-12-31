@@ -131,22 +131,6 @@ export default function WebDevHero({ serviceName, description }: { serviceName: 
               ))}
             </motion.div>
 
-            {/* Stats row */}
-            <motion.div
-              {...(prefersReducedMotion ? {} : { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, transition: { ...smoothSpring, delay: 0.8 } })}
-              className={`grid grid-cols-3 gap-6 pt-4 border-t border-gray-100 ${isRTL ? 'text-right' : ''}`}
-            >
-              {[
-                { value: '350+', label: t('hero.stat1') as string || 'Projects Launched' },
-                { value: '97/100', label: t('hero.stat2') as string || 'Lighthouse Score' },
-                { value: '28M+', label: t('hero.stat3') as string || 'Monthly Users' },
-              ].map(stat => (
-                <div key={stat.label}>
-                  <p className="text-2xl font-bold text-gray-900">{stat.value}</p>
-                  <p className="text-xs text-gray-400 mt-0.5 leading-snug">{stat.label}</p>
-                </div>
-              ))}
-            </motion.div>
           </div>
 
           {/* ── Right: unique animated visual ── */}
