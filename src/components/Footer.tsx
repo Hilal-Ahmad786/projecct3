@@ -170,7 +170,7 @@ export default function Footer() {
                     <span className="w-8 h-8 rounded-lg bg-white/5 border border-gray-700/50 group-hover:border-accent-emerald/40 group-hover:bg-accent-emerald/10 flex items-center justify-center flex-shrink-0 transition-colors">
                       <Icon className="w-4 h-4" />
                     </span>
-                    {label}
+                    <span dir={href.startsWith('tel:') ? 'ltr' : undefined}>{label}</span>
                   </a>
                 ))}
               </address>

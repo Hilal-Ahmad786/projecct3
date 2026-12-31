@@ -163,7 +163,7 @@ export default function ContactSection() {
                         rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
                         className="block group"
                       >
-                        <p className="font-medium text-gray-900 group-hover:text-gray-700 transition-colors break-words">{value}</p>
+                        <p dir={href.startsWith('tel:') || href.includes('wa.me') ? 'ltr' : undefined} className={`font-medium text-gray-900 group-hover:text-gray-700 transition-colors break-words ${dir === 'rtl' && (href.startsWith('tel:') || href.includes('wa.me')) ? 'text-right' : ''}`}>{value}</p>
                         <p className="text-caption text-gray-500">{description}</p>
                       </a>
                     ) : (
