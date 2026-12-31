@@ -335,7 +335,6 @@ export default function PortfolioPageClient({
               <div className="grid grid-cols-2 gap-4 sm:gap-6">
                 {[
                   { value: COMPANY_STATS.projects, labelKey: 'projectsDelivered' },
-                  { value: COMPANY_STATS.years, labelKey: 'yearsWeb' },
                   { value: COMPANY_STATS.languages, labelKey: 'languages' },
                 ].map((stat, i) => (
                   <motion.div

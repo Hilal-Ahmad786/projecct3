@@ -437,7 +437,6 @@ export default function ServiceDetailClient({
 const STATS = [
   { value: COMPANY_STATS.projects,     labelKey: 'projectsDelivered', fallback: 'Projects Delivered' },
   { value: COMPANY_STATS.languages,    labelKey: 'languages',         fallback: 'Languages'          },
-  { value: COMPANY_STATS.years,        labelKey: 'yearsExpertise',    fallback: 'Years of Expertise' },
 ];
 
 // Slim, quiet proof strip — supports the hero rather than shouting.

@@ -21,6 +21,9 @@ const technologies = [
   { name: 'Shopify', logo: '/images/Tech/shopify.svg', category: 'E-Commerce' }
 ];
 
+// The bottom stats row (20+ technologies, 5+ years, 99% uptime, 24/7 support) is unproven and hidden (31 Dec 2026).
+const SHOW_TECH_STATS = false;
+
 export default function TechApproachSection() {
   const { dir, isLoading } = useTranslations();
   const t = useSectionTranslations('projects.techApproach');
@@ -183,6 +186,7 @@ export default function TechApproachSection() {
         </div>
 
         {/* Bottom Stats */}
+        {SHOW_TECH_STATS && (
         <motion.div
           initial={{ opacity: 0, y: 32 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -206,6 +210,7 @@ export default function TechApproachSection() {
             </div>
           ))}
         </motion.div>
+        )}
       </div>
     </section>
   );
