@@ -1,6 +1,7 @@
 // src/components/ProjectsGallerySection.tsx
 'use client';
 
+import { translateIndustry, translateResult } from '@/lib/project-labels';
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion, Variants } from 'framer-motion';
@@ -102,7 +103,7 @@ export default function ProjectsGallerySection({ projects, locale }: ProjectsGal
         .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
         .join(' ');
     }
-    return cat;
+    return translateIndustry(locale, cat);
   };
 
   // Extract unique categories, deduplicating by canonical key
@@ -306,7 +307,7 @@ export default function ProjectsGallerySection({ projects, locale }: ProjectsGal
                           {t('keyResult') || 'Key Result'}
                         </div>
                         <div className="text-sm font-medium text-gray-900">
-                          {(project.results[0] as { metric: string; value: string }).metric}: {(project.results[0] as { metric: string; value: string }).value}
+                          {translateResult(locale, project.results[0] as { metric: string; value: string }).metric}: {translateResult(locale, project.results[0] as { metric: string; value: string }).value}
                         </div>
                       </div>
                     )}
