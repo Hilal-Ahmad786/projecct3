@@ -66,13 +66,32 @@
           "Website · Digitale Speisekarte",
           "Produktwebsite und digitale Speisekarten für Restaurants"
         ],
-        "lamees": ["E-Commerce · Mehrsprachig", "Online-Abaya-Shop auf Arabisch und Englisch"],
-        "psikologlar": ["Verzeichnis · Suche", "Verzeichnis zur Suche und Auflistung lizenzierter Psychologen"],
-        "otograde": ["Marktplatz · Grade-System", "Marktplatz für Unfallfahrzeuge mit Grade-System"],
-        "asmega": ["Unternehmenssite · Kundenportal", "Website für Formenbau mit Kundenportal"],
-        "keyfi-kapida": ["E-Commerce · Lokale Lieferung", "Online-Shop für Nüsse, Kaffee und Lokum in Konya"],
-        "opencartkur": ["Marktplatz · Themes und Module", "Shop für OpenCart-Themes und -Module"]
-      }
+        "lamees": [
+          "E-Commerce · Mehrsprachig",
+          "Online-Abaya-Shop auf Arabisch und Englisch"
+        ],
+        "psikologlar": [
+          "Verzeichnis · Suche",
+          "Verzeichnis zur Suche und Auflistung lizenzierter Psychologen"
+        ],
+        "otograde": [
+          "Marktplatz · Grade-System",
+          "Marktplatz für Unfallfahrzeuge mit Grade-System"
+        ],
+        "asmega": [
+          "Unternehmenssite · Kundenportal",
+          "Website für Formenbau mit Kundenportal"
+        ],
+        "keyfi-kapida": [
+          "E-Commerce · Lokale Lieferung",
+          "Online-Shop für Nüsse, Kaffee und Lokum in Konya"
+        ],
+        "opencartkur": [
+          "Marktplatz · Themes und Module",
+          "Shop für OpenCart-Themes und -Module"
+        ]
+      },
+      "more": "Weitere Projekte anzeigen"
     },
     "why": {
       "title": "Warum PakSoft?",
@@ -108,6 +127,55 @@
           "Wir probieren reale Nutzungsszenarien aus und übergeben das System."
         ]
       ]
+    },
+    "solutions": {
+      "title": "Unsere Lösungen",
+      "intro": "Von der Website über Werbung und Suche bis zur Automatisierung: ein Team setzt es um.",
+      "cta": "Mehr erfahren",
+      "items": [
+        [
+          "Websites und E-Commerce",
+          "Unternehmensseiten, ikas- und Shopify-Shops, individuelle Software."
+        ],
+        [
+          "Digitales Marketing",
+          "Google- und Meta-Anzeigen, Conversion-Tracking und Reporting."
+        ],
+        [
+          "SEO",
+          "Technisches SEO, Keyword- und Content-Arbeit."
+        ],
+        [
+          "Chatbot und WhatsApp",
+          "Assistenten, die Fragen beantworten, Anfragen sammeln und an Ihr Team übergeben."
+        ],
+        [
+          "Workflow-Automatisierung",
+          "Automatisierungen, die wiederkehrende Aufgaben mit Ihren Systemen verbinden."
+        ]
+      ],
+      "demo": {
+        "label": "Beispielhafte Darstellung",
+        "title": "Eine Anfrage von Anfang bis Ende",
+        "steps": [
+          [
+            "Suchergebnis",
+            "Ein Kunde findet Ihre Website"
+          ],
+          [
+            "Website",
+            "Er sieht sich Produkte und Leistungen an"
+          ],
+          [
+            "WhatsApp",
+            "Er stellt eine Frage und der Bot antwortet"
+          ],
+          [
+            "Automatisierung",
+            "Die Anfrage wird gespeichert und an Ihr Team weitergeleitet"
+          ]
+        ]
+      }
     }
   },
   "common": {
@@ -3822,7 +3890,7 @@
     },
     "map": {
       "title": "Unser Standort",
-      "address": "Yozgat Bozok University, Bozok Technopark, Yozgat / Türkei",
+      "address": "Bozok-Universität Yozgat, Bozok Technopark, Yozgat / Türkei",
       "getDirections": "Route planen"
     }
   },

@@ -10,7 +10,6 @@ import Button from '@/components/Button'
 import { useTranslations, useSectionTranslations } from '@/hooks/useTranslations'
 import { useIsMobile } from '@/hooks/useIsMobile'
 import { snappySpring, useCountUp, useInViewOnce } from '@/lib/animations'
-import { COMPANY_STATS } from '@/config/companyStats'
 
 // ─── Spring config for scroll (stiffness/damping only — no 'type') ───
 const SCROLL_SPRING = { stiffness: 80, damping: 24 }
@@ -51,31 +50,6 @@ function SplitText3D({ text, dir = 'ltr' }: { text: string; dir?: string }) {
   )
 }
 
-
-// ─── Stat with 3D flip entrance ───────────────────────────────────────
-function CountUpStat({ value, label }: { value: string; label: string }) {
-  const { ref, isInView } = useInViewOnce('-100px')
-  const prefersReducedMotion = useReducedMotion()
-  // SSR/pre-hydration shows the final value; the count-up only takes over
-  // after hydration so slow connections never see "0+".
-  const [hydrated, setHydrated] = useState(false)
-  useEffect(() => { setHydrated(true) }, [])
-
-  const match = value.match(/^(\d+)(.*)$/)
-  const target = match ? parseInt(match[1], 10) : 0
-  const suffix = match ? match[2] : value
-
-  const count = useCountUp(target, prefersReducedMotion ? 0 : 2000, isInView)
-
-  return (
-    <div ref={ref} className="text-center sm:text-start">
-      <div className="text-2xl font-light text-gray-900 mb-1">
-        {match && hydrated ? `${count}${suffix}` : value}
-      </div>
-      <div className="text-caption text-gray-500">{label}</div>
-    </div>
-  )
-}
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null)
@@ -273,21 +247,6 @@ export default function Hero() {
                   {t('ourWork')}
                 </Button>
               </MagneticButton>
-            </div>
-
-            {/* Stats — 3D flip entrance */}
-            <div className="hero-enter grid grid-cols-3 gap-8 pt-8 border-t border-gray-200" style={{ animationDelay: '0.36s' }}>
-              {[
-                { value: COMPANY_STATS.projects, label: t('stats.projects') },
-                { value: COMPANY_STATS.languages, label: t('stats.languages') },
-                { value: COMPANY_STATS.years,    label: t('stats.years')    },
-              ].map(stat => (
-                <CountUpStat
-                  key={stat.label as string}
-                  value={stat.value}
-                  label={typeof stat.label === 'string' ? stat.label : String(stat.label)}
-                />
-              ))}
             </div>
           </motion.div>
 

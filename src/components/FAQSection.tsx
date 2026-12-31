@@ -10,7 +10,7 @@ import Button from '@/components/Button';
 import { useTranslations, useSectionTranslations } from '@/hooks/useTranslations';
 import { smoothSpring } from '@/lib/animations';
 
-export default function FAQSection() {
+export default function FAQSection({ limit }: { limit?: number } = {}) {
   // Start with the first pill active
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const { dir, isLoading, t: tGlobal } = useTranslations();
@@ -46,7 +46,8 @@ export default function FAQSection() {
     ];
   };
 
-  const faqs = getFAQs();
+  const allFaqs = getFAQs() as Array<{ question: string; answer: string }>;
+  const faqs = limit ? allFaqs.slice(0, limit) : allFaqs;
 
   return (
     <section className="section bg-background-gray relative overflow-hidden py-24 lg:py-32" dir={dir}>

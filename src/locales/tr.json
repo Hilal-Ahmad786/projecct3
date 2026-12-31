@@ -66,13 +66,32 @@
           "Web sitesi · Dijital menü",
           "Restoranlar için ürün tanıtım sitesi ve dijital menü sayfaları"
         ],
-        "lamees": ["E-ticaret · Çok dilli", "Arapça ve İngilizce online abaya mağazası"],
-        "psikologlar": ["Rehber sitesi · Arama", "Lisanslı psikologları arayıp listeleyen rehber sitesi"],
-        "otograde": ["Pazaryeri · Grade sistemi", "Hasarlı araçlar için grade sistemli pazaryeri"],
-        "asmega": ["Kurumsal site · Müşteri portalı", "Kalıp teknolojileri sitesi ve müşteri portalı"],
-        "keyfi-kapida": ["E-ticaret · Yerel teslimat", "Konya için kuruyemiş, kahve ve lokum online mağazası"],
-        "opencartkur": ["Pazaryeri · Tema ve modül", "OpenCart temaları ve modülleri için mağaza"]
-      }
+        "lamees": [
+          "E-ticaret · Çok dilli",
+          "Arapça ve İngilizce online abaya mağazası"
+        ],
+        "psikologlar": [
+          "Rehber sitesi · Arama",
+          "Lisanslı psikologları arayıp listeleyen rehber sitesi"
+        ],
+        "otograde": [
+          "Pazaryeri · Grade sistemi",
+          "Hasarlı araçlar için grade sistemli pazaryeri"
+        ],
+        "asmega": [
+          "Kurumsal site · Müşteri portalı",
+          "Kalıp teknolojileri sitesi ve müşteri portalı"
+        ],
+        "keyfi-kapida": [
+          "E-ticaret · Yerel teslimat",
+          "Konya için kuruyemiş, kahve ve lokum online mağazası"
+        ],
+        "opencartkur": [
+          "Pazaryeri · Tema ve modül",
+          "OpenCart temaları ve modülleri için mağaza"
+        ]
+      },
+      "more": "Diğer projeleri göster"
     },
     "why": {
       "title": "Neden PakSoft?",
@@ -108,6 +127,55 @@
           "Gerçek kullanım senaryolarını deneyip sistemi teslim ediyoruz."
         ]
       ]
+    },
+    "solutions": {
+      "title": "Çözümlerimiz",
+      "intro": "Web sitesinden reklama, aramadan otomasyona kadar işinizi tek ekiple kuruyoruz.",
+      "cta": "İncele",
+      "items": [
+        [
+          "Web sitesi ve e-ticaret",
+          "Kurumsal siteler, ikas ve Shopify mağazaları, özel yazılım."
+        ],
+        [
+          "Dijital pazarlama",
+          "Google ve Meta reklamları, dönüşüm takibi ve raporlama."
+        ],
+        [
+          "SEO",
+          "Teknik SEO, anahtar kelime ve içerik çalışmaları."
+        ],
+        [
+          "Chatbot ve WhatsApp",
+          "Soruları yanıtlayan, talepleri toplayan ve ekibe yönlendiren asistanlar."
+        ],
+        [
+          "İş akışı otomasyonu",
+          "Tekrarlayan işleri sistemlerinize bağlayan otomasyonlar."
+        ]
+      ],
+      "demo": {
+        "label": "Örnek gösterim",
+        "title": "Bir talebin yolculuğu",
+        "steps": [
+          [
+            "Arama sonucu",
+            "Müşteri sitenizi bulur"
+          ],
+          [
+            "Web sitesi",
+            "Ürün ve hizmetleri inceler"
+          ],
+          [
+            "WhatsApp",
+            "Sorusunu yazar, bot yanıtlar"
+          ],
+          [
+            "Otomasyon",
+            "Talep kaydedilir ve ekibinize iletilir"
+          ]
+        ]
+      }
     }
   },
   "common": {
