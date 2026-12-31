@@ -81,7 +81,7 @@ const featuredServices: Array<{
   { id: 'googleAds', slug: 'google-ads', Icon: CursorArrowRaysIcon, accent: accents.marketing },
   { id: 'aiAutomation', slug: 'ai-workflow-automation', Icon: ArrowsRightLeftIcon, accent: accents.ai },
   { id: 'seo', slug: 'seo', Icon: MagnifyingGlassIcon, accent: accents.marketing },
-  { id: 'chatbotWhatsapp', slug: 'conversational-ai', Icon: ChatBubbleLeftRightIcon, accent: accents.ai },
+  { id: 'chatbotWhatsapp', slug: 'chatbot-development', Icon: ChatBubbleLeftRightIcon, accent: accents.ai },
   { id: 'customSoftware', slug: 'web-development', Icon: CodeBracketSquareIcon, accent: accents.web },
   { id: 'socialAds', slug: 'meta-ads', Icon: MegaphoneIcon, accent: accents.design },
 ]
@@ -96,18 +96,12 @@ export default function FeaturedServices({ locale }: { locale: Locale }) {
 
   return (
     <section
-      className="relative overflow-hidden bg-background-gray py-20 lg:py-28"
+      className="relative overflow-hidden bg-background-gray py-12 lg:py-16"
       aria-labelledby="featured-services-title"
       dir={rtl ? 'rtl' : 'ltr'}
     >
-      <div className={`pointer-events-none absolute top-20 h-24 w-24 ${rtl ? 'left-10' : 'right-10'} hidden md:block`} aria-hidden="true">
-        <div className={`crescent ${rtl ? 'crescent-left' : 'crescent-right'} crescent-subtle text-gray-900`} />
-      </div>
-
-      <div className="pointer-events-none absolute -bottom-32 -left-24 hidden h-80 w-80 rounded-full bg-heritage-turquoise-light/60 blur-3xl lg:block" aria-hidden="true" />
-
       <div className="container relative z-10 mx-auto max-w-[1400px] px-4 md:px-8">
-        <div className="mx-auto mb-10 max-w-3xl text-center md:mb-12">
+        <div className="mx-auto mb-8 max-w-3xl text-center md:mb-10">
           <h2 id="featured-services-title" className="text-headline mb-5 text-gray-900">
             {copy.title}
           </h2>
@@ -124,17 +118,17 @@ export default function FeaturedServices({ locale }: { locale: Locale }) {
               <Link
                 key={slug}
                 href={localizedHref(`/services/${slug}`)}
-                className={`group relative flex h-full min-h-72 flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white p-6 text-start shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(0,0,0,0.07)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heritage-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-background-gray motion-reduce:transform-none motion-reduce:transition-none md:p-7 ${accent.border}`}
+                className={`group relative flex h-full min-h-52 flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white p-5 text-start shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(0,0,0,0.07)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heritage-turquoise focus-visible:ring-offset-2 focus-visible:ring-offset-background-gray motion-reduce:transform-none motion-reduce:transition-none md:p-6 ${accent.border}`}
               >
                 <span className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${accent.wash} via-transparent to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none`} aria-hidden="true" />
 
-                <span className={`relative z-10 mb-5 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${accent.soft} ${accent.text}`}>
+                <span className={`relative z-10 mb-4 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${accent.soft} ${accent.text}`}>
                   <Icon className="h-6 w-6" aria-hidden="true" />
                 </span>
-                <h3 className={`relative z-10 mb-3 text-xl font-bold leading-tight tracking-tight text-gray-900 transition-colors duration-300 motion-reduce:transition-none ${accent.hoverText}`}>
+                <h3 className={`relative z-10 mb-2 text-lg font-semibold leading-tight tracking-tight text-gray-900 transition-colors duration-300 motion-reduce:transition-none ${accent.hoverText}`}>
                   {service.title}
                 </h3>
-                <p className="relative z-10 mb-6 flex-1 text-sm font-medium leading-relaxed text-gray-600">
+                <p className="relative z-10 mb-5 flex-1 text-sm leading-relaxed text-gray-600">
                   {service.description}
                 </p>
                 <span className={`relative z-10 inline-flex items-center gap-2 text-sm font-semibold ${accent.text}`}>
@@ -149,7 +143,7 @@ export default function FeaturedServices({ locale }: { locale: Locale }) {
           })}
         </div>
 
-        <div className="mt-10 text-center md:mt-12">
+        <div className="mt-8 text-center md:mt-10">
           <Link
             href={localizedHref('/services')}
             className="group inline-flex items-center justify-center gap-2 rounded-sm border border-gray-900 bg-gray-900 px-6 py-3 text-sm font-medium text-white transition-[transform,background-color,border-color] duration-250 hover:-translate-y-0.5 hover:border-gray-700 hover:bg-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2 focus-visible:ring-offset-background-gray motion-reduce:transform-none motion-reduce:transition-none"

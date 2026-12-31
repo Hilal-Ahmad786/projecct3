@@ -299,7 +299,7 @@ export default function ServicesSection({ heading }: { heading?: string }) {
               />
               
               {/* The Fast Category Tabs for Dashboard View */}
-              <div className="flex flex-wrap justify-center gap-2 mb-12 lg:mb-16">
+              <div className="hidden">
                 {categories.map((category) => {
                   const TabIcon = category.icon;
                   const a = CATEGORY_ACCENTS[category.key] || CATEGORY_ACCENTS.web;
@@ -326,13 +326,13 @@ export default function ServicesSection({ heading }: { heading?: string }) {
                       onClick={() => setExpandedCategory(cat.key)}
                       whileHover={prefersReducedMotion ? {} : { y: -4 }}
                       transition={smoothSpring}
-                      className={`bg-white flex flex-col items-start text-start p-6 md:p-7 border border-gray-100 ${a.hoverBorder} rounded-2xl group overflow-hidden relative shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.07)] transition-[box-shadow,border-color] duration-300 w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-heritage-turquoise focus-visible:ring-offset-2`}
+                      className={`bg-white flex flex-col items-start text-start p-5 md:p-6 border border-gray-100 ${a.hoverBorder} rounded-2xl group overflow-hidden relative shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.07)] transition-[box-shadow,border-color] duration-300 w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-heritage-turquoise focus-visible:ring-offset-2`}
                     >
                       {/* Subtle per-category gradient wash */}
                       <div className={`absolute inset-0 bg-gradient-to-br ${a.wash} via-transparent to-transparent opacity-60 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none`} />
 
                       {/* Icon chip + count pill */}
-                      <div className="relative z-10 flex items-center justify-between w-full mb-5">
+                      <div className="relative z-10 flex items-center justify-between w-full mb-4">
                         <div className={`w-12 h-12 ${a.soft} rounded-xl flex items-center justify-center shrink-0`}>
                           <Icon className={`w-6 h-6 ${a.text}`} />
                         </div>
@@ -341,7 +341,7 @@ export default function ServicesSection({ heading }: { heading?: string }) {
                         </span>
                       </div>
 
-                      <h3 className={`relative z-10 text-xl lg:text-2xl font-bold text-gray-900 tracking-tight leading-tight ${a.hoverText} transition-colors duration-300 text-start mb-2`}>
+                      <h3 className={`relative z-10 text-lg lg:text-xl font-semibold text-gray-900 tracking-tight leading-tight ${a.hoverText} transition-colors duration-300 text-start mb-2`}>
                         {cat.label}
                       </h3>
 
@@ -377,7 +377,7 @@ export default function ServicesSection({ heading }: { heading?: string }) {
               </div>
 
               {/* Bottom CTA band */}
-              <div className="mt-16 sm:mt-20 pb-8">
+              <div className="mt-10 sm:mt-14 pb-4">
                 <div className={`relative overflow-hidden rounded-2xl bg-gray-900 px-6 py-10 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6 text-center ${dir === 'rtl' ? 'md:text-right' : 'md:text-left'}`}>
                   <div className={`absolute -top-24 w-72 h-72 rounded-full bg-heritage-turquoise/20 blur-3xl pointer-events-none ${dir === 'rtl' ? '-left-24' : '-right-24'}`} />
                   <div className="relative z-10">
