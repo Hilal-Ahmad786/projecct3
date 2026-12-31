@@ -7473,7 +7473,7 @@
         },
         {
           "question": "Guvenlik olaylarina ne kadar hizli mudahale ediyorsunuz?",
-          "answer": "Olay mudahale ekibimiz 7/24 hazir durumdadir. Kritik olaylar icin 15 dakika icinde ilk mudahaleyi garanti ediyoruz. Tehditleri hizla kontrol altina almak ve hasari en aza indirmek icin belirlenмis prosedurlerimiz ve eylem planlarimiz bulunmaktadir."
+          "answer": "Olay mudahale ekibimiz 7/24 hazir durumdadir. Kritik olaylar için ilk müdahaleye öncelik veriyoruz. Tehditleri hizla kontrol altina almak ve hasari en aza indirmek icin belirlenmis prosedurlerimiz ve eylem planlarimiz bulunmaktadir."
         },
         {
           "question": "Uyumluluk gereksinimleri konusunda yardimci oluyor musunuz?",
@@ -7943,6 +7943,9 @@
     "marketingDesc": "İlgili reklamlar sunmak için kullanılır",
     "cancel": "İptal",
     "savePreferences": "Tercihleri Kaydet"
+  },
+  "demoData": {
+    "label": "Temsili Veriler"
   },
   "serviceSubpages": {
     "common": {
@@ -8825,16 +8828,8 @@
         ],
         "stats": [
           {
-            "label": "Baslatilan Web Uygulamasi",
-            "value": "350+"
-          },
-          {
             "label": "Ort. Performans Puani",
             "value": "94/100"
-          },
-          {
-            "label": "Toplam Aylik Kullanici",
-            "value": "28M+"
           },
           {
             "label": "Donusum Orani Artisi",
@@ -9060,14 +9055,6 @@
           }
         ],
         "aggregateStats": [
-          {
-            "label": "Teslim Edilen Web Uygulamasi",
-            "value": "350+"
-          },
-          {
-            "label": "Toplam Aylik Trafik",
-            "value": "28M+"
-          },
           {
             "label": "Ort. Performans Puani",
             "value": "94"
@@ -11906,7 +11893,7 @@
     "live": "canlı",
     "noErrors": "0 hata",
     "orderConfirmed": "Sipariş onaylandı!",
-    "uptime": "%99,99 çalışma süresi",
+    "uptime": "Çalışma süresi izleme",
     "growth": "Büyüme",
     "roi": "ROI",
     "leads": "Potansiyel",

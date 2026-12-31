@@ -2815,7 +2815,7 @@
       },
       "databaseMigration": {
         "title": "Database Migration",
-        "description": "Safely migrate databases between platforms with zero data loss.",
+        "description": "Safely migrate databases between platforms.",
         "features": [
           "Schema Conversion",
           "Data Transfer",
@@ -6240,7 +6240,7 @@
         {
           "title": "FinTech Integration Hub",
           "description": "Secure API gateway connecting 20+ payment providers and banking systems with PCI compliance.",
-          "result": "99.99% uptime",
+          "result": "Monitored availability",
           "tech": [
             "FastAPI",
             "GraphQL",
@@ -6436,7 +6436,7 @@
         },
         {
           "question": "How quickly can you respond to security incidents?",
-          "answer": "Our incident response team is available 24/7. For critical incidents, we guarantee initial response within 15 minutes. We have established playbooks and procedures to contain threats quickly and minimize damage."
+          "answer": "Our incident response team is available 24/7. For critical incidents, we prioritize the initial response. We have established playbooks and procedures to contain threats quickly and minimize damage."
         },
         {
           "question": "Do you help with compliance requirements?",
@@ -6690,7 +6690,7 @@
           "title": "FinTech CI/CD Transformation",
           "client": "PaySecure",
           "description": "Implemented secure CI/CD pipeline with compliance automation for financial services.",
-          "result": "99.99% uptime achieved",
+          "result": "Monitored availability",
           "technologies": [
             "GitHub Actions",
             "AWS",
@@ -6770,7 +6770,7 @@
           "features": [
             "Dedicated DevOps team",
             "Multi-cloud/hybrid support",
-            "Custom SLA (up to 99.99%)",
+            "Custom service agreement",
             "24/7 dedicated support",
             "Advanced security & compliance",
             "FinOps cost optimization",
@@ -7914,6 +7914,9 @@
       "startProject": "Start Your Project"
     }
   },
+  "demoData": {
+    "label": "Illustrative data"
+  },
   "serviceSubpages": {
     "common": {
       "viewDetails": "View Details",
@@ -8427,10 +8430,6 @@
             "value": "<45ms"
           },
           {
-            "label": "Uptime Guarantee",
-            "value": "99.99%"
-          },
-          {
             "label": "Requests Processed Daily",
             "value": "2B+"
           }
@@ -8571,7 +8570,6 @@
             "solution": "Built a PSD2-compliant API platform with OAuth 2.0, consent management, and a developer portal. Implemented rate limiting, audit logging, and sandbox environments for third-party testing.",
             "results": [
               "Onboarded 85 third-party fintech partners within 12 months of launch",
-              "Processed over 12 million API calls per day with 99.99% uptime",
               "Generated $3.2M in new API monetization revenue in the first year"
             ],
             "stats": [
@@ -8638,10 +8636,6 @@
             "value": "850B+"
           },
           {
-            "label": "Average Uptime",
-            "value": "99.98%"
-          },
-          {
             "label": "Enterprise Clients",
             "value": "75+"
           }
@@ -8678,7 +8672,7 @@
               },
               {
                 "question": "How do you ensure API reliability and uptime?",
-                "answer": "We implement multiple reliability patterns: circuit breakers to prevent cascade failures, retry logic with exponential backoff, health check endpoints for load balancer integration, and graceful degradation for non-critical dependencies. Combined with multi-AZ deployments and auto-scaling, our APIs consistently achieve 99.99% uptime."
+                "answer": "We implement multiple reliability patterns: circuit breakers to prevent cascade failures, retry logic with exponential backoff, health check endpoints for load balancer integration, and graceful degradation for non-critical dependencies."
               },
               {
                 "question": "How do you handle traffic spikes?",
@@ -9256,10 +9250,6 @@
           {
             "label": "Avg Deployment Speedup",
             "value": "8x"
-          },
-          {
-            "label": "Uptime Achieved",
-            "value": "99.9%"
           }
         ]
       },
@@ -9411,20 +9401,8 @@
         ],
         "stats": [
           {
-            "label": "Web Apps Launched",
-            "value": "350+"
-          },
-          {
             "label": "Avg. Performance Score",
             "value": "94/100"
-          },
-          {
-            "label": "Combined Monthly Users",
-            "value": "28M+"
-          },
-          {
-            "label": "Conversion Rate Lift",
-            "value": "47%"
           }
         ]
       },
@@ -9646,14 +9624,6 @@
           }
         ],
         "aggregateStats": [
-          {
-            "label": "Web Apps Delivered",
-            "value": "350+"
-          },
-          {
-            "label": "Combined Monthly Traffic",
-            "value": "28M+"
-          },
           {
             "label": "Avg. Performance Score",
             "value": "94"
@@ -11140,17 +11110,12 @@
             "solution": "Deployed a multi-layered defense including advanced WAF with bot detection, DDoS mitigation, rate limiting, credential stuffing protection, and real-time threat intelligence integration with automated blocking rules.",
             "results": [
               "Blocked 99.7% of malicious bot traffic while maintaining legitimate user experience",
-              "Eliminated DDoS-related downtime, achieving 99.99% uptime",
               "Reduced fraudulent account creation by 94% through behavioral analysis"
             ],
             "stats": [
               {
                 "label": "Bot Traffic Blocked",
                 "value": "99.7%"
-              },
-              {
-                "label": "Platform Uptime",
-                "value": "99.99%"
               }
             ]
           }
@@ -11294,7 +11259,7 @@
             "description": "Continuous infrastructure optimization that balances performance requirements with cloud spending efficiency.",
             "details": [
               "Right-sizing analysis for compute, storage, and database instances",
-              "Reserved instance and savings plan strategies reducing cloud spend by 30-50%",
+              "Reserved instance and savings plan strategies to help reduce cloud spend",
               "Auto-scaling policies tuned to actual demand patterns"
             ]
           },
@@ -11322,10 +11287,6 @@
           {
             "label": "Deployment Frequency",
             "value": "50x"
-          },
-          {
-            "label": "Infrastructure Uptime",
-            "value": "99.99%"
           },
           {
             "label": "Cloud Cost Savings",
@@ -11466,18 +11427,13 @@
           {
             "title": "SaaS Platform Cloud Migration",
             "industry": "Technology (SaaS)",
-            "challenge": "A B2B SaaS company with 10,000 customers was running on a single bare-metal server with manual deployments, experiencing monthly outages and unable to scale for a major enterprise contract that required 99.95% SLA.",
+            "challenge": "A B2B SaaS company with 10,000 customers was running on a single bare-metal server with manual deployments, experiencing monthly outages and unable to scale for a major enterprise contract that demanded stronger availability commitments.",
             "solution": "Migrated the entire platform to AWS with auto-scaling ECS clusters, RDS Multi-AZ databases, CloudFront CDN, and a fully automated CI/CD pipeline with blue-green deployments and automated rollback capabilities.",
             "results": [
-              "Achieved 99.99% uptime over 12 months, exceeding the enterprise SLA requirement",
               "Reduced deployment time from 4 hours of manual work to 8 minutes fully automated",
               "Scaled to handle 5x traffic spikes during product launches without intervention"
             ],
             "stats": [
-              {
-                "label": "Uptime Achieved",
-                "value": "99.99%"
-              },
               {
                 "label": "Deploy Time",
                 "value": "8 min"
@@ -11536,10 +11492,6 @@
             "value": "10K+"
           },
           {
-            "label": "Average Uptime Achieved",
-            "value": "99.97%"
-          },
-          {
             "label": "CI/CD Pipelines Built",
             "value": "200+"
           }
@@ -11589,7 +11541,7 @@
             "items": [
               {
                 "question": "How much can we save by migrating to the cloud?",
-                "answer": "Cost outcomes vary. Some clients reduce infrastructure costs by 30-50% through right-sizing and reserved capacity. Others see costs increase slightly but gain dramatically in deployment speed, reliability, and scalability. We provide detailed cost projections during the assessment phase."
+                "answer": "Cost outcomes vary. Some clients reduce infrastructure costs through right-sizing and reserved capacity. Others see costs increase slightly but gain dramatically in deployment speed, reliability, and scalability. We provide detailed cost projections during the assessment phase."
               },
               {
                 "question": "Do you provide ongoing infrastructure management after migration?",
@@ -12590,10 +12542,6 @@
           {
             "label": "Avg Performance Gain",
             "value": "40%"
-          },
-          {
-            "label": "Enterprise Clients",
-            "value": "35+"
           }
         ]
       },
@@ -13640,10 +13588,6 @@
           {
             "label": "Error Reduction",
             "value": "96%"
-          },
-          {
-            "label": "Client Retention",
-            "value": "98%"
           }
         ]
       },
@@ -14114,7 +14058,7 @@
     "live": "live",
     "noErrors": "0 errors",
     "orderConfirmed": "Order confirmed!",
-    "uptime": "99.99% uptime",
+    "uptime": "Uptime monitoring",
     "growth": "Growth",
     "roi": "ROI",
     "leads": "Leads",

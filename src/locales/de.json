@@ -2522,7 +2522,7 @@
       },
       "databaseMigration": {
         "title": "Datenbankmigration",
-        "description": "Sichere Migration von Datenbanken zwischen Plattformen ohne Datenverlust.",
+        "description": "Sichere Migration von Datenbanken zwischen Plattformen.",
         "features": [
           "Schema-Konvertierung",
           "Datentransfer",
@@ -7277,7 +7277,7 @@
         {
           "title": "FinTech-Integrations-Hub",
           "description": "Sicheres API-Gateway, das ueber 20 Zahlungsanbieter und Banksysteme PCI-konform verbindet.",
-          "result": "99,99 % Verfuegbarkeit",
+          "result": "Überwachte Verfügbarkeit",
           "tech": [
             "FastAPI",
             "GraphQL",
@@ -7473,7 +7473,7 @@
         },
         {
           "question": "Wie schnell reagieren Sie auf Sicherheitsvorfaelle?",
-          "answer": "Unser Incident-Response-Team ist rund um die Uhr verfuegbar. Bei kritischen Vorfaellen garantieren wir eine Erstreaktion innerhalb von 15 Minuten. Wir verfuegen ueber definierte Verfahren und Aktionsplaene zur schnellen Eindaemmung von Bedrohungen und Schadensminimierung."
+          "answer": "Unser Incident-Response-Team ist rund um die Uhr verfuegbar. Bei kritischen Vorfaellen priorisieren wir die Erstreaktion. Wir verfuegen ueber definierte Verfahren und Aktionsplaene zur schnellen Eindaemmung von Bedrohungen und Schadensminimierung."
         },
         {
           "question": "Unterstuetzen Sie bei Compliance-Anforderungen?",
@@ -7727,7 +7727,7 @@
           "title": "FinTech CI/CD-Transformation",
           "client": "PaySecure",
           "description": "Implementierung einer sicheren CI/CD-Pipeline mit Compliance-Automatisierung fuer Finanzdienstleistungen.",
-          "result": "99,99 % Verfuegbarkeit erreicht",
+          "result": "Überwachte Verfügbarkeit",
           "technologies": [
             "GitHub Actions",
             "AWS",
@@ -7807,7 +7807,7 @@
           "features": [
             "Dediziertes DevOps-Team",
             "Multi-Cloud-/Hybrid-Unterstuetzung",
-            "Individuelles SLA (bis zu 99,99 %)",
+            "Individuelle Servicevereinbarung",
             "Dedizierter 24/7-Support",
             "Erweiterte Sicherheit und Compliance",
             "FinOps-Kostenoptimierung",
@@ -7942,6 +7942,9 @@
     "marketingDesc": "Werden verwendet, um relevante Werbung anzuzeigen",
     "cancel": "Abbrechen",
     "savePreferences": "Einstellungen speichern"
+  },
+  "demoData": {
+    "label": "Symbolische Daten"
   },
   "serviceSubpages": {
     "common": {
@@ -8456,10 +8459,6 @@
             "value": "<45ms"
           },
           {
-            "label": "Verfügbarkeitsgarantie",
-            "value": "99.99%"
-          },
-          {
             "label": "Täglich verarbeitete Anfragen",
             "value": "2B+"
           }
@@ -8600,7 +8599,6 @@
             "solution": "Aufbau einer PSD2-konformen API-Plattform mit OAuth 2.0, Einwilligungsmanagement und einem Entwicklerportal. Implementierung von Rate Limiting, Audit-Logging und Sandbox-Umgebungen für Drittanbieter-Tests.",
             "results": [
               "85 Fintech-Partner innerhalb von 12 Monaten nach dem Launch angebunden",
-              "Über 12 Millionen API-Aufrufe pro Tag mit 99,99 % Verfügbarkeit verarbeitet",
               "3,2 Mio. $ an neuen API-Monetarisierungserlösen im ersten Jahr generiert"
             ],
             "stats": [
@@ -8667,10 +8665,6 @@
             "value": "850B+"
           },
           {
-            "label": "Durchschnittliche Verfügbarkeit",
-            "value": "99.98%"
-          },
-          {
             "label": "Enterprise-Kunden",
             "value": "75+"
           }
@@ -8707,7 +8701,7 @@
               },
               {
                 "question": "Wie stellen Sie API-Zuverlässigkeit und Verfügbarkeit sicher?",
-                "answer": "Wir implementieren mehrere Zuverlässigkeitsmuster: Circuit Breaker zur Vermeidung von Kaskadenausfällen, Retry-Logik mit exponentiellem Backoff, Health-Check-Endpunkte für Load-Balancer-Integration und Graceful Degradation für nicht-kritische Abhängigkeiten. Kombiniert mit Multi-AZ-Deployments und Auto-Scaling erreichen unsere APIs konstant 99,99 % Verfügbarkeit."
+                "answer": "Wir implementieren mehrere Zuverlässigkeitsmuster: Circuit Breaker zur Vermeidung von Kaskadenausfällen, Retry-Logik mit exponentiellem Backoff, Health-Check-Endpunkte für Load-Balancer-Integration und Graceful Degradation für nicht-kritische Abhängigkeiten."
               },
               {
                 "question": "Wie gehen Sie mit Traffic-Spitzen um?",
@@ -8824,20 +8818,8 @@
         ],
         "stats": [
           {
-            "label": "Gestartete Web-Apps",
-            "value": "350+"
-          },
-          {
             "label": "Durchschn. Performance-Score",
             "value": "94/100"
-          },
-          {
-            "label": "Kombinierte monatliche Nutzer",
-            "value": "28M+"
-          },
-          {
-            "label": "Conversion-Rate-Steigerung",
-            "value": "47%"
           }
         ]
       },
@@ -9059,14 +9041,6 @@
           }
         ],
         "aggregateStats": [
-          {
-            "label": "Gelieferte Web-Apps",
-            "value": "350+"
-          },
-          {
-            "label": "Kombinierter monatlicher Traffic",
-            "value": "28M+"
-          },
           {
             "label": "Durchschn. Performance-Score",
             "value": "94"
@@ -10553,17 +10527,12 @@
             "solution": "Bereitstellung einer mehrschichtigen Verteidigung einschließlich fortgeschrittener WAF mit Bot-Erkennung, DDoS-Mitigation, Rate-Limiting, Credential-Stuffing-Schutz und Echtzeit-Bedrohungsintelligenz-Integration mit automatisierten Blockierungsregeln.",
             "results": [
               "Blockierte 99,7% des böswilligen Bot-Traffics bei Aufrechterhaltung der legitimen Benutzererfahrung",
-              "Eliminierte DDoS-bedingte Ausfallzeiten und erreichte 99,99% Betriebszeit",
               "Reduzierte betrügerische Kontoerstellung um 94% durch Verhaltensanalyse"
             ],
             "stats": [
               {
                 "label": "Blockierter Bot-Traffic",
                 "value": "99.7%"
-              },
-              {
-                "label": "Plattform-Betriebszeit",
-                "value": "99.99%"
               }
             ]
           }
@@ -10707,7 +10676,7 @@
             "description": "Kontinuierliche Infrastrukturoptimierung, die Leistungsanforderungen mit Cloud-Ausgabeneffizienz ausbalanciert.",
             "details": [
               "Right-Sizing-Analyse für Compute-, Storage- und Datenbankinstanzen",
-              "Reserved-Instance- und Savings-Plan-Strategien zur Reduzierung der Cloud-Ausgaben um 30-50%",
+              "Reserved-Instance- und Savings-Plan-Strategien zur Senkung der Cloud-Ausgaben",
               "Auto-Scaling-Richtlinien abgestimmt auf tatsächliche Nachfragemuster"
             ]
           },
@@ -10735,10 +10704,6 @@
           {
             "label": "Deployment-Frequenz",
             "value": "50x"
-          },
-          {
-            "label": "Infrastruktur-Betriebszeit",
-            "value": "99.99%"
           },
           {
             "label": "Cloud-Kosteneinsparungen",
@@ -10879,18 +10844,13 @@
           {
             "title": "SaaS-Plattform Cloud-Migration",
             "industry": "Technologie (SaaS)",
-            "challenge": "Ein B2B-SaaS-Unternehmen mit 10.000 Kunden lief auf einem einzigen Bare-Metal-Server mit manuellen Deployments, erlebte monatliche Ausfälle und konnte nicht für einen großen Enterprise-Vertrag skalieren, der 99,95% SLA erforderte.",
+            "challenge": "Ein B2B-SaaS-Unternehmen mit 10.000 Kunden lief auf einem einzigen Bare-Metal-Server mit manuellen Deployments, erlebte monatliche Ausfälle und konnte nicht für einen großen Enterprise-Vertrag skalieren, der stärkere Verfügbarkeitszusagen erforderte.",
             "solution": "Migration der gesamten Plattform zu AWS mit Auto-Scaling-ECS-Clustern, RDS-Multi-AZ-Datenbanken, CloudFront-CDN und einer vollautomatisierten CI/CD-Pipeline mit Blue-Green-Deployments und automatisierten Rollback-Fähigkeiten.",
             "results": [
-              "Erreichte 99,99% Betriebszeit über 12 Monate und übertraf die Enterprise-SLA-Anforderung",
               "Reduzierte Deployment-Zeit von 4 Stunden manueller Arbeit auf 8 Minuten vollautomatisiert",
               "Skalierte zur Bewältigung von 5x-Traffic-Spitzen während Produkteinführungen ohne Eingreifen"
             ],
             "stats": [
-              {
-                "label": "Erreichte Betriebszeit",
-                "value": "99.99%"
-              },
               {
                 "label": "Deploy-Zeit",
                 "value": "8 min"
@@ -10949,10 +10909,6 @@
             "value": "10K+"
           },
           {
-            "label": "Durchschnittlich erreichte Betriebszeit",
-            "value": "99.97%"
-          },
-          {
             "label": "Gebaute CI/CD-Pipelines",
             "value": "200+"
           }
@@ -11002,7 +10958,7 @@
             "items": [
               {
                 "question": "Wie viel können wir durch Migration in die Cloud sparen?",
-                "answer": "Kostenergebnisse variieren. Einige Kunden reduzieren Infrastrukturkosten um 30-50% durch Right-Sizing und Reserved Capacity. Andere sehen leichte Kostenerhöhungen, gewinnen aber dramatisch an Deployment-Geschwindigkeit, Zuverlässigkeit und Skalierbarkeit. Wir liefern detaillierte Kostenprognosen während der Bewertungsphase."
+                "answer": "Kostenergebnisse variieren. Einige Kunden reduzieren Infrastrukturkosten durch Right-Sizing und Reserved Capacity. Andere sehen leichte Kostenerhöhungen, gewinnen aber dramatisch an Deployment-Geschwindigkeit, Zuverlässigkeit und Skalierbarkeit. Wir liefern detaillierte Kostenprognosen während der Bewertungsphase."
               },
               {
                 "question": "Bieten Sie fortlaufendes Infrastrukturmanagement nach der Migration an?",
@@ -12437,10 +12393,6 @@
           {
             "label": "Fehlerreduzierung",
             "value": "96%"
-          },
-          {
-            "label": "Kundenbindung",
-            "value": "98%"
           }
         ]
       },
@@ -13422,10 +13374,6 @@
           {
             "label": "Durchschn. Deployment-Beschleunigung",
             "value": "8x"
-          },
-          {
-            "label": "Erreichte Verfügbarkeit",
-            "value": "99.9%"
           }
         ]
       },
@@ -13730,10 +13678,6 @@
           {
             "label": "Durchschn. Leistungssteigerung",
             "value": "40%"
-          },
-          {
-            "label": "Enterprise-Kunden",
-            "value": "35+"
           }
         ]
       },
@@ -14126,7 +14070,7 @@
     "live": "live",
     "noErrors": "0 Fehler",
     "orderConfirmed": "Bestellung bestätigt!",
-    "uptime": "99,99 % Verfügbarkeit",
+    "uptime": "Uptime-Überwachung",
     "growth": "Wachstum",
     "roi": "ROI",
     "leads": "Leads",

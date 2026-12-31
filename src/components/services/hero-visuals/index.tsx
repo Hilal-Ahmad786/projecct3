@@ -8,6 +8,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useSectionTranslations } from '@/hooks/useTranslations';
 
 import {
   CodeEditorScene, TerminalScene, MobileDeviceScene,
@@ -218,7 +219,15 @@ const SCENES: Record<HeroVisualType, React.ComponentType> = {
 
 // ── Main dispatcher (public API unchanged) ──────────────────────────
 export function HeroVisual({ type, hideRatings = false, ambientMotion = true }: { type: HeroVisualType; motionType?: MotionType; accentClass?: string; /** Drops rating-like ★ marks from product cards (pages that must not imply reviews). */ hideRatings?: boolean; /** Lets the ikas hero pause its decorative loop offscreen. */ ambientMotion?: boolean }) {
-  if (type === 'product-grid') return <ProductGridScene ratings={!hideRatings} ambientMotion={ambientMotion} />;
+  const tDemo = useSectionTranslations('demoData');
   const SceneComponent = SCENES[type] ?? NetworkNodesScene;
-  return <SceneComponent />;
+  // These screens are illustrations: any figures in them are examples, so each one carries a small label.
+  return (
+    <div className="relative">
+      {type === 'product-grid' ? <ProductGridScene ratings={!hideRatings} ambientMotion={ambientMotion} /> : <SceneComponent />}
+      <span className="pointer-events-none absolute bottom-1 end-2 rounded border border-gray-200 bg-white/80 px-1.5 py-0.5 text-[10px] font-medium text-gray-500">
+        {tDemo('label') as string}
+      </span>
+    </div>
+  );
 }

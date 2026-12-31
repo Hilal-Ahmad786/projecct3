@@ -491,7 +491,6 @@ export const serviceSubpageData: Record<string, ServiceSubpageData> = {
       stats: [
         { label: 'APIs Delivered', value: '500+' },
         { label: 'Avg. Response Time', value: '<45ms' },
-        { label: 'Uptime Guarantee', value: '99.99%' },
         { label: 'Requests Processed Daily', value: '2B+' },
       ],
     },
@@ -597,7 +596,6 @@ export const serviceSubpageData: Record<string, ServiceSubpageData> = {
           solution: 'Built a PSD2-compliant API platform with OAuth 2.0, consent management, and a developer portal. Implemented rate limiting, audit logging, and sandbox environments for third-party testing.',
           results: [
             'Onboarded 85 third-party fintech partners within 12 months of launch',
-            'Processed over 12 million API calls per day with 99.99% uptime',
             'Generated $3.2M in new API monetization revenue in the first year',
           ],
           stats: [
@@ -639,7 +637,6 @@ export const serviceSubpageData: Record<string, ServiceSubpageData> = {
       aggregateStats: [
         { label: 'APIs in Production', value: '500+' },
         { label: 'Total Requests Served', value: '850B+' },
-        { label: 'Average Uptime', value: '99.98%' },
         { label: 'Enterprise Clients', value: '75+' },
       ],
     },
@@ -674,7 +671,7 @@ export const serviceSubpageData: Record<string, ServiceSubpageData> = {
             },
             {
               question: 'How do you ensure API reliability and uptime?',
-              answer: 'We implement multiple reliability patterns: circuit breakers to prevent cascade failures, retry logic with exponential backoff, health check endpoints for load balancer integration, and graceful degradation for non-critical dependencies. Combined with multi-AZ deployments and auto-scaling, our APIs consistently achieve 99.99% uptime.',
+              answer: 'We implement multiple reliability patterns: circuit breakers to prevent cascade failures, retry logic with exponential backoff, health check endpoints for load balancer integration, and graceful degradation for non-critical dependencies.',
             },
             {
               question: 'How do you handle traffic spikes?',
@@ -793,10 +790,7 @@ export const serviceSubpageData: Record<string, ServiceSubpageData> = {
         },
       ],
       stats: [
-        { label: 'Web Apps Launched', value: '350+' },
         { label: 'Avg. Performance Score', value: '94/100' },
-        { label: 'Combined Monthly Users', value: '28M+' },
-        { label: 'Conversion Rate Lift', value: '47%' },
       ],
     },
     process: {
@@ -2164,12 +2158,10 @@ export const serviceSubpageData: Record<string, ServiceSubpageData> = {
           solution: 'Deployed a multi-layered defense including advanced WAF with bot detection, DDoS mitigation, rate limiting, credential stuffing protection, and real-time threat intelligence integration with automated blocking rules.',
           results: [
             'Blocked 99.7% of malicious bot traffic while maintaining legitimate user experience',
-            'Eliminated DDoS-related downtime, achieving 99.99% uptime',
             'Reduced fraudulent account creation by 94% through behavioral analysis',
           ],
           stats: [
             { label: 'Bot Traffic Blocked', value: '99.7%' },
-            { label: 'Platform Uptime', value: '99.99%' },
           ],
         },
       ],
@@ -2302,7 +2294,7 @@ export const serviceSubpageData: Record<string, ServiceSubpageData> = {
           description: 'Continuous infrastructure optimization that balances performance requirements with cloud spending efficiency.',
           details: [
             'Right-sizing analysis for compute, storage, and database instances',
-            'Reserved instance and savings plan strategies reducing cloud spend by 30-50%',
+            'Reserved instance and savings plan strategies to help reduce cloud spend',
             'Auto-scaling policies tuned to actual demand patterns',
           ],
         },
@@ -2328,7 +2320,6 @@ export const serviceSubpageData: Record<string, ServiceSubpageData> = {
       ],
       stats: [
         { label: 'Deployment Frequency', value: '50x' },
-        { label: 'Infrastructure Uptime', value: '99.99%' },
         { label: 'Cloud Cost Savings', value: '40%' },
         { label: 'Deploy Time Reduction', value: '90%' },
       ],
@@ -2429,15 +2420,13 @@ export const serviceSubpageData: Record<string, ServiceSubpageData> = {
         {
           title: 'SaaS Platform Cloud Migration',
           industry: 'Technology (SaaS)',
-          challenge: 'A B2B SaaS company with 10,000 customers was running on a single bare-metal server with manual deployments, experiencing monthly outages and unable to scale for a major enterprise contract that required 99.95% SLA.',
+          challenge: 'A B2B SaaS company with 10,000 customers was running on a single bare-metal server with manual deployments, experiencing monthly outages and unable to scale for a major enterprise contract that demanded stronger availability commitments.',
           solution: 'Migrated the entire platform to AWS with auto-scaling ECS clusters, RDS Multi-AZ databases, CloudFront CDN, and a fully automated CI/CD pipeline with blue-green deployments and automated rollback capabilities.',
           results: [
-            'Achieved 99.99% uptime over 12 months, exceeding the enterprise SLA requirement',
             'Reduced deployment time from 4 hours of manual work to 8 minutes fully automated',
             'Scaled to handle 5x traffic spikes during product launches without intervention',
           ],
           stats: [
-            { label: 'Uptime Achieved', value: '99.99%' },
             { label: 'Deploy Time', value: '8 min' },
           ],
         },
@@ -2474,7 +2463,6 @@ export const serviceSubpageData: Record<string, ServiceSubpageData> = {
       aggregateStats: [
         { label: 'Cloud Migrations Completed', value: '75+' },
         { label: 'Containers in Production', value: '10K+' },
-        { label: 'Average Uptime Achieved', value: '99.97%' },
         { label: 'CI/CD Pipelines Built', value: '200+' },
       ],
     },
@@ -2522,7 +2510,7 @@ export const serviceSubpageData: Record<string, ServiceSubpageData> = {
           items: [
             {
               question: 'How much can we save by migrating to the cloud?',
-              answer: 'Cost outcomes vary. Some clients reduce infrastructure costs by 30-50% through right-sizing and reserved capacity. Others see costs increase slightly but gain dramatically in deployment speed, reliability, and scalability. We provide detailed cost projections during the assessment phase.',
+              answer: 'Cost outcomes vary. Some clients reduce infrastructure costs through right-sizing and reserved capacity. Others see costs increase slightly but gain dramatically in deployment speed, reliability, and scalability. We provide detailed cost projections during the assessment phase.',
             },
             {
               question: 'Do you provide ongoing infrastructure management after migration?',
@@ -3676,7 +3664,6 @@ export const serviceSubpageData: Record<string, ServiceSubpageData> = {
         { label: 'Automations Deployed', value: '500+' },
         { label: 'Hours Saved Monthly', value: '50K+' },
         { label: 'Error Reduction', value: '96%' },
-        { label: 'Client Retention', value: '98%' },
       ],
     },
     faq: {
