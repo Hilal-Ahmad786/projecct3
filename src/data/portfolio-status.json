@@ -1,5 +1,5 @@
 {
-  "_help": "Set the status of each case study or project here. Only 'verified' entries are shown as client work. Anything not listed is 'unverified' and hidden. Statuses: verified | confidential | internal | illustrative | unverified. Key = the project's link without https://, www. and trailing slash, in lower case; or 'scope|name' when it has no link (scope = service slug, or 'projects' with the project slug). Entries are never deleted; change the status to show or hide one. Project detail pages are not affected. Optional fields: 'kind' (client | own) shows a label; no kind = no label until the owner confirms. 'rank' puts a project first (1 = first).",
+  "_help": "Set the status of each case study or project here. Only 'verified' entries are shown as client work. Anything not listed is 'unverified' and hidden. Statuses: verified | confidential | internal | illustrative | unverified. Key = the project's link without https://, www. and trailing slash, in lower case; or 'scope|name' when it has no link (scope = service slug, or 'projects' with the project slug). Entries are never deleted; change the status to show or hide one. Project detail pages are not affected. Optional fields: 'kind' (client | own) shows a label; no kind = no label until the owner confirms. 'rank' puts a project first (1 = first). Optional 'thumbnail' replaces the card image (used when the database row points to the wrong picture). Optional 'hideLink' (true) hides a dead link on the card.",
   "statuses": {
     "ankarapert.com.tr": {
       "status": "verified",
@@ -24,8 +24,9 @@
       "note": "724 Dijital: pre-set because the owner said to keep the 5 real linked entries (29 Dec 2026). Applies to the service case studies and to the Project table entry with the same link. Change if wrong."
     },
     "projects|job-hunter-bot": {
-      "status": "internal",
-      "note": "Own tool, no client. Owner instruction 29 Dec 2026. Not shown as client work."
+      "status": "verified",
+      "note": "job-hunter-bot: restored as a client project at the owner's request (31 Dec 2026, second instruction). Real project does not confirm any result; results, figures and testimonials stay hidden.",
+      "kind": "client"
     },
     "cancevizhurma.com": {
       "status": "verified",
@@ -81,7 +82,8 @@
     },
     "hasarliaracalan.com": {
       "status": "verified",
-      "note": "Hasarlı Araç Alan (own site): set to verified at the owner's request (31 Dec 2026); the owner said all shown projects may be public."
+      "note": "Hasarlı Araç Alan (own site): set to verified at the owner's request (31 Dec 2026); the owner said all shown projects may be public.",
+      "kind": "own"
     },
     "hasarpark.com": {
       "status": "verified",
@@ -123,6 +125,73 @@
     "ulkulojistik.com": {
       "status": "verified",
       "note": "Ülkü Lojistik: confirmed as a real project by the owner (overnight instructions, 31 Dec 2026). Real project does not confirm any result."
+    },
+    "emlak-sitesi-six.vercel.app": {
+      "status": "verified",
+      "note": "Maison d'Orient: restored as a client project at the owner's request (31 Dec 2026, second instruction). Real project does not confirm any result; results, figures and testimonials stay hidden.",
+      "kind": "client"
+    },
+    "sineklik-site-projesi.vercel.app/en": {
+      "status": "verified",
+      "note": "Window Specialist: restored as a client project at the owner's request (31 Dec 2026, second instruction). Real project does not confirm any result; results, figures and testimonials stay hidden.",
+      "kind": "client"
+    },
+    "arsaalimi.com": {
+      "status": "verified",
+      "note": "ArsaSat: restored as a client project at the owner's request (31 Dec 2026, second instruction). Real project does not confirm any result; results, figures and testimonials stay hidden.",
+      "kind": "client"
+    },
+    "ecommerece-project-red.vercel.app": {
+      "status": "verified",
+      "note": "Mutfak Mobilya: restored as a client project at the owner's request (31 Dec 2026, second instruction). Real project does not confirm any result; results, figures and testimonials stay hidden.",
+      "kind": "client"
+    },
+    "lastikci.vercel.app": {
+      "status": "verified",
+      "note": "7/24 Mobil Lastikçi: restored as a client project at the owner's request (31 Dec 2026, second instruction). Real project does not confirm any result; results, figures and testimonials stay hidden.",
+      "kind": "client"
+    },
+    "mazhardergisi.com": {
+      "status": "verified",
+      "note": "Mazhar Dergisi: restored as a client project at the owner's request (31 Dec 2026, second instruction). Real project does not confirm any result; results, figures and testimonials stay hidden.",
+      "kind": "client"
+    },
+    "papermarketworld.com/en": {
+      "status": "verified",
+      "note": "Paper Market World: restored as a client project at the owner's request (31 Dec 2026, second instruction). Real project does not confirm any result; results, figures and testimonials stay hidden.",
+      "kind": "client"
+    },
+    "conc-life-project.vercel.app/dashboard": {
+      "status": "verified",
+      "note": "ConcLife: restored as a client project at the owner's request (31 Dec 2026, second instruction). Real project does not confirm any result; results, figures and testimonials stay hidden.",
+      "kind": "client"
+    },
+    "100lesme.com": {
+      "status": "verified",
+      "note": "100lesme: restored as a client project at the owner's request (31 Dec 2026, second instruction). Real project does not confirm any result; results, figures and testimonials stay hidden. Link hidden: 100lesme.com does not resolve (DNS error, checked 31 Dec 2026).",
+      "kind": "client",
+      "hideLink": true
+    },
+    "bursapanorama.com": {
+      "status": "verified",
+      "note": "Bursa Panorama: restored as a client project at the owner's request (31 Dec 2026, second instruction). Real project does not confirm any result; results, figures and testimonials stay hidden.",
+      "kind": "client"
+    },
+    "speakup.com.tr": {
+      "status": "verified",
+      "note": "Speakup: restored as a client project at the owner's request (31 Dec 2026, second instruction). Real project does not confirm any result; results, figures and testimonials stay hidden.",
+      "kind": "client"
+    },
+    "3xyapi.com": {
+      "status": "verified",
+      "note": "3X Yapı: restored as a client project at the owner's request (31 Dec 2026, second instruction). Real project does not confirm any result; results, figures and testimonials stay hidden.",
+      "kind": "client",
+      "thumbnail": "/images/Demo/3x.png"
+    },
+    "yeniceotohasarli.com": {
+      "status": "verified",
+      "note": "Yenice Oto Hasarlı: restored as a client project at the owner's request (31 Dec 2026, second instruction). Real project does not confirm any result; results, figures and testimonials stay hidden.",
+      "kind": "client"
     }
   }
 }
