@@ -2533,3 +2533,9 @@ textarea.form-input {
 .home-calm h2 { font-weight: 500; letter-spacing: -0.035em; }
 
 .home-calm .services-crescent { display: none; }
+
+/* Compact homepage: 6px buttons, and no motion for visitors who ask for less. */
+.home-calm .rounded-sm { border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) {
+  .home-calm *, .home-calm *::before, .home-calm *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

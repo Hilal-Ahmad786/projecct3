@@ -155,7 +155,7 @@
         ]
       ],
       "demo": {
-        "label": "Beispielhafte Darstellung",
+        "label": "Symbolisch",
         "title": "Eine Anfrage von Anfang bis Ende",
         "steps": [
           [
@@ -4845,6 +4845,7 @@
     "showingResults": "Zeige {{count}} von {{total}} Ergebnissen"
   },
   "floatingButtons": {
+    "scrollTop": "Nach oben scrollen",
     "call": "Anrufen",
     "chat": "Chat",
     "open": "Kontaktmenü öffnen",

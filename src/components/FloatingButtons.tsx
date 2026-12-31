@@ -165,7 +165,7 @@ export default function FloatingButtons() {
       <button
         className={`fixed bottom-24 ${dir === 'rtl' ? 'right-6' : 'left-6'} z-50 w-10 h-10 bg-white border border-gray-200 rounded-full shadow-md flex items-center justify-center hover:bg-gray-50 transition-all duration-200 ${showScrollTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5 pointer-events-none'}`}
         onClick={scrollToTop}
-        aria-label="Scroll to top"
+        aria-label={(t('scrollTop') as string)?.startsWith('floatingButtons.') ? 'Scroll to top' : (t('scrollTop') as string)}
         aria-hidden={!showScrollTop}
         tabIndex={showScrollTop ? 0 : -1}
       >

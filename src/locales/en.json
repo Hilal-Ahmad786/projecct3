@@ -155,7 +155,7 @@
         ]
       ],
       "demo": {
-        "label": "Sample illustration",
+        "label": "Illustrative",
         "title": "A request, start to finish",
         "steps": [
           [
@@ -6017,6 +6017,7 @@
     "showingResults": "Showing {{count}} of {{total}} results"
   },
   "floatingButtons": {
+    "scrollTop": "Scroll to top",
     "call": "Call",
     "chat": "Chat",
     "open": "Open contact menu",

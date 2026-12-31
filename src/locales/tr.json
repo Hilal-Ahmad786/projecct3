@@ -155,7 +155,7 @@
         ]
       ],
       "demo": {
-        "label": "Örnek gösterim",
+        "label": "Temsili",
         "title": "Bir talebin yolculuğu",
         "steps": [
           [
@@ -5138,6 +5138,7 @@
     "showingResults": "{{total}} sonuçtan {{count}} gösteriliyor"
   },
   "floatingButtons": {
+    "scrollTop": "Sayfanın başına dön",
     "call": "Ara",
     "chat": "Sohbet",
     "open": "İletişim menüsünü aç",

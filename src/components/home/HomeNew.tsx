@@ -177,7 +177,7 @@ export function HomeHow({ locale }: { locale: Locale }) {
   )
 }
 
-const SOLUTION_SLUGS = ['corporate-website-design', 'google-ads', 'seo', 'chatbot-development', 'ai-workflow-automation']
+const SOLUTION_SLUGS = ['web-design', 'digital-marketing', 'seo', 'conversational-ai', 'ai-workflow-automation']
 
 export function HomeSolutions({ locale }: { locale: Locale }) {
   const { copy, Arrow, href } = useCopy(locale)
