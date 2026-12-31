@@ -72,7 +72,6 @@ export default function SocialProofBanner({
     } catch {}
     return [
       { value: COMPANY_STATS.projects,  label: 'Projects in Our Portfolio' },
-      { value: COMPANY_STATS.years,     label: 'Years in Web Development' },
       { value: COMPANY_STATS.languages, label: 'Site Languages' },
     ];
   })();

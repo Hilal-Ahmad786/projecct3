@@ -54,7 +54,6 @@ export default function OurStoryTimeline() {
   // Stats: figures from COMPANY_STATS, labels from the locale files.
   const statsLabels = (t('stats') || {}) as Record<string, string>;
   const stats = [
-    { value: COMPANY_STATS.years, label: statsLabels.yearsJourney },
     { value: COMPANY_STATS.projects, label: statsLabels.projectsDelivered },
     { value: COMPANY_STATS.languages, label: statsLabels.languages },
   ];
@@ -177,7 +176,7 @@ export default function OurStoryTimeline() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.6 }}
           viewport={{ once: true }}
-          className="grid grid-cols-3 gap-8 mt-16 pt-16 border-t border-gray-200"
+          className="grid grid-cols-2 gap-8 mt-16 pt-16 border-t border-gray-200"
         >
           {stats.map((stat, index) => (
             <motion.div

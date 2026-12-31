@@ -100,11 +100,10 @@ export default function ProjectsHero() {
             </div>
 
             {/* Project Stats */}
-            <div className="grid grid-cols-3 gap-6 pt-8 border-t border-gray-200">
+            <div className="grid grid-cols-2 gap-6 pt-8 border-t border-gray-200">
               {[
                 { value: COMPANY_STATS.projects, label: t('stats.projects') },
-                { value: COMPANY_STATS.languages, label: t('stats.languages') },
-                { value: COMPANY_STATS.years, label: t('stats.years') }
+                { value: COMPANY_STATS.languages, label: t('stats.languages') }
               ].map((stat, index) => (
                 <motion.div
                   key={stat.label}
