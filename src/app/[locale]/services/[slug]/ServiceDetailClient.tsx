@@ -27,6 +27,25 @@ import {
 } from '@/components/services/DetailExtras';
 import { HeroVisual, BgPatternRenderer, DecorationRenderer, type ServiceAnimation } from '@/components/services/hero-visuals';
 import { useTranslations } from '@/hooks/useTranslations';
+
+// The Turkish code-driven pages (ikas, shopify, custom e-commerce, marketplace) skip the full dictionary to keep the
+// payload small, so `services.detail.*` is missing there and t() returns the raw key. These are the labels they use.
+const TR_DETAIL_FALLBACK: Record<string, string> = {
+  'services.detail.breadcrumb.services': 'Hizmetler',
+  'services.detail.breadcrumb.features': 'Özellikler',
+  'services.detail.breadcrumb.process': 'Süreç',
+  'services.detail.breadcrumb.techStack': 'Teknoloji Yığını',
+  'services.detail.breadcrumb.faq': 'SSS',
+  'services.detail.pricing.title': 'Fiyatlandırma',
+};
+function useDetailT() {
+  const { t, locale } = useTranslations();
+  const td = ((key: string, ...rest: any[]) => {
+    const v = (t as any)(key, ...rest);
+    return v === key && locale === 'tr' && TR_DETAIL_FALLBACK[key] ? TR_DETAIL_FALLBACK[key] : v;
+  }) as typeof t;
+  return { t: td, locale };
+}
 import { formatTRY } from '@/lib/currency';
 import { COMPANY_STATS } from '@/config/companyStats';
 import CorporateWebsiteOverview from '@/components/services/CorporateWebsiteOverview';
@@ -208,7 +227,7 @@ export default function ServiceDetailClient({
   /** Server-rendered hero illustration (keeps large SVG markup out of the client bundle). */
   heroArt?: ReactNode;
 }) {
-  const { t, locale } = useTranslations();
+  const { t, locale } = useDetailT();
   // The Turkish Facebook Ads row is stored as blue; keep it on the turquoise accent the other ad pages use.
   const accent: AccentColor = (service.slug === 'facebook-ads' || !!engineHero) && locale === 'tr' ? 'emerald' : colorMap[service.color || ''] || 'emerald';
   const colors = accentColors[accent];
@@ -669,7 +688,7 @@ function HeroSection({
   animation?: ServiceAnimation;
   heroArt?: ReactNode;
 }) {
-  const { t, locale } = useTranslations();
+  const { t, locale } = useDetailT();
   const HeroIcon: HeroIconComponent = heroIconMap[service.icon || ''] || WrenchScrewdriverIcon;
   const hasAnimation = !!animation;
   const parentService = service.parentService;
