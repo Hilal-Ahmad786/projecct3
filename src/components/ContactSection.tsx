@@ -123,7 +123,7 @@ export default function ContactSection() {
       )}
 
       <div className="container mx-auto">
-        <SectionHeader eyebrow={t('hero.eyebrow')} title={t('hero.title')} subtitle={t('hero.description')} className="mb-16" />
+        <SectionHeader eyebrow={t('hero.eyebrow')} title={`${t('hero.title')} ${t('hero.titleAccent')}`} subtitle={t('hero.description')} className="mb-16" />
 
         <div className="grid lg:grid-cols-2 gap-16 items-start">
           {/* Contact Information */}

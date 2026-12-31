@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const validLocale = locales.includes(locale) ? locale : defaultLocale
   const t = createTranslator(validLocale)
 
-  const title = t('contact.hero.title') + ' | PakSoft'
+  const title = [t('contact.hero.title'), t('contact.hero.titleAccent')].filter(Boolean).join(' ') + ' | PakSoft'
   const description = t('contact.hero.description')
 
   return {
