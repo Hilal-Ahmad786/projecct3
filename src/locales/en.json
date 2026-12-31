@@ -6063,7 +6063,7 @@
         {
           "title": "FinTech Integration Hub",
           "description": "Secure API gateway connecting 20+ payment providers and banking systems with PCI compliance.",
-          "result": "99.99% uptime",
+          "result": "Monitored availability",
           "tech": [
             "FastAPI",
             "GraphQL",
@@ -6513,7 +6513,7 @@
           "title": "FinTech CI/CD Transformation",
           "client": "PaySecure",
           "description": "Implemented secure CI/CD pipeline with compliance automation for financial services.",
-          "result": "99.99% uptime achieved",
+          "result": "Monitored availability",
           "technologies": [
             "GitHub Actions",
             "AWS",
@@ -6593,7 +6593,7 @@
           "features": [
             "Dedicated DevOps team",
             "Multi-cloud/hybrid support",
-            "Custom SLA (up to 99.99%)",
+            "Custom service agreement",
             "24/7 dedicated support",
             "Advanced security & compliance",
             "FinOps cost optimization",
@@ -8495,7 +8495,7 @@
               },
               {
                 "question": "How do you ensure API reliability and uptime?",
-                "answer": "We implement multiple reliability patterns: circuit breakers to prevent cascade failures, retry logic with exponential backoff, health check endpoints for load balancer integration, and graceful degradation for non-critical dependencies. Combined with multi-AZ deployments and auto-scaling, our APIs consistently achieve 99.99% uptime."
+                "answer": "We implement multiple reliability patterns: circuit breakers to prevent cascade failures, retry logic with exponential backoff, health check endpoints for load balancer integration, and graceful degradation for non-critical dependencies."
               },
               {
                 "question": "How do you handle traffic spikes?",
@@ -11250,7 +11250,7 @@
           {
             "title": "SaaS Platform Cloud Migration",
             "industry": "Technology (SaaS)",
-            "challenge": "A B2B SaaS company with 10,000 customers was running on a single bare-metal server with manual deployments, experiencing monthly outages and unable to scale for a major enterprise contract that required 99.95% SLA.",
+            "challenge": "A B2B SaaS company with 10,000 customers was running on a single bare-metal server with manual deployments, experiencing monthly outages and unable to scale for a major enterprise contract that demanded stronger availability commitments.",
             "solution": "Migrated the entire platform to AWS with auto-scaling ECS clusters, RDS Multi-AZ databases, CloudFront CDN, and a fully automated CI/CD pipeline with blue-green deployments and automated rollback capabilities.",
             "results": [
               "Reduced deployment time from 4 hours of manual work to 8 minutes fully automated",

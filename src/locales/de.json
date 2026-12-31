@@ -7100,7 +7100,7 @@
         {
           "title": "FinTech-Integrations-Hub",
           "description": "Sicheres API-Gateway, das ueber 20 Zahlungsanbieter und Banksysteme PCI-konform verbindet.",
-          "result": "99,99 % Verfuegbarkeit",
+          "result": "Überwachte Verfügbarkeit",
           "tech": [
             "FastAPI",
             "GraphQL",
@@ -7550,7 +7550,7 @@
           "title": "FinTech CI/CD-Transformation",
           "client": "PaySecure",
           "description": "Implementierung einer sicheren CI/CD-Pipeline mit Compliance-Automatisierung fuer Finanzdienstleistungen.",
-          "result": "99,99 % Verfuegbarkeit erreicht",
+          "result": "Überwachte Verfügbarkeit",
           "technologies": [
             "GitHub Actions",
             "AWS",
@@ -7630,7 +7630,7 @@
           "features": [
             "Dediziertes DevOps-Team",
             "Multi-Cloud-/Hybrid-Unterstuetzung",
-            "Individuelles SLA (bis zu 99,99 %)",
+            "Individuelle Servicevereinbarung",
             "Dedizierter 24/7-Support",
             "Erweiterte Sicherheit und Compliance",
             "FinOps-Kostenoptimierung",
@@ -8524,7 +8524,7 @@
               },
               {
                 "question": "Wie stellen Sie API-Zuverlässigkeit und Verfügbarkeit sicher?",
-                "answer": "Wir implementieren mehrere Zuverlässigkeitsmuster: Circuit Breaker zur Vermeidung von Kaskadenausfällen, Retry-Logik mit exponentiellem Backoff, Health-Check-Endpunkte für Load-Balancer-Integration und Graceful Degradation für nicht-kritische Abhängigkeiten. Kombiniert mit Multi-AZ-Deployments und Auto-Scaling erreichen unsere APIs konstant 99,99 % Verfügbarkeit."
+                "answer": "Wir implementieren mehrere Zuverlässigkeitsmuster: Circuit Breaker zur Vermeidung von Kaskadenausfällen, Retry-Logik mit exponentiellem Backoff, Health-Check-Endpunkte für Load-Balancer-Integration und Graceful Degradation für nicht-kritische Abhängigkeiten."
               },
               {
                 "question": "Wie gehen Sie mit Traffic-Spitzen um?",
@@ -10667,7 +10667,7 @@
           {
             "title": "SaaS-Plattform Cloud-Migration",
             "industry": "Technologie (SaaS)",
-            "challenge": "Ein B2B-SaaS-Unternehmen mit 10.000 Kunden lief auf einem einzigen Bare-Metal-Server mit manuellen Deployments, erlebte monatliche Ausfälle und konnte nicht für einen großen Enterprise-Vertrag skalieren, der 99,95% SLA erforderte.",
+            "challenge": "Ein B2B-SaaS-Unternehmen mit 10.000 Kunden lief auf einem einzigen Bare-Metal-Server mit manuellen Deployments, erlebte monatliche Ausfälle und konnte nicht für einen großen Enterprise-Vertrag skalieren, der stärkere Verfügbarkeitszusagen erforderte.",
             "solution": "Migration der gesamten Plattform zu AWS mit Auto-Scaling-ECS-Clustern, RDS-Multi-AZ-Datenbanken, CloudFront-CDN und einer vollautomatisierten CI/CD-Pipeline mit Blue-Green-Deployments und automatisierten Rollback-Fähigkeiten.",
             "results": [
               "Reduzierte Deployment-Zeit von 4 Stunden manueller Arbeit auf 8 Minuten vollautomatisiert",

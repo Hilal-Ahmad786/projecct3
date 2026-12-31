@@ -671,7 +671,7 @@ export const serviceSubpageData: Record<string, ServiceSubpageData> = {
             },
             {
               question: 'How do you ensure API reliability and uptime?',
-              answer: 'We implement multiple reliability patterns: circuit breakers to prevent cascade failures, retry logic with exponential backoff, health check endpoints for load balancer integration, and graceful degradation for non-critical dependencies. Combined with multi-AZ deployments and auto-scaling, our APIs consistently achieve 99.99% uptime.',
+              answer: 'We implement multiple reliability patterns: circuit breakers to prevent cascade failures, retry logic with exponential backoff, health check endpoints for load balancer integration, and graceful degradation for non-critical dependencies.',
             },
             {
               question: 'How do you handle traffic spikes?',
@@ -2420,7 +2420,7 @@ export const serviceSubpageData: Record<string, ServiceSubpageData> = {
         {
           title: 'SaaS Platform Cloud Migration',
           industry: 'Technology (SaaS)',
-          challenge: 'A B2B SaaS company with 10,000 customers was running on a single bare-metal server with manual deployments, experiencing monthly outages and unable to scale for a major enterprise contract that required 99.95% SLA.',
+          challenge: 'A B2B SaaS company with 10,000 customers was running on a single bare-metal server with manual deployments, experiencing monthly outages and unable to scale for a major enterprise contract that demanded stronger availability commitments.',
           solution: 'Migrated the entire platform to AWS with auto-scaling ECS clusters, RDS Multi-AZ databases, CloudFront CDN, and a fully automated CI/CD pipeline with blue-green deployments and automated rollback capabilities.',
           results: [
             'Reduced deployment time from 4 hours of manual work to 8 minutes fully automated',
