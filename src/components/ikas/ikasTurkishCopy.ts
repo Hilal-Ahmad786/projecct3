@@ -7,13 +7,13 @@ export const IKAS_TR_ENQUIRY = '/tr/start-project?service=ikas-development';
 
 export const IKAS_TR_META = {
   title: 'ikas E-Ticaret Sitesi Kurulumu ve Tema Tasarımı | PakSoft',
-  description: 'ikas site kurma, tema tasarımı, ikas site taşıma ve entegrasyon hizmetleri. Yeni ikas e-ticaret sitenizi kuralım veya mevcut mağazanızı geliştirelim; kapsamı birlikte belirleyelim.',
+  description: 'ikas tema tasarımı, özel ikas tema geliştirme, site kurulumu, ikas’a taşıma ve entegrasyon. Canceviz Hurma örneğiyle; kapsamı birlikte belirleyelim.',
 };
 
 export const IKAS_TR_HERO = {
   eyebrow: 'ikas E-Ticaret Hizmetleri',
   title: 'ikas E-Ticaret Sitesi Kurulumu ve Tema Tasarımı',
-  text: 'ikas site kurma sürecinde yeni mağazanızı kuruyor, mevcut ikas e-ticaret sitenizi markanıza ve ürün yapınıza göre geliştiriyoruz. Tema düzenlemeleri, ürün aktarımı, uygun entegrasyonlar ve yayın öncesi kontrolleri tek bir proje planında ele alıyoruz.',
+  text: 'ikas site kurma sürecinde yeni mağazanızı kuruyor, mevcut ikas e-ticaret sitenizi markanıza ve ürün yapınıza göre geliştiriyoruz. Tema düzenlemeleri, ürün aktarımı, uygun entegrasyonlar ve yayın öncesi kontrolleri tek bir proje planında ele alıyoruz. Yeni ikas mağazası açmak, mevcut ikas temasını yenilemek veya başka bir platformdan ikas’a geçmek isteyen işletmeler için.',
   primary: 'ikas Projem İçin Teklif Al',
   secondary: 'Hizmet Kapsamını İncele',
   scope: "Yeni mağaza kurulumu · Tema özelleştirme · ikas site taşıma · ikas uygulama geliştirme",
@@ -31,6 +31,17 @@ export const IKAS_TR_FAQ: { question: string; answer: string }[] = [
   { question: 'ikas için özel uygulama geliştiriyor musunuz?', answer: 'Evet. Mağaza verisiyle çalışan panel uygulamaları, otomasyonlar ve yapay zekâ asistanları geliştiriyoruz. Örneğin Canceviz Hurma için geliştirdiğimiz yapay zekâ asistanı ikas uygulaması olarak çalışır; müşteri sorularını yanıtlar ve mağaza ekibine sipariş verileriyle ilgili özetler sunar.' },
   { question: 'Yayın sonrasında mağazayı kendimiz yönetebilir miyiz?', answer: 'Proje kapsamındaki ürün, içerik ve tema alanlarının kullanımını ekibinize aktarırız. Panelden düzenlenebilen alanlarla teknik geliştirme gerektiren işleri devir sırasında ayırırız.' },
 ];
+
+// The overview page shows (and the FAQPage JSON-LD lists) these six; the full list stays on /sss.
+const SHORT_FAQ_QUESTIONS = [
+  'ikas hesabım var. Yalnızca tema düzenlemesi yaptırabilir miyim?',
+  'Özel ikas tema geliştirme hizmeti sunuyor musunuz?',
+  "Başka bir platformdaki ürünlerim ikas'a taşınabilir mi?",
+  'ikas site kurma ne kadar sürer?',
+  'ikas aboneliği PakSoft hizmet bedeline dahil mi?',
+  'ikas ile yapılan site örneklerini görebilir miyim?',
+];
+export const IKAS_TR_FAQ_SHORT = SHORT_FAQ_QUESTIONS.map((q) => IKAS_TR_FAQ.find((f) => f.question === q)!).filter(Boolean);
 
 // Official ikas pages we point visitors to. Plain informational links (no
 // referral / partner claim). If PakSoft later joins the ikas partner program,

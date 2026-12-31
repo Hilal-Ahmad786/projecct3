@@ -7,7 +7,7 @@ import {
 } from '@heroicons/react/24/outline';
 import WhatsAppButton from '@/components/services/WhatsAppButton';
 import { GirihHalo, HeritageParticles, H } from '@/components/services/hero-visuals/primitives';
-import { IKAS_TR_BASE as base, IKAS_TR_ENQUIRY as enquiry, IKAS_TR_FAQ, IKAS_INTEGRATIONS_URL } from './ikasTurkishCopy';
+import { IKAS_TR_BASE as base, IKAS_TR_ENQUIRY as enquiry, IKAS_TR_FAQ_SHORT, IKAS_INTEGRATIONS_URL } from './ikasTurkishCopy';
 import IkasMotionScope from './IkasMotionScope';
 import { IkasExternalLink, IkasIcon } from './IkasMark';
 import IkasVisual from './visuals/IkasVisual';
@@ -222,8 +222,8 @@ export default function IkasTurkishOverviewBody() {
     <section id="ikas-tema-tasarimi" className="bg-heritage-ivory scroll-mt-[calc(var(--navbar-h,88px)+3.5rem)]">
       <div className="mx-auto grid max-w-[1200px] gap-x-12 gap-y-10 px-4 sm:px-6 cw-section lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center">
         <div>
-          <h2 className="reveal max-w-4xl text-headline font-medium leading-tight text-gray-900">ikas Tema Tasarımı: Görünüm Kadar Yönetilebilirlik de Önemli</h2>
-          <Intro>Mağaza tasarımı yalnızca renk ve banner değişikliğinden oluşmaz. Müşterinizin kategoriyi bulması, ürün seçeneklerini anlaması ve mobilde alışverişi sürdürebilmesi için sayfa yapısını birlikte değerlendiririz.</Intro>
+          <h2 className="reveal max-w-4xl text-headline font-medium leading-tight text-gray-900">ikas Tema Tasarımı ve Özel Tema: Görünüm Kadar Yönetilebilirlik de Önemli</h2>
+          <Intro>İster mevcut ikas temanızı düzenleyin, ister özel bir ikas tema isteyin: mağaza tasarımı yalnızca renk ve banner değişikliğinden oluşmaz. Müşterinizin kategoriyi bulması, ürün seçeneklerini anlaması ve mobilde alışverişi sürdürebilmesi için sayfa yapısını birlikte değerlendiririz.</Intro>
           <div className="reveal-group mt-6 space-y-5">
             {themeWork.map(({ title, text }) => (
               <div key={title} className="border-s-2 border-heritage-turquoise ps-4">
@@ -283,7 +283,6 @@ export default function IkasTurkishOverviewBody() {
         <IkasVisual name="integration-hub" loop className="mx-auto w-full max-w-xl" label="Temsili entegrasyon akışı: ikas mağazası ödeme, kargo, ERP ve pazar yeri sistemlerine bağlanıyor" slotLabels={{ 'slot-payment': 'Ödeme', 'slot-cargo': 'Kargo', 'slot-erp': 'Muhasebe / ERP', 'slot-marketplace': 'Pazar yeri' }} />
       </div>
       <p className="mt-6 max-w-3xl text-xs leading-5 text-gray-600">Uygulama uygunluğu, servis sözleşmeleri ve ek ücretler seçilen çözümün güncel koşullarına bağlıdır. PakSoft&apos;un kurulum hizmeti, üçüncü taraf hizmet ücretlerini kendiliğinden kapsamaz. Platformun güncel entegrasyon kategorilerini <IkasExternalLink href={IKAS_INTEGRATIONS_URL}>ikas entegrasyonlar sayfasında</IkasExternalLink> inceleyebilirsiniz.</p>
-      <div className="mt-6"><ButtonLink href={enquiry}>Entegrasyon kapsamını görüşelim</ButtonLink></div>
     </Section>
 
     {/* 07 — SEO & measurement */}
@@ -343,7 +342,7 @@ export default function IkasTurkishOverviewBody() {
     {/* 11 — FAQ (visible text matches the FAQPage JSON-LD) */}
     <Section id="ikas-sss" title="ikas e-ticaret sitesi hakkında sık sorulan sorular" tone="ivory">
       <div className="mt-6 divide-y divide-heritage-sand border-y border-heritage-sand">
-        {IKAS_TR_FAQ.map(({ question, answer }) => (
+        {IKAS_TR_FAQ_SHORT.map(({ question, answer }) => (
           <div key={question} className="py-5">
             <h3 className="text-base font-semibold text-gray-900">{question}</h3>
             <p className="mt-2 max-w-3xl text-sm leading-6 text-gray-600">{answer}</p>
