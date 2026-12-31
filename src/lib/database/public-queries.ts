@@ -1,6 +1,6 @@
 import { getPrisma } from '@/lib/db/prisma';
 import { unstable_cache } from 'next/cache';
-import { clientWorkOnly } from '@/lib/portfolio-visibility';
+import { clientWorkOnly, decorateProject, isVerifiedProject } from '@/lib/portfolio-visibility';
 import {
   fallbackServices,
   fallbackServicesLocalized,
@@ -442,7 +442,7 @@ const getFeaturedProjectsCached = unstable_cache(
 // Status filter is applied outside the cache so a change in portfolio-status.json takes effect on deploy.
 export const getFeaturedProjects = async (locale?: string) => clientWorkOnly(await getFeaturedProjectsCached(locale));
 
-export const getPublishedProjectBySlug = unstable_cache(
+const getPublishedProjectBySlugCached = unstable_cache(
   async (slug: string, locale?: string) => {
     if (forceBaked()) {
       const fb = fallbackProjects.find((p) => p.slug === slug);
@@ -471,6 +471,13 @@ export const getPublishedProjectBySlug = unstable_cache(
   ['public:project-by-slug'],
   { revalidate: 604800, tags: ['projects'] },
 );
+
+// Only a verified project has a page (unverified: null, so the page returns 404). The status filter
+// is applied outside the cache so a change in portfolio-status.json takes effect on deploy.
+export const getPublishedProjectBySlug = async (slug: string, locale?: string) => {
+  const project = await getPublishedProjectBySlugCached(slug, locale);
+  return project && isVerifiedProject(project) ? decorateProject(project) : null;
+};
 
 function mergeProjectTranslation(project: any, locale?: string) {
   const translation = project.translations?.[0];

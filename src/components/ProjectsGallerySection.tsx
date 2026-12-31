@@ -28,6 +28,7 @@ interface Project {
   technologies: unknown[];
   projectUrl?: string | null;
   results?: unknown;
+  kind?: 'client' | 'own';
   translations: ProjectTranslation[];
 }
 
@@ -252,6 +253,11 @@ export default function ProjectsGallerySection({ projects, locale }: ProjectsGal
                   {/* Project Info */}
                   <div className="space-y-4">
                     <div>
+                      {project.kind && (
+                        <span className="mb-2 inline-block rounded-sm border border-gray-200 px-2 py-0.5 text-xs text-gray-600">
+                          {t(`kind.${project.kind}`)}
+                        </span>
+                      )}
                       <h3 className="text-title text-gray-900 mb-2 group-hover:text-emerald-600 transition-colors">
                         {localizedProject.name}
                       </h3>
