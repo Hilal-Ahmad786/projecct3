@@ -2343,7 +2343,7 @@
       },
       "databaseMigration": {
         "title": "Datenbankmigration",
-        "description": "Sichere Migration von Datenbanken zwischen Plattformen ohne Datenverlust.",
+        "description": "Sichere Migration von Datenbanken zwischen Plattformen.",
         "features": [
           "Schema-Konvertierung",
           "Datentransfer",
@@ -7296,7 +7296,7 @@
         },
         {
           "question": "Wie schnell reagieren Sie auf Sicherheitsvorfaelle?",
-          "answer": "Unser Incident-Response-Team ist rund um die Uhr verfuegbar. Bei kritischen Vorfaellen garantieren wir eine Erstreaktion innerhalb von 15 Minuten. Wir verfuegen ueber definierte Verfahren und Aktionsplaene zur schnellen Eindaemmung von Bedrohungen und Schadensminimierung."
+          "answer": "Unser Incident-Response-Team ist rund um die Uhr verfuegbar. Bei kritischen Vorfaellen priorisieren wir die Erstreaktion. Wir verfuegen ueber definierte Verfahren und Aktionsplaene zur schnellen Eindaemmung von Bedrohungen und Schadensminimierung."
         },
         {
           "question": "Unterstuetzen Sie bei Compliance-Anforderungen?",
@@ -10499,7 +10499,7 @@
             "description": "Kontinuierliche Infrastrukturoptimierung, die Leistungsanforderungen mit Cloud-Ausgabeneffizienz ausbalanciert.",
             "details": [
               "Right-Sizing-Analyse für Compute-, Storage- und Datenbankinstanzen",
-              "Reserved-Instance- und Savings-Plan-Strategien zur Reduzierung der Cloud-Ausgaben um 30-50%",
+              "Reserved-Instance- und Savings-Plan-Strategien zur Senkung der Cloud-Ausgaben",
               "Auto-Scaling-Richtlinien abgestimmt auf tatsächliche Nachfragemuster"
             ]
           },
@@ -10781,7 +10781,7 @@
             "items": [
               {
                 "question": "Wie viel können wir durch Migration in die Cloud sparen?",
-                "answer": "Kostenergebnisse variieren. Einige Kunden reduzieren Infrastrukturkosten um 30-50% durch Right-Sizing und Reserved Capacity. Andere sehen leichte Kostenerhöhungen, gewinnen aber dramatisch an Deployment-Geschwindigkeit, Zuverlässigkeit und Skalierbarkeit. Wir liefern detaillierte Kostenprognosen während der Bewertungsphase."
+                "answer": "Kostenergebnisse variieren. Einige Kunden reduzieren Infrastrukturkosten durch Right-Sizing und Reserved Capacity. Andere sehen leichte Kostenerhöhungen, gewinnen aber dramatisch an Deployment-Geschwindigkeit, Zuverlässigkeit und Skalierbarkeit. Wir liefern detaillierte Kostenprognosen während der Bewertungsphase."
               },
               {
                 "question": "Bieten Sie fortlaufendes Infrastrukturmanagement nach der Migration an?",

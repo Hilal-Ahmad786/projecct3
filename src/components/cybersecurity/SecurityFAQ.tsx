@@ -14,7 +14,7 @@ export default function SecurityFAQ() {
         },
         {
             question: 'How quickly can you respond to a security incident?',
-            answer: 'Our incident response team is available 24/7 with a guaranteed response time of under 15 minutes for critical incidents. We follow industry-standard incident response frameworks and work to contain threats immediately while preserving evidence for forensic analysis.'
+            answer: 'Our incident response team prioritizes critical incidents. We follow industry-standard incident response frameworks and work to contain threats immediately while preserving evidence for forensic analysis.'
         },
         {
             question: 'Which compliance frameworks do you support?',

@@ -2294,7 +2294,7 @@ export const serviceSubpageData: Record<string, ServiceSubpageData> = {
           description: 'Continuous infrastructure optimization that balances performance requirements with cloud spending efficiency.',
           details: [
             'Right-sizing analysis for compute, storage, and database instances',
-            'Reserved instance and savings plan strategies reducing cloud spend by 30-50%',
+            'Reserved instance and savings plan strategies to help reduce cloud spend',
             'Auto-scaling policies tuned to actual demand patterns',
           ],
         },
@@ -2510,7 +2510,7 @@ export const serviceSubpageData: Record<string, ServiceSubpageData> = {
           items: [
             {
               question: 'How much can we save by migrating to the cloud?',
-              answer: 'Cost outcomes vary. Some clients reduce infrastructure costs by 30-50% through right-sizing and reserved capacity. Others see costs increase slightly but gain dramatically in deployment speed, reliability, and scalability. We provide detailed cost projections during the assessment phase.',
+              answer: 'Cost outcomes vary. Some clients reduce infrastructure costs through right-sizing and reserved capacity. Others see costs increase slightly but gain dramatically in deployment speed, reliability, and scalability. We provide detailed cost projections during the assessment phase.',
             },
             {
               question: 'Do you provide ongoing infrastructure management after migration?',
