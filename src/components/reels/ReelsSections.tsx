@@ -15,21 +15,40 @@ const IgLink = ({ reel, label }: { reel: Reel; label: string }) => reel.instagra
 export function HomeReels({ reels, locale }: { reels: Reel[]; locale: string }) {
   if (!reels.length) return null;
   const t = tx(locale);
+  // With one or two reels a full-width row leaves the section mostly empty: put the text beside them.
+  const few = reels.length <= 2;
+  const list = (
+    <ul className={few ? 'flex gap-4' : 'mt-8 flex snap-x gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:overflow-visible lg:grid-cols-4'}>
+      {reels.map((r) => (
+        <li key={r.id} className={few ? 'w-56 shrink-0' : 'w-56 shrink-0 snap-start sm:w-auto'}>
+          <ReelPlayer reel={r} playLabel={t.play} soundLabel={t.sound} mutedLabel={t.mute} />
+          <p className="mt-3 text-sm font-semibold text-heritage-ink">{r.title}</p>
+          <IgLink reel={r} label={t.ig} />
+        </li>
+      ))}
+    </ul>
+  );
+  const intro = (
+    <div>
+      <p className="text-sm font-semibold uppercase tracking-wide text-[#0E7C7B]">{t.eyebrow}</p>
+      <h2 id="home-reels" className="mt-2 text-2xl font-bold text-heritage-ink sm:text-3xl">{t.heading}</h2>
+      <p className="mt-2 max-w-2xl text-gray-700">{t.sub}</p>
+    </div>
+  );
   return (
     <section aria-labelledby="home-reels" className="py-14 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <p className="text-sm font-semibold uppercase tracking-wide text-[#0E7C7B]">{t.eyebrow}</p>
-        <h2 id="home-reels" className="mt-2 text-2xl font-bold text-heritage-ink sm:text-3xl">{t.heading}</h2>
-        <p className="mt-2 max-w-2xl text-gray-700">{t.sub}</p>
-        <ul className="mt-8 flex snap-x gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:overflow-visible lg:grid-cols-4">
-          {reels.map((r) => (
-            <li key={r.id} className="w-56 shrink-0 snap-start sm:w-auto">
-              <ReelPlayer reel={r} playLabel={t.play} soundLabel={t.sound} mutedLabel={t.mute} />
-              <p className="mt-3 text-sm font-semibold text-heritage-ink">{r.title}</p>
-              <IgLink reel={r} label={t.ig} />
-            </li>
-          ))}
-        </ul>
+        {few ? (
+          <div className="grid items-center gap-8 md:grid-cols-[1fr_auto] md:gap-16">
+            {intro}
+            <div className="justify-self-start md:justify-self-end">{list}</div>
+          </div>
+        ) : (
+          <>
+            {intro}
+            {list}
+          </>
+        )}
       </div>
     </section>
   );
