@@ -5,8 +5,7 @@ import { createTranslator } from '@/lib/server-i18n'
 import { generateAlternateLinks } from '@/lib/seo'
 import { localizeFullPath } from '@/lib/routes'
 import ServicesHero from '@/components/ServicesHero'
-import ServicesSection from '@/components/ServicesSection'
-import ServicesListTranslations from '@/components/ServicesListTranslations'
+import ServicesIndexSection from '@/components/ServicesIndexSection'
 import PricingSection from '@/components/PricingSection'
 import WhyUsSection from '@/components/WhyUsSection'
 import ServicesWhyUs from '@/components/ServicesWhyUs'
@@ -68,9 +67,7 @@ export default async function ServicesPage({ params }: PageProps) {
   return (
     <>
       <ServicesHero />
-      <ServicesListTranslations locale={validLocale}>
-        <ServicesSection />
-      </ServicesListTranslations>
+      <ServicesIndexSection locale={validLocale} />
       <ServicesWhyUs locale={validLocale} />
       <PricingSection />
       <WhyUsSection />
