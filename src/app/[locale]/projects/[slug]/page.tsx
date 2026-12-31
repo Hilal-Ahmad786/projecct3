@@ -16,6 +16,7 @@ import {
 } from '@heroicons/react/24/outline';
 
 import { SITE_URL as baseUrl } from '@/config/site';
+import { translateIndustry, translateResult } from '@/lib/project-labels';
 
 const ogLocaleMap: Record<Locale, string> = {
   en: 'en_US',
@@ -189,7 +190,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto">
             <div className="flex items-center gap-2 text-sm text-gray-400 mb-4">
-              {project.industry && <span>{project.industry}</span>}
+              {project.industry && <span>{translateIndustry(locale, project.industry)}</span>}
               {project.industry && project.client && <span>•</span>}
               {project.client && <span>{project.client}</span>}
             </div>
@@ -204,12 +205,15 @@ export default async function CaseStudyPage({ params }: PageProps) {
             {/* Quick Stats */}
             {results.length > 0 && (
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                {results.slice(0, 4).map((result, index) => (
+                {results.slice(0, 4).map((raw, index) => {
+                  const result = translateResult(locale, raw);
+                  return (
                   <div key={index} className="bg-white/10 backdrop-blur-sm rounded-lg p-4 text-center">
                     <div className="text-2xl font-bold text-emerald-400">{result.value}</div>
                     <div className="text-sm text-gray-400">{result.metric}</div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>
