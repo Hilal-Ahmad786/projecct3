@@ -336,7 +336,7 @@ export const getParentService = unstable_cache(
 // service detail page). The previous implementation pulled getPublishedServices
 // — 268 full rows with content JSON, translations and pricing (~1.8-3.6 MB) —
 // just to render 6 links. This selects only the card fields (~80 KB total).
-export const getServicesIndex = unstable_cache(
+const getServicesIndexCached = unstable_cache(
   async (locale?: string) => {
     const toIndex = (s: any) => ({
       slug: s.slug,
@@ -375,6 +375,16 @@ export const getServicesIndex = unstable_cache(
   ['public:services-index:v3'],
   CACHE_OPTS,
 );
+
+// Card text (related-service cards, service lists) gets the same read-time claim edits as the detail pages.
+// Applied outside the cache so a change in claim-edits.json takes effect on deploy.
+export const getServicesIndex = async (locale?: string) => {
+  const rows = await getServicesIndexCached(locale);
+  return (rows as any[]).map((r) => {
+    const edited = CLAIM_EDITS[r.slug]?.[locale || 'en']?.shortDescription;
+    return typeof edited === 'string' ? { ...r, shortDescription: edited } : r;
+  });
+};
 
 // ==================== PROJECT QUERIES ====================
 
