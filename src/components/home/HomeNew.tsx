@@ -32,6 +32,9 @@ const PROJECTS: { id: string; name: string; image: string; kind: 'client' | 'own
   { id: 'primetaxi', name: 'PrimeTaxi', image: '/images/portfolio/home/primetaxi.webp', kind: 'client' },
   { id: 'lamees', name: 'Lamees', image: '/images/portfolio/home/lamees.webp', kind: 'client' },
   { id: 'psikologlar', name: 'psikologlar.online', image: '/images/portfolio/home/psikologlar.webp', kind: 'client' },
+  { id: 'asmega', name: 'ASMEGA', image: '/images/portfolio/home/asmega.webp', kind: 'client' },
+  { id: 'keyfi-kapida', name: 'Keyfi Kapıda', image: '/images/portfolio/home/keyfi-kapida.webp', kind: 'client' },
+  { id: 'opencartkur', name: 'OpenCartKUR', image: '/images/portfolio/home/opencartkur.webp', kind: 'client' },
   { id: 'menuqr-lab', name: 'MenuQR Lab', image: '/images/portfolio/home/menuqr-lab.webp', kind: 'own' },
   { id: 'otograde', name: 'Oto Grade', image: '/images/portfolio/home/otograde.webp', kind: 'own' },
 ]
