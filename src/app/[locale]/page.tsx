@@ -5,22 +5,9 @@ import { createTranslator } from '@/lib/server-i18n'
 import { generateAlternateLinks } from '@/lib/seo'
 import Hero from '@/components/Hero'
 import FeaturedServices from '@/components/FeaturedServices'
-import SocialProofBanner from '@/components/SocialProofBanner'
-import ServicesSection from '@/components/ServicesSection'
-import ServicesListTranslations from '@/components/ServicesListTranslations'
-import ProjectDetailSection from '@/components/ProjectDetailSection'
-import DemoSection from '@/components/DemoSection'
-import BusinessSolutionsSection from '@/components/BusinessSolutionsSection'
-import MarketingJourneySection from '@/components/MarketingJourneySection'
-import AutomationUseCasesSection from '@/components/AutomationUseCasesSection'
-import ClientJourneyRoadmap from '@/components/ClientJourneyRoadmap'
-import TestimonialsSection from '@/components/TestimonialsSection'
-import OngoingSupportSection from '@/components/OngoingSupportSection'
 import FAQSection from '@/components/FAQSection'
 import ContactSection from '@/components/ContactSection'
-import { PatternDivider } from '@/components/heritage'
-import { HomeReels } from '@/components/reels/ReelsSections'
-import { getLatestReels } from '@/lib/reels'
+import { HomeNeeds, HomeProjects, HomeSolutions, HomeWhy, HomeHow } from '@/components/home/HomeNew'
 
 import { SITE_URL as baseUrl } from '@/config/site';
 
@@ -82,28 +69,21 @@ export default async function HomePage({ params }: PageProps) {
   const validLocale = locales.includes(locale) ? locale : defaultLocale
   const t = createTranslator(validLocale)
 
+  // Nine sections (Dec 2026 compact homepage). The other section components are kept in the
+  // codebase, unused here, so they can come back without being rebuilt.
   return (
     <>
       <Hero />
-      <FeaturedServices locale={validLocale} />
-      <ServicesListTranslations locale={validLocale}>
-        <ServicesSection heading={t('footer.servicesSection.heading')} />
-      </ServicesListTranslations>
-      <SocialProofBanner variant="stats" />
-      <PatternDivider className="py-8" />
-      <DemoSection />
-      <HomeReels reels={getLatestReels(4)} locale={validLocale} />
-      <BusinessSolutionsSection locale={validLocale} />
-      <MarketingJourneySection locale={validLocale} />
-      <AutomationUseCasesSection locale={validLocale} />
-      <PatternDivider className="py-8" color="var(--heritage-saffron)" />
-      <ProjectDetailSection />
-      <ClientJourneyRoadmap />
-      <TestimonialsSection />
-      <OngoingSupportSection locale={validLocale} />
-      <PatternDivider className="py-8" />
-      <FAQSection />
-      <ContactSection />
+      <div className="home-calm">
+        <HomeNeeds locale={validLocale} />
+        <HomeProjects locale={validLocale} />
+        <FeaturedServices locale={validLocale} />
+        <HomeSolutions locale={validLocale} />
+        <HomeWhy locale={validLocale} />
+        <HomeHow locale={validLocale} />
+        <FAQSection limit={4} />
+        <ContactSection />
+      </div>
     </>
   )
 }

@@ -9,7 +9,8 @@ import {
   EnvelopeIcon,
   PhoneIcon,
   MapPinIcon,
-  ClockIcon
+  ClockIcon,
+  ChatBubbleLeftRightIcon
 } from '@heroicons/react/24/outline';
 import { useTranslations, useSectionTranslations } from '@/hooks/useTranslations';
 import DigitalPulse from '@/components/DigitalPulse';
@@ -81,7 +82,7 @@ export default function ContactSection() {
     { icon: EnvelopeIcon, title: t('hero.contactMethods.email.label'), value: t('hero.contactMethods.email.value'), href: 'mailto:paksoft3@gmail.com', description: t('info.visitOffice') },
     { icon: PhoneIcon, title: t('hero.contactMethods.phone.label'), value: t('hero.contactMethods.phone.value'), href: 'tel:+905525677164', description: t('info.schedule.mondayFridayTime') },
     { icon: MapPinIcon, title: t('info.ourLocation'), value: t('map.address'), href: 'https://maps.google.com/maps?q=Yozgat,Turkey', description: t('info.getDirections') },
-    { icon: ClockIcon, title: t('hero.contactMethods.responseTime.label'), value: t('hero.contactMethods.responseTime.value'), href: null, description: t('info.schedule.mondayFridayTime') }
+    { icon: ChatBubbleLeftRightIcon, title: 'WhatsApp', value: '+90 552 567 71 64', href: 'https://wa.me/905525677164', description: t('info.schedule.mondayFridayTime') }
   ];
 
   const subjectOptions = [
@@ -195,16 +196,22 @@ export default function ContactSection() {
               </div>
             </div>
 
-            {/* Map */}
-            <div className="glass p-0 overflow-hidden rounded-lg">
-              <div className="aspect-video bg-gray-100 border border-gray-200 rounded-sm">
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3066.503671658509!2d34.797728675449754!3d39.7732507945532!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4080770251e0e48d%3A0xe1a01c5b46b28aa7!2sYozgat%2C%20Turkey!5e0!3m2!1sen!2str!4v1752268868653!5m2!1sen!2str"
-                  className="w-full h-full border-0"
-                  allowFullScreen
-                  loading="lazy"
-                  title={t('info.ourLocation')}
-                />
+            {/* Location: a plain card with a link, not a third-party embed */}
+            <div className="glass overflow-hidden rounded-lg p-6">
+              <div className="flex items-start gap-3">
+                <MapPinIcon className="mt-0.5 h-5 w-5 shrink-0 text-gray-500" aria-hidden="true" />
+                <div>
+                  <p className="font-medium text-gray-900">{t('info.ourLocation')}</p>
+                  <p className="mt-1 text-gray-600">{t('map.address')}</p>
+                  <a
+                    href="https://maps.google.com/maps?q=Yozgat,Turkey"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-block text-sm font-semibold text-heritage-turquoise hover:underline"
+                  >
+                    {t('info.getDirections')}
+                  </a>
+                </div>
               </div>
             </div>
           </motion.div>

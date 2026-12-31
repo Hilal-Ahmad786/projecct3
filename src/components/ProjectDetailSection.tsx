@@ -237,7 +237,7 @@ function ProcessWorkflowVisual({ inView, prefersReducedMotion, labels }: { inVie
   )
 }
 
-export default function ProjectDetailSection() {
+export default function ProjectDetailSection({ merged = false }: { merged?: boolean }) {
   const { dir, isLoading } = useTranslations()
   const t = useSectionTranslations('projectDetail')
   const tCommon = useSectionTranslations('common')
@@ -314,7 +314,7 @@ export default function ProjectDetailSection() {
       </div>
 
       <div className="container mx-auto">
-        <SectionHeader eyebrow={t('eyebrow')} title={t('title')} subtitle={t('subtitle')} className="mb-16" />
+        {!merged && <SectionHeader eyebrow={t('eyebrow')} title={t('title')} subtitle={t('subtitle')} className="mb-16" />}
 
         {/* Features Grid */}
         <motion.div
@@ -355,7 +355,8 @@ export default function ProjectDetailSection() {
           })}
         </motion.div>
 
-        {/* Process Overview */}
+        {/* Process Overview (hidden when merged into the home 'how we work' pair) */}
+        {!merged && (
         <motion.div
           initial={{ opacity: 0, y: 32 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -380,6 +381,7 @@ export default function ProjectDetailSection() {
             </div>
           </div>
         </motion.div>
+        )}
 
         {/* CTA Section */}
         <motion.div

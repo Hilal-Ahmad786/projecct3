@@ -1,4 +1,183 @@
 {
+  "homeNew": {
+    "needs": {
+      "title": "Neye ihtiyacınız var?",
+      "all": "Tüm hizmetler",
+      "items": [
+        {
+          "title": "İnternette yer almak istiyorum",
+          "description": "İşletmenizi tanıtan bir site veya satışa hazır bir mağaza kuralım.",
+          "links": [
+            "Kurumsal web tasarım",
+            "E-ticaret",
+            "Özel yazılım"
+          ]
+        },
+        {
+          "title": "Daha fazla müşteriye ulaşmak istiyorum",
+          "description": "Arama sonuçlarında ve sosyal medyada doğru kitleye ulaşın.",
+          "links": [
+            "SEO",
+            "Google Ads",
+            "Meta Ads"
+          ]
+        },
+        {
+          "title": "Tekrarlayan işleri azaltmak istiyorum",
+          "description": "Sipariş, mesaj ve müşteri taleplerini sistemlere bağlayalım.",
+          "links": [
+            "Yapay zeka ile iş akışı",
+            "Chatbot",
+            "WhatsApp"
+          ]
+        }
+      ]
+    },
+    "projects": {
+      "title": "Seçili projeler",
+      "all": "Tüm projeler",
+      "kind": {
+        "client": "Müşteri projesi",
+        "own": "Kendi ürünümüz",
+        "demo": "Demo"
+      },
+      "items": {
+        "canceviz-hurma": [
+          "E-ticaret · ikas",
+          "ikas ile kurulan hurma ve kuruyemiş mağazası"
+        ],
+        "termopazar": [
+          "E-ticaret · Shopify",
+          "Isıtma ve iklimlendirme ürünleri mağazası"
+        ],
+        "sun-container": [
+          "Web sitesi · Sipariş takibi",
+          "Konteyner çözümleri sitesi ve müşteri sipariş takip portalı"
+        ],
+        "sivtechmakina": [
+          "E-ticaret · Yönetim paneli",
+          "Endüstriyel otomasyon parçaları mağazası ve yönetim paneli"
+        ],
+        "primetaxi": [
+          "Rezervasyon · Yönetim paneli",
+          "Transfer ve tur rezervasyon sitesi, yönetim paneli ile"
+        ],
+        "menuqr-lab": [
+          "Web sitesi · Dijital menü",
+          "Restoranlar için ürün tanıtım sitesi ve dijital menü sayfaları"
+        ],
+        "lamees": [
+          "E-ticaret · Çok dilli",
+          "Arapça ve İngilizce online abaya mağazası"
+        ],
+        "psikologlar": [
+          "Rehber sitesi · Arama",
+          "Lisanslı psikologları arayıp listeleyen rehber sitesi"
+        ],
+        "otograde": [
+          "Pazaryeri · Grade sistemi",
+          "Hasarlı araçlar için grade sistemli pazaryeri"
+        ],
+        "asmega": [
+          "Kurumsal site · Müşteri portalı",
+          "Kalıp teknolojileri sitesi ve müşteri portalı"
+        ],
+        "keyfi-kapida": [
+          "E-ticaret · Yerel teslimat",
+          "Konya için kuruyemiş, kahve ve lokum online mağazası"
+        ],
+        "opencartkur": [
+          "Pazaryeri · Tema ve modül",
+          "OpenCart temaları ve modülleri için mağaza"
+        ]
+      },
+      "more": "Diğer projeleri göster"
+    },
+    "why": {
+      "title": "Neden PakSoft?",
+      "items": [
+        [
+          "Tek ekip",
+          "Site, reklam ve entegrasyon ihtiyaçlarınızı birlikte planlıyoruz."
+        ],
+        [
+          "Size uygun altyapı",
+          "Hazır platformları ve özel yazılımı iş akışınıza göre seçiyoruz."
+        ],
+        [
+          "Yayın sonrası destek",
+          "Bakım ve geliştirme kapsamını projenize göre belirliyoruz."
+        ]
+      ]
+    },
+    "how": {
+      "title": "Nasıl çalışıyoruz?",
+      "step": "Adım",
+      "items": [
+        [
+          "Sizi dinliyoruz",
+          "Hedefinizi ve mevcut iş akışınızı inceliyoruz."
+        ],
+        [
+          "Tasarlıyor ve geliştiriyoruz",
+          "İlk taslağı birlikte değerlendirip çözümü adım adım geliştiriyoruz."
+        ],
+        [
+          "Test edip yayına alıyoruz",
+          "Gerçek kullanım senaryolarını deneyip sistemi teslim ediyoruz."
+        ]
+      ]
+    },
+    "solutions": {
+      "title": "Çözümlerimiz",
+      "intro": "Web sitesinden reklama, aramadan otomasyona kadar işinizi tek ekiple kuruyoruz.",
+      "cta": "İncele",
+      "items": [
+        [
+          "Web sitesi ve e-ticaret",
+          "Kurumsal siteler, ikas ve Shopify mağazaları, özel yazılım."
+        ],
+        [
+          "Dijital pazarlama",
+          "Google ve Meta reklamları, dönüşüm takibi ve raporlama."
+        ],
+        [
+          "SEO",
+          "Teknik SEO, anahtar kelime ve içerik çalışmaları."
+        ],
+        [
+          "Chatbot ve WhatsApp",
+          "Soruları yanıtlayan, talepleri toplayan ve ekibe yönlendiren asistanlar."
+        ],
+        [
+          "İş akışı otomasyonu",
+          "Tekrarlayan işleri sistemlerinize bağlayan otomasyonlar."
+        ]
+      ],
+      "demo": {
+        "label": "Temsili",
+        "title": "Bir talebin yolculuğu",
+        "steps": [
+          [
+            "Arama sonucu",
+            "Müşteri sitenizi bulur"
+          ],
+          [
+            "Web sitesi",
+            "Ürün ve hizmetleri inceler"
+          ],
+          [
+            "WhatsApp",
+            "Sorusunu yazar, bot yanıtlar"
+          ],
+          [
+            "Otomasyon",
+            "Talep kaydedilir ve ekibinize iletilir"
+          ]
+        ]
+      }
+    }
+  },
   "common": {
     "loading": "Yükleniyor...",
     "error": "Bir hata oluştu",
@@ -40,7 +219,7 @@
   },
   "featuredServices": {
     "title": "Öne Çıkan Hizmetler",
-    "introduction": "İşletmenizin dijital ihtiyaçlarına uygun web, e-ticaret, pazarlama ve otomasyon çözümlerini keşfedin.",
+    "introduction": "İşletmeniz için web, e-ticaret, pazarlama ve otomasyon çözümleri.",
     "cardLinkLabel": "Hizmeti İncele",
     "allServicesLabel": "Tüm Hizmetleri Keşfedin",
     "items": {
@@ -80,7 +259,7 @@
   },
   "businessSolutions": {
     "title": "İşletmenize Uygun Web ve E-Ticaret Çözümleri",
-    "introduction": "İşletmenizi tanıtan bir web sitesinden online satış mağazanıza kadar, ihtiyaçlarınıza uygun dijital çözümler geliştiriyoruz.",
+    "introduction": "İşletmenizi tanıtan bir siteden online mağazaya, ihtiyacınıza göre.",
     "realProjectLabel": "Gerçek proje görünümü",
     "contextualLabel": "İlgili hizmet:",
     "corporateContextLink": "Kurumsal web sitesi tasarımı",
@@ -88,7 +267,7 @@
     "ikasLabel": "ikas",
     "corporate": {
       "title": "Kurumsal Web Sitesi",
-      "description": "Markanızı anlatan, ürün ve hizmetlerinizi sunan, ziyaretçilerin iletişime geçmesini kolaylaştıran web siteleri.",
+      "description": "Markanızı ve hizmetlerinizi anlatan, iletişimi kolaylaştıran web siteleri.",
       "capabilities": [
         "Markanıza özel tasarım",
         "Mobil uyumlu sayfalar",
@@ -101,7 +280,7 @@
     },
     "ecommerce": {
       "title": "E-Ticaret Mağazası",
-      "description": "ikas, Shopify ve ihtiyaca özel altyapılarla online mağaza kurulumu, tasarım ve geliştirme hizmetleri.",
+      "description": "ikas, Shopify veya özel altyapıda, size uygun online mağazalar.",
       "capabilities": [
         "ikas mağaza kurulumu ve tema özelleştirme",
         "Shopify mağaza kurulumu ve geliştirme",
@@ -117,7 +296,7 @@
     "digitalMarketing": {
       "label": "Dijital Pazarlama",
       "title": "Markanızı Doğru Kitleyle Buluşturun",
-      "description": "Google, Instagram ve Facebook reklamlarını işletmenizin hedeflerine göre planlıyor, kampanyaları takip ederek geliştirme alanlarını belirliyoruz.",
+      "description": "Google, Instagram ve Facebook reklamlarını hedeflerinize göre planlar, kampanyaları takip ederiz.",
       "capabilities": ["Google Ads kampanya yönetimi", "Instagram ve Facebook reklamları", "Dönüşüm takibi ve performans raporlama"],
       "cta": "Dijital Pazarlama Hizmetlerini İncele",
       "illustrativeLabel": "Örnek gösterim",
@@ -130,7 +309,7 @@
     "seo": {
       "label": "SEO Hizmetleri",
       "title": "Müşterileriniz Sizi Google’da Bulsun",
-      "description": "Web sitenizin teknik yapısını ve içeriklerini geliştirerek ürün ve hizmetlerinizin organik aramalarda görünürlüğünü artırmaya yönelik çalışmalar yürütüyoruz.",
+      "description": "Sitenizin yapısını ve içeriğini geliştirerek aramalarda görünürlüğünü destekleriz.",
       "capabilities": ["Teknik SEO ve site analizi", "Anahtar kelime ve içerik çalışmaları", "Yerel SEO ve e-ticaret SEO"],
       "cta": "SEO Hizmetlerini İncele",
       "illustrativeLabel": "Örnek gösterim",
@@ -141,7 +320,7 @@
     "chatbots": {
       "label": "Chatbot ve WhatsApp Botları",
       "title": "Müşteri Sorularını Daha Kolay Yönetin",
-      "description": "Web siteniz ve WhatsApp üzerinden gelen soruları yanıtlayan, talepleri toplayan ve gerektiğinde ekibinize yönlendiren chatbot çözümleri geliştiriyoruz.",
+      "description": "Web siteniz ve WhatsApp için soruları yanıtlayan, görüşmeleri ekibinize aktaran chatbotlar.",
       "capabilities": ["İşletme bilgilerine dayalı soru-cevap", "Talep ve randevu bilgisi toplama", "Gerektiğinde ekibinize yönlendirme"],
       "cta": "Chatbot Çözümlerini İncele",
       "illustrativeLabel": "Örnek konuşma",
@@ -156,7 +335,7 @@
     "agents": {
       "label": "Yapay Zeka Ajanları",
       "title": "İş Akışlarınız İçin Görev Odaklı Yapay Zeka",
-      "description": "Bilgileri inceleyen, belirlenen adımları yürüten ve bağlı sistemlerde işlem hazırlayan yapay zeka ajanları geliştiriyoruz. Onay gerektiren adımları ekibinizin kontrolünde tutuyoruz.",
+      "description": "Bağlı sistemlerde tanımlı adımları yürüten yapay zeka ajanları. Önemli adımları ekibiniz onaylar.",
       "capabilities": ["Gelen talepleri inceleme ve sınıflandırma", "Belge özetleme ve taslak hazırlama", "CRM ve diğer sistemlerle bağlantılı görevler"],
       "cta": "Yapay Zeka Ajanlarını İncele",
       "illustrativeLabel": "Örnek iş akışı",
@@ -165,7 +344,7 @@
   },
   "ongoingSupport": {
     "title": "Yayın Sonrasında da Yanınızdayız",
-    "description": "Web sitenizin, yazılımınızın ve entegrasyonlarınızın bakım ve geliştirme ihtiyaçları için kapsamı birlikte belirlenen destek hizmetleri sunuyoruz.",
+    "description": "Projenize göre belirlenen kapsamda bakım ve geliştirme desteği.",
     "items": [
       "Bakım ve güncellemeler",
       "Hız ve performans iyileştirmeleri",
@@ -3930,7 +4109,7 @@
       "eyebrow": "İletişime Geçin",
       "title": "Projenizi",
       "titleAccent": "Başlatın",
-      "description": "Dijital varlığınızı dönüştürmeye hazır mısınız? İhtiyaçlarınızı dinlemek, anlamak ve gerçek sonuçlar sağlayan bir çözüm oluşturmak için buradayız. Bugün konuşmaya başlayalım.",
+      "description": "İhtiyacınızı anlatın. Sizi dinler, uygun bir çözüm öneririz.",
       "sendMessage": "Mesaj Gönderin",
       "callNow": "Hemen Arayın",
       "contactMethods": {
@@ -4272,7 +4451,7 @@
   "faq": {
     "eyebrow": "Destek",
     "title": "Sıkça Sorulan Sorular",
-    "subtitle": "Hizmetlerimiz, sürecimiz ve dijital çözümlere yaklaşımımız hakkında yaygın soruların yanıtlarını bulun.",
+    "subtitle": "Hizmetlerimiz ve sürecimiz hakkında kısa cevaplar.",
     "stillHaveQuestions": "Hala sorularınız var mı?",
     "stillHaveQuestionsDescription": "Aradığınız cevabı bulamıyor musunuz? Size yardımcı olmaktan memnuniyet duyarız.",
     "contactUs": "Bize Ulaşın",
@@ -4280,35 +4459,35 @@
     "list": [
       {
         "question": "Hangi hizmetleri sunuyorsunuz?",
-        "answer": "Web geliştirme, mobil uygulamalar, AI/ML çözümleri, otomasyon, dijital pazarlama ve DevOps hizmetleri dahil kapsamlı dijital çözümler sağlıyoruz. Ekibimiz ölçeklenebilir, verimli çözümler sunmak için modern teknolojiler ve çerçevelerde uzmanlaşmıştır."
+        "answer": "Web siteleri, e-ticaret, mobil uygulamalar, yapay zeka ve otomasyon, dijital pazarlama ve DevOps."
       },
       {
         "question": "Tipik bir proje ne kadar sürer?",
-        "answer": "Proje zaman çizelgeleri kapsam ve karmaşıklığa bağlı olarak değişir. Basit bir web sitesi genellikle 2-4 hafta sürerken, karmaşık web uygulamaları veya mobil uygulamalar 8-16 hafta sürebilir. İlk danışmanlık sırasında detaylı zaman çizelgeleri sağlar ve geliştirme süreci boyunca sizi güncel tutarız."
+        "answer": "Kapsama bağlıdır. İlk görüşmeden sonra net bir plan ve takvim paylaşırız."
       },
       {
         "question": "Geliştirme süreciniz nedir?",
-        "answer": "Düzenli sprintler ve müşteri geri bildirim döngüleri ile çevik geliştirme metodolojisi izliyoruz. Sürecimiz keşif, planlama, tasarım, geliştirme, test, dağıtım ve devam eden desteği içerir. Her aşama boyunca şeffaf iletişim sürdürürüz."
+        "answer": "Kısa döngülerle çalışırız: keşif, planlama, tasarım, geliştirme, test ve yayın. Süreç boyunca görüşlerinizi alırız."
       },
       {
         "question": "Devam eden destek ve bakım sağlıyor musunuz?",
-        "answer": "Evet, kapsamı ihtiyacınıza göre belirlenen bakım ve destek hizmetleri sunuyoruz. Bunlar düzenli güncellemeler, güvenlik yamaları, performans izleme, hata düzeltmeleri ve özellik geliştirmelerini içerebilir."
+        "answer": "Evet. Bakım ve destek, ihtiyacınıza göre kapsamlandırılır."
       },
       {
         "question": "Mevcut sistemlerle çalışabilir misiniz?",
-        "answer": "Kesinlikle. Mevcut sistemler, veritabanları ve üçüncü taraf hizmetlerle entegrasyon konusunda geniş deneyimimiz var. Eski sistemleri modernize edebilir, entegrasyon için API'ler oluşturabilir ve gerektiğinde sorunsuz veri geçişi sağlayabiliriz."
+        "answer": "Evet. Mevcut sistemlere, veritabanlarına ve üçüncü taraf hizmetlere bağlanırız."
       },
       {
         "question": "Hangi teknolojilerde uzmanlaşıyorsunuz?",
-        "answer": "Uzmanlığımız React, Next.js, Node.js, Python, React Native, MongoDB, PostgreSQL, AWS, Docker, Kubernetes ve çeşitli AI/ML çerçevelerini içerir. Gelişen teknolojilerle güncel kalır ve her proje için en iyi araçları seçeriz."
+        "answer": "Projeye uygun yapıyı seçeriz; örneğin React, Next.js, Node.js veya Python."
       },
       {
         "question": "Proje kalitesini nasıl sağlıyorsunuz?",
-        "answer": "Kod incelemeleri, otomatik test, performans optimizasyonu, güvenlik denetimleri ve kullanıcı kabul testleri dahil titiz kalite güvence süreçleri uyguluyoruz. Tüm teslimatlar dağıtımdan önce kapsamlı teste tabi tutulur."
+        "answer": "Kod incelemesi, test ve yayından önce sizinle son kontrol yaparız."
       },
       {
         "question": "Fiyatlandırma modelleriniz nelerdir?",
-        "answer": "Sabit fiyatlı projeler, saatlik ücretler ve retainer anlaşmaları dahil esnek fiyatlandırma modelleri sunuyoruz. Fiyatlandırma proje kapsamına, karmaşıklığına ve zaman çizelgesine bağlıdır. Özel gereksinimlerinizi anladıktan sonra detaylı teklifler sağlarız."
+        "answer": "Fiyat kapsama ve karmaşıklığa bağlıdır. İlk görüşmeden sonra net bir teklif göndeririz."
       }
     ]
   },
@@ -4480,13 +4659,13 @@
   },
   "demo": {
     "eyebrow": "Vaka Çalışmaları",
-    "title": "Gerçek Dünya Sonuçları",
-    "subtitle": "İşletmelerin operasyonlarını dönüştürmelerine ve yenilikçi dijital çözümler aracılığıyla ölçülebilir başarı elde etmelerine nasıl yardımcı ettiğimizi keşfedin.",
+    "title": "Daha fazla örnek",
+    "subtitle": "İşletmeler için kurduğumuz sistemlerden örnekler.",
     "keyResult": "Anahtar Sonuç",
     "technology": "Teknoloji",
     "viewCaseStudy": "Vaka Çalışmasını Görüntüle",
     "likeTheseResults": "Bunun Gibi Sonuçlar Görmek İster misiniz?",
-    "likeTheseDescription": "İş ihtiyaçlarınıza özel tasarlanmış özel bir çözümle benzer başarı elde etmenize nasıl yardımcı olabileceğimizi tartışalım.",
+    "likeTheseDescription": "İhtiyacınızı anlatın, size uygun bir çözüm önerelim.",
     "startYourProject": "Projenizi Başlatın",
     "viewAllProjects": "Tüm Projeleri Görüntüle",
     "projects": [
@@ -4534,7 +4713,7 @@
   "clientJourney": {
     "eyebrow": "Sürecimiz",
     "title": "Bizimle Yolculuğunuz",
-    "subtitle": "Her projenin başarılı bir şekilde, zamanında teslim edilmesini ve beklentilerinizi aşmasını sağlayan yapılandırılmış bir yaklaşım.",
+    "subtitle": "İlk görüşmeden yayına dört net aşama.",
     "steps": [
       {
         "title": "Keşif ve Planlama",
@@ -4572,10 +4751,10 @@
   "projectDetail": {
     "eyebrow": "Yaklaşımımız",
     "title": "Neden PakSoft'yi Seçmelisiniz",
-    "subtitle": "Gerçek iş sonuçları sağlayan çözümler sunmak için teknik uzmanlığı stratejik düşünceyle birleştiriyoruz.",
+    "subtitle": "Teknik bilgi ve net planlama ile pratik sonuçlar.",
     "modernTechnology": {
       "title": "Modern Teknoloji",
-      "description": "Zamanın testinden geçen ölçeklenebilir, sürdürülebilir çözümler oluşturmak için son teknoloji teknolojiler ve çerçeveler kullanıyoruz.",
+      "description": "Projenize göre seçilen güncel ve bakımı kolay teknolojiler.",
       "details": [
         "React/Next.js",
         "Node.js",
@@ -4585,7 +4764,7 @@
     },
     "efficientDelivery": {
       "title": "Verimli Teslimat",
-      "description": "Çevik geliştirme sürecimiz kalite ve işlevsellikten ödün vermeden zamanında teslimat sağlar.",
+      "description": "İşler birlikte gözden geçirdiğimiz net adımlarla teslim edilir.",
       "details": [
         "Çevik Metodoloji",
         "Sprint Planlama",
@@ -4595,7 +4774,7 @@
     },
     "qualityAssurance": {
       "title": "Kalite Güvencesi",
-      "description": "Titiz test ve kalite kontrol süreçleri projenizin en yüksek standartları karşılamasını sağlar.",
+      "description": "Her yayından önce test yapılır.",
       "details": [
         "Kod İncelemeleri",
         "Otomatik Test",
@@ -4616,7 +4795,7 @@
     "processOverview": {
       "eyebrow": "Sürecimiz",
       "title": "Konseptten Tamamlanmaya",
-      "description": "Her projenin zamanında, bütçe dahilinde teslim edilmesini ve beklentileri aşmasını sağlayan yapılandırılmış bir yaklaşım izliyoruz. Sürecimiz şeffaf, işbirlikçi ve sonuç odaklı olacak şekilde tasarlanmıştır.",
+      "description": "Net bir süreç: dinler, geliştirir, test eder, teslim ederiz.",
       "readyToStart": "Projenizi Başlatmaya Hazır mısınız?",
       "readyDescription": "Gereksinimlerinizi tartışalım ve vizyonunuzu hayata geçirmenize nasıl yardımcı olabileceğimizi keşfedelim.",
       "getStarted": "Başlayın",
@@ -4960,6 +5139,7 @@
     "showingResults": "{{total}} sonuçtan {{count}} gösteriliyor"
   },
   "floatingButtons": {
+    "scrollTop": "Sayfanın başına dön",
     "call": "Ara",
     "chat": "Sohbet",
     "open": "İletişim menüsünü aç",

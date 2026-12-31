@@ -516,7 +516,7 @@ const STEP_VISUALS = [
 
 // ─── Main component ───────────────────────────────────────────────────────────
 
-export default function ClientJourneyRoadmap() {
+export default function ClientJourneyRoadmap({ merged = false }: { merged?: boolean }) {
   const [activeIdx, setActiveIdx] = useState(0);
   const { dir, isLoading } = useTranslations();
   const t = useSectionTranslations('clientJourney');
@@ -651,12 +651,14 @@ export default function ClientJourneyRoadmap() {
       </div>
 
       <div className="container mx-auto px-4 lg:px-8">
+        {!merged && (
         <SectionHeader
-          eyebrow={t('eyebrow')}
-          title={t('title')}
-          subtitle={t('subtitle')}
-          className="mb-12 lg:mb-20"
-        />
+            eyebrow={t('eyebrow')}
+            title={t('title')}
+            subtitle={t('subtitle')}
+            className="mb-12 lg:mb-20"
+          />
+        )}
 
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 relative z-10 max-w-7xl mx-auto">
 
