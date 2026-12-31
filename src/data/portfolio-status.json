@@ -1,0 +1,128 @@
+{
+  "_help": "Set the status of each case study or project here. Only 'verified' entries are shown as client work. Anything not listed is 'unverified' and hidden. Statuses: verified | confidential | internal | illustrative | unverified. Key = the project's link without https://, www. and trailing slash, in lower case; or 'scope|name' when it has no link (scope = service slug, or 'projects' with the project slug). Entries are never deleted; change the status to show or hide one. Project detail pages are not affected. Optional fields: 'kind' (client | own) shows a label; no kind = no label until the owner confirms. 'rank' puts a project first (1 = first).",
+  "statuses": {
+    "ankarapert.com.tr": {
+      "status": "verified",
+      "note": "Ankara PERT: pre-set because the owner said to keep the 5 real linked entries (29 Dec 2026). Applies to the service case studies and to the Project table entry with the same link. Change if wrong.",
+      "kind": "client"
+    },
+    "arabannakit.com": {
+      "status": "verified",
+      "note": "Araban Nakit: pre-set because the owner said to keep the 5 real linked entries (29 Dec 2026). Applies to the service case studies and to the Project table entry with the same link. Change if wrong.",
+      "kind": "own"
+    },
+    "hasarliaracnoktasi.com": {
+      "status": "verified",
+      "note": "Hasarlı Araç Noktası: pre-set because the owner said to keep the 5 real linked entries (29 Dec 2026). Applies to the service case studies and to the Project table entry with the same link. Change if wrong."
+    },
+    "myterracecaferestaurant.com/en": {
+      "status": "verified",
+      "note": "My Terrace Cafe: pre-set because the owner said to keep the 5 real linked entries (29 Dec 2026). Applies to the service case studies and to the Project table entry with the same link. Change if wrong."
+    },
+    "724dijital.com": {
+      "status": "verified",
+      "note": "724 Dijital: pre-set because the owner said to keep the 5 real linked entries (29 Dec 2026). Applies to the service case studies and to the Project table entry with the same link. Change if wrong."
+    },
+    "projects|job-hunter-bot": {
+      "status": "internal",
+      "note": "Own tool, no client. Owner instruction 29 Dec 2026. Not shown as client work."
+    },
+    "cancevizhurma.com": {
+      "status": "verified",
+      "note": "Canceviz Hurma: set to verified at the owner's request (31 Dec 2026); the owner said all shown projects may be public.",
+      "kind": "client",
+      "rank": 1
+    },
+    "termopazar.com": {
+      "status": "verified",
+      "note": "Termopazar: set to verified at the owner's request (31 Dec 2026); the owner said all shown projects may be public.",
+      "kind": "client",
+      "rank": 2
+    },
+    "suncontainer.de": {
+      "status": "verified",
+      "note": "Sun Container: set to verified at the owner's request (31 Dec 2026); the owner said all shown projects may be public.",
+      "kind": "client",
+      "rank": 3
+    },
+    "tracking.suncontainer.de": {
+      "status": "verified",
+      "note": "Sun Container Tracking (same project as suncontainer.de): set to verified at the owner's request (31 Dec 2026); the owner said all shown projects may be public.",
+      "kind": "client",
+      "rank": 5
+    },
+    "sivtechmakina.com": {
+      "status": "verified",
+      "note": "SivTech Makina: set to verified at the owner's request (31 Dec 2026); the owner said all shown projects may be public."
+    },
+    "primetaxi.is": {
+      "status": "verified",
+      "note": "PrimeTaxi: set to verified at the owner's request (31 Dec 2026); the owner said all shown projects may be public.",
+      "kind": "client"
+    },
+    "shoplamees.com": {
+      "status": "verified",
+      "note": "Lamees: set to verified at the owner's request (31 Dec 2026); the owner said all shown projects may be public.",
+      "kind": "client"
+    },
+    "psikologlar.online": {
+      "status": "verified",
+      "note": "psikologlar.online: set to verified at the owner's request (31 Dec 2026); the owner said all shown projects may be public.",
+      "kind": "client"
+    },
+    "menuqrlab.com": {
+      "status": "verified",
+      "note": "MenuQR Lab (own product): set to verified at the owner's request (31 Dec 2026); the owner said all shown projects may be public."
+    },
+    "otograde.com": {
+      "status": "verified",
+      "note": "Oto Grade (own product): set to verified at the owner's request (31 Dec 2026); the owner said all shown projects may be public.",
+      "kind": "own"
+    },
+    "hasarliaracalan.com": {
+      "status": "verified",
+      "note": "Hasarlı Araç Alan (own site): set to verified at the owner's request (31 Dec 2026); the owner said all shown projects may be public."
+    },
+    "hasarpark.com": {
+      "status": "verified",
+      "note": "Hasar Park (own site): set to verified at the owner's request (31 Dec 2026); the owner said all shown projects may be public.",
+      "kind": "client",
+      "rank": 4
+    },
+    "asmegakalip.com.tr": {
+      "status": "verified",
+      "note": "ASMEGA: set to verified at the owner's request (31 Dec 2026); the owner said all shown projects may be public.",
+      "kind": "client"
+    },
+    "yeni.keyfikapida.com": {
+      "status": "verified",
+      "note": "Keyfi Kapıda: set to verified at the owner's request (31 Dec 2026); the owner said all shown projects may be public.",
+      "kind": "client"
+    },
+    "opencartkur.com": {
+      "status": "verified",
+      "note": "OpenCartKUR: set to verified at the owner's request (31 Dec 2026); the owner said all shown projects may be public.",
+      "kind": "own"
+    },
+    "eidosus.onrender.com": {
+      "status": "verified",
+      "note": "EidosUs: confirmed as a real project by the owner (overnight instructions, 31 Dec 2026). Real project does not confirm any result."
+    },
+    "visvisacenter.com": {
+      "status": "verified",
+      "note": "VİS VİZE: confirmed as a real project by the owner (overnight instructions, 31 Dec 2026). Real project does not confirm any result."
+    },
+    "roketoyuncak.com": {
+      "status": "verified",
+      "note": "Roket Oyuncak: confirmed as a real project by the owner (overnight instructions, 31 Dec 2026). Real project does not confirm any result."
+    },
+    "hextg.com": {
+      "status": "verified",
+      "note": "HexTG: confirmed as a real project by the owner (overnight instructions, 31 Dec 2026). Real project does not confirm any result."
+    },
+    "ulkulojistik.com": {
+      "status": "verified",
+      "note": "Ülkü Lojistik: confirmed as a real project by the owner (overnight instructions, 31 Dec 2026). Real project does not confirm any result."
+    }
+  }
+}

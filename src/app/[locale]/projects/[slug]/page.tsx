@@ -193,6 +193,11 @@ export default async function CaseStudyPage({ params }: PageProps) {
               {project.industry && project.client && <span>•</span>}
               {project.client && <span>{project.client}</span>}
             </div>
+            {(project as { kind?: 'client' | 'own' }).kind && (
+              <span className="mb-4 inline-block rounded-sm border border-gray-600 px-2 py-0.5 text-xs text-gray-300">
+                {t(`projects.gallery.kind.${(project as { kind: 'client' | 'own' }).kind}`)}
+              </span>
+            )}
             <h1 className="text-4xl md:text-5xl font-bold mb-6">{project.name}</h1>
             <p className="text-xl text-gray-300 mb-8">{project.description}</p>
 

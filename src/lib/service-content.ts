@@ -158,7 +158,7 @@ export function mergeServiceContent(
       // Technologies from JSON
       technologies: jsonContent.technologies?.items || dbService.content?.technologies,
       // Portfolio from JSON
-      portfolio: jsonContent.portfolio?.items ? visibleCaseStudies(jsonContent.portfolio.items.map(item => ({
+      portfolio: jsonContent.portfolio?.items ? visibleCaseStudies(dbService.slug, jsonContent.portfolio.items.map(item => ({
         title: item.title,
         category: item.industry || '',
         image: '',
@@ -166,7 +166,7 @@ export function mergeServiceContent(
         challenge: item.challenge,
         solution: item.solution,
         results: item.results,
-      }))) : visibleCaseStudies(dbService.content?.portfolio),
+      }))) : visibleCaseStudies(dbService.slug, dbService.content?.portfolio),
     },
 
     // Store full JSON content for components that need it
