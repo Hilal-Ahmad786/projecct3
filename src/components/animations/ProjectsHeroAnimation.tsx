@@ -5,14 +5,24 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslations } from '@/hooks/useTranslations';
 import { COMPANY_STATS } from '@/config/companyStats';
 
+// Decorative labels, translated (they were hard-coded English on every language).
+const L: Record<string, { ecommerce: string; saas: string; mobile: string; projects: string; delivered: string; techStack: string; viewAll: string }> = {
+  en: { ecommerce: 'E-Commerce', saas: 'SaaS App', mobile: 'Mobile App', projects: 'Projects', delivered: 'Delivered', techStack: 'Tech Stack', viewAll: 'View All' },
+  tr: { ecommerce: 'E-Ticaret', saas: 'SaaS Uygulaması', mobile: 'Mobil Uygulama', projects: 'Projeler', delivered: 'Tamamlanan', techStack: 'Teknolojiler', viewAll: 'Tümünü Gör' },
+  de: { ecommerce: 'E-Commerce', saas: 'SaaS-App', mobile: 'Mobile App', projects: 'Projekte', delivered: 'Umgesetzt', techStack: 'Technologien', viewAll: 'Alle ansehen' },
+  ar: { ecommerce: 'التجارة الإلكترونية', saas: 'تطبيق SaaS', mobile: 'تطبيق جوال', projects: 'المشاريع', delivered: 'منجز', techStack: 'التقنيات', viewAll: 'عرض الكل' },
+  ur: { ecommerce: 'ای کامرس', saas: 'SaaS ایپ', mobile: 'موبائل ایپ', projects: 'پروجیکٹس', delivered: 'مکمل', techStack: 'ٹیکنالوجیز', viewAll: 'سب دیکھیں' },
+};
+
 export default function ProjectsHeroAnimation() {
   const prefersReducedMotion = useReducedMotion();
-  const { dir } = useTranslations();
+  const { dir, locale } = useTranslations();
+  const l = L[locale] || L.en;
 
   const projects = [
-    { color: 'from-blue-500 to-cyan-500', label: 'E-Commerce', icon: '🛒' },
-    { color: 'from-purple-500 to-pink-500', label: 'SaaS App', icon: '☁️' },
-    { color: 'from-emerald-500 to-teal-500', label: 'Mobile App', icon: '📱' },
+    { color: 'from-blue-500 to-cyan-500', label: l.ecommerce, icon: '🛒' },
+    { color: 'from-purple-500 to-pink-500', label: l.saas, icon: '☁️' },
+    { color: 'from-emerald-500 to-teal-500', label: l.mobile, icon: '📱' },
   ];
 
   return (
@@ -91,7 +101,7 @@ export default function ProjectsHeroAnimation() {
         }}
       >
         <div className="w-[110px] rounded-xl bg-white/95 backdrop-blur-sm border border-gray-200 shadow-xl p-3">
-          <div className="text-[10px] text-gray-500 uppercase tracking-wide mb-1">Projects</div>
+          <div className="text-[10px] text-gray-500 uppercase tracking-wide mb-1">{l.projects}</div>
           <div className="flex items-end gap-1">
             <motion.span
               className="text-2xl font-bold text-gray-900"
@@ -101,7 +111,7 @@ export default function ProjectsHeroAnimation() {
             >
               {COMPANY_STATS.projects}
             </motion.span>
-            <span className="text-[10px] text-emerald-600 font-medium mb-1">Delivered</span>
+            <span className="text-[10px] text-emerald-600 font-medium mb-1">{l.delivered}</span>
           </div>
         </div>
       </motion.div>
@@ -122,7 +132,7 @@ export default function ProjectsHeroAnimation() {
         }}
       >
         <div className="w-[100px] rounded-xl bg-white/95 backdrop-blur-sm border border-gray-200 shadow-xl p-3">
-          <div className="text-[10px] text-gray-500 uppercase tracking-wide mb-2">Tech Stack</div>
+          <div className="text-[10px] text-gray-500 uppercase tracking-wide mb-2">{l.techStack}</div>
           <div className="flex flex-wrap gap-1">
             {['React', 'Node', 'AWS', 'AI'].map((tech, i) => (
               <motion.span
@@ -169,7 +179,7 @@ export default function ProjectsHeroAnimation() {
             ))}
           </div>
           <div>
-            <div className="text-[9px] text-gray-500">Projects</div>
+            <div className="text-[9px] text-gray-500">{l.projects}</div>
             <div className="flex items-center gap-1">
               <span className="text-xs font-bold text-gray-900">{COMPANY_STATS.projects}</span>
             </div>
@@ -190,7 +200,7 @@ export default function ProjectsHeroAnimation() {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
-          <span>View All</span>
+          <span>{l.viewAll}</span>
           <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
           </svg>
